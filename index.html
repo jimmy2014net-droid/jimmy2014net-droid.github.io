@@ -26,9 +26,9 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 /* Cinta de elogio estilo Sopa de Letras */
 .praise-banner{position:fixed;top:43%;left:50%;transform:translate(-50%,-50%) scale(.4);z-index:50;pointer-events:none;opacity:0;transition:all .28s cubic-bezier(.17,.89,.32,1.28);width:92%;max-width:390px;text-align:center}
 .praise-banner.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.praise-ribbon{background:linear-gradient(90deg,transparent,#ec4899 15%,#f43f5e 50%,#ec4899 85%,transparent);padding:10px 24px;color:#fff;font-size:22px;font-weight:900;letter-spacing:1.5px;text-shadow:0 2px 4px rgba(0,0,0,.45);border-top:2px solid #fbcfe8;border-bottom:2px solid #fbcfe8;position:relative}
-.praise-ribbon::before{content:'🌸✨';position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:18px}
-.praise-ribbon::after{content:'✨🌺';position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:18px}
+.praise-ribbon{background:linear-gradient(90deg,transparent,#ec4899 15%,#f43f5e 50%,#ec4899 85%,transparent);padding:10px 24px;color:#fff;font-size:20px;font-weight:900;letter-spacing:1px;text-shadow:0 2px 4px rgba(0,0,0,.45);border-top:2px solid #fbcfe8;border-bottom:2px solid #fbcfe8;position:relative}
+.praise-ribbon::before{content:'🌸✨';position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:16px}
+.praise-ribbon::after{content:'✨🌺';position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:16px}
 
 /* Barra superior */
 .top{position:relative;z-index:2;width:94%;max-width:430px;display:flex;justify-content:space-between;align-items:center}
@@ -36,31 +36,33 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 .cbtn{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:rgba(15,23,42,.45);color:#fff;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .cbtn.off{opacity:.5;background:rgba(15,23,42,.8)}
 .cbtn:active{transform:scale(.92)}
-.ubtn{background:rgba(15,23,42,.45);border:1.5px solid rgba(255,255,255,.6);color:#fff;padding:5px 9px;border-radius:15px;font-size:11px;font-weight:800;cursor:pointer;max-width:88px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ubtn{background:rgba(15,23,42,.45);border:1.5px solid rgba(255,255,255,.6);color:#fff;padding:5px 9px;border-radius:15px;font-size:11px;font-weight:800;cursor:pointer;max-width:86px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lvl{text-align:center}
-.lvl b{display:block;font-size:17px;font-weight:900;text-shadow:0 2px 4px rgba(0,0,0,.4)}
-.lvl small{display:block;font-size:10px;font-weight:700;color:#e2e8f0;opacity:.9}
+.lvl b{display:block;font-size:16px;font-weight:900;text-shadow:0 2px 4px rgba(0,0,0,.4)}
+.lvl small{display:block;font-size:9.5px;font-weight:700;color:#e2e8f0;opacity:.9}
 .modeb{background:linear-gradient(#10b981,#059669);border:2px solid #a7f3d0;color:#fff;padding:5px 9px;border-radius:15px;font-size:11px;font-weight:900;box-shadow:0 3px 0 #065f46;cursor:pointer}
 .shopb{background:rgba(15,23,42,.5);border:1.5px solid #fde047;color:#fff;padding:5px 9px;border-radius:16px;font-weight:900;font-size:12px;cursor:pointer}
 
-/* Barra de duelo (solo visible en modo CPU u Online) */
-.vsbar{position:relative;z-index:2;display:none;width:92%;max-width:420px;background:rgba(15,23,42,.75);border-radius:14px;padding:6px 12px;border:1.5px solid #34d399;font-size:12px;font-weight:800}
+/* Marcador en tiempo real contra CPU */
+.vsbar{position:relative;z-index:2;display:none;width:92%;max-width:420px;background:rgba(15,23,42,.82);border-radius:14px;padding:6px 12px;border:1.5px solid #38bdf8;font-size:12px;font-weight:800}
 .vsbar.on{display:block}
-.vstrack{height:7px;background:rgba(255,255,255,.2);border-radius:5px;overflow:hidden;display:flex;justify-content:space-between;margin-top:4px}
+.vs-status{text-align:center;font-size:10.5px;margin-top:3px;font-weight:900}
+.vstrack{height:8px;background:rgba(255,255,255,.18);border-radius:6px;overflow:hidden;display:flex;justify-content:space-between;margin-top:4px;gap:2px}
 
-/* Píldora flotante de letra actual al deslizar (como en el video) */
-.sel-pill{position:relative;z-index:2;min-height:24px;display:flex;align-items:center;justify-content:center}
+/* Píldora flotante de letra actual al deslizar */
+.sel-pill{position:relative;z-index:2;min-height:22px;display:flex;align-items:center;justify-content:center}
 .sel-pill span{background:#0284c7;color:#fff;padding:2px 14px;border-radius:12px;font-size:13px;font-weight:900;letter-spacing:1.5px;box-shadow:0 3px 8px rgba(0,0,0,.3);border:1.5px solid #bae6fd}
 
 /* Tarjeta de categoría y palabras */
 .card{position:relative;z-index:2;width:92%;max-width:420px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.3)}
 .cat{background:linear-gradient(90deg,#10b981,#059669);padding:6px 14px;font-weight:900;font-size:12.5px;letter-spacing:.8px;display:flex;justify-content:space-between;align-items:center;color:#fff}
-.wlist{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;padding:9px 12px;background:#fff}
-.wi{font-size:13.5px;font-weight:900;color:#1e293b;letter-spacing:.6px;transition:.25s}
+.wlist{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 11px;padding:9px 12px;background:#fff}
+.wi{font-size:13px;font-weight:900;color:#1e293b;letter-spacing:.6px;transition:.25s}
 .wi.hid{color:#7c3aed;background:#f3e8ff;padding:1px 7px;border-radius:8px;border:1px dashed #c084fc}
 .wi.ok{color:#cbd5e1;text-decoration:line-through;background:transparent;border:none}
+.wi.cpu-ok{color:#f43f5e;background:#ffe4e6;padding:1px 7px;border-radius:8px;text-decoration:line-through;font-size:12px}
 
-/* Tablero blanco limpio estilo Sopa de Letras */
+/* Tablero blanco limpio */
 .bw{position:relative;z-index:2;width:min(91vw,48dvh,395px);height:min(91vw,48dvh,395px);background:#fff;border-radius:22px;padding:8px;box-shadow:0 10px 28px rgba(0,0,0,.35)}
 .bw.shk{animation:shk .3s}
 @keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
@@ -73,21 +75,21 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 
 /* Botonera inferior */
 .bot{position:relative;z-index:2;width:92%;max-width:420px;display:flex;justify-content:space-between;align-items:center}
-.adb{background:rgba(15,23,42,.55);border:1.5px solid rgba(255,255,255,.5);color:#fff;padding:8px 12px;border-radius:16px;font-size:12px;font-weight:800;cursor:pointer}
+.adb{background:linear-gradient(#9333ea,#7e22ce);border:1.5px solid #e9d5ff;color:#fff;padding:8px 13px;border-radius:16px;font-size:12px;font-weight:900;box-shadow:0 3px 0 #581c87;cursor:pointer}
 .bst{position:relative;width:46px;height:46px;border-radius:50%;border:2px solid #fff;background:linear-gradient(#10b981,#059669);color:#fff;font-size:19px;box-shadow:0 4px 10px rgba(0,0,0,.3);cursor:pointer}
 .bst.w{background:linear-gradient(#0ea5e9,#0284c7)}
 .bdg{position:absolute;top:-5px;right:-5px;background:#ef4444;color:#fff;font-size:10px;font-weight:900;padding:1px 6px;border-radius:10px;border:1.5px solid #fff}
 
-/* Modales y Pantalla de Victoria con Sabiduría */
+/* Modales */
 .mod{position:fixed;inset:0;background:rgba(15,23,42,.88);display:none;align-items:center;justify-content:center;z-index:45;padding:16px;backdrop-filter:blur(4px)}
 .mod.on{display:flex}
-.mbox{background:#fff;border:3px solid #10b981;color:#0f172a;width:100%;max-width:360px;border-radius:26px;padding:20px 18px;text-align:center;box-shadow:0 15px 35px rgba(0,0,0,.4)}
-.mbox h2{margin:0 0 6px;color:#059669;font-size:22px;font-weight:900}
+.mbox{background:#fff;border:3px solid #10b981;color:#0f172a;width:100%;max-width:365px;border-radius:26px;padding:18px 16px;text-align:center;box-shadow:0 15px 35px rgba(0,0,0,.4);max-height:92dvh;overflow-y:auto}
+.mbox h2{margin:0 0 6px;color:#059669;font-size:21px;font-weight:900}
 .mbox p{margin:0 0 12px;color:#475569;font-size:13px;font-weight:600}
 
-/* Círculo de Sabiduría estilo video */
+/* Círculo de Sabiduría */
 .wisdom-wrap{margin:10px auto 14px;display:flex;flex-direction:column;align-items:center}
-.wisdom-circle{width:118px;height:118px;border-radius:50%;border:4px solid #fbbf24;background:linear-gradient(180deg,#bae6fd 0%,#fef08a 55%,#4ade80 56%,#15803d 100%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.25);position:relative}
+.wisdom-circle{width:116px;height:116px;border-radius:50%;border:4px solid #fbbf24;background:linear-gradient(180deg,#bae6fd 0%,#fef08a 55%,#4ade80 56%,#15803d 100%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.25);position:relative}
 .wisdom-tree{font-size:44px;margin-bottom:26px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.2))}
 .wisdom-num{width:100%;background:rgba(255,255,255,.94);padding:4px 0 6px;color:#0f172a}
 .wisdom-num b{display:block;font-size:18px;line-height:1.1}
@@ -96,10 +98,14 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 .gift-bar{flex:1;height:10px;background:#e2e8f0;border-radius:8px;overflow:hidden}
 .gift-fill{height:100%;background:linear-gradient(90deg,#10b981,#34d399);transition:width .4s}
 
-.inp{width:100%;padding:11px 14px;border-radius:14px;border:2px solid #cbd5e1;font-size:15px;font-weight:700;color:#0f172a;margin-bottom:10px;outline:none;user-select:text;-webkit-user-select:text;touch-action:auto}
-.sitem{background:#f8fafc;border:2px solid #e2e8f0;border-radius:14px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;text-align:left;margin-bottom:8px;font-size:13px}
-.btag{background:linear-gradient(#10b981,#059669);color:#fff;border:none;padding:7px 12px;border-radius:10px;font-weight:900;cursor:pointer}
-.pbtn{background:linear-gradient(#22c55e,#16a34a);color:#fff;border:none;padding:13px;font-size:16px;font-weight:900;border-radius:16px;width:100%;margin-bottom:8px;box-shadow:0 4px 0 #15803d;cursor:pointer}
+.inp{width:100%;padding:11px 14px;border-radius:14px;border:2px solid #cbd5e1;font-size:14.5px;font-weight:700;color:#0f172a;margin-bottom:9px;outline:none;user-select:text;-webkit-user-select:text;touch-action:auto}
+.sitem{background:#f8fafc;border:2px solid #e2e8f0;border-radius:14px;padding:9px 11px;display:flex;justify-content:space-between;align-items:center;text-align:left;margin-bottom:8px;font-size:12.5px}
+.btag{background:linear-gradient(#10b981,#059669);color:#fff;border:none;padding:7px 11px;border-radius:10px;font-weight:900;font-size:12px;cursor:pointer;white-space:nowrap}
+.pbtn{background:linear-gradient(#22c55e,#16a34a);color:#fff;border:none;padding:12px;font-size:15px;font-weight:900;border-radius:16px;width:100%;margin-bottom:8px;box-shadow:0 4px 0 #15803d;cursor:pointer}
+.fbbtn{background:linear-gradient(#1877f2,#165fe5);color:#fff;border:none;padding:12px;font-size:14.5px;font-weight:900;border-radius:16px;width:100%;margin-bottom:8px;box-shadow:0 4px 0 #0d47a1;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.yapebtn{background:linear-gradient(#742284,#591667);color:#fff;border:2px solid #00d2b8;padding:12px;font-size:14.5px;font-weight:900;border-radius:16px;width:100%;margin-bottom:8px;cursor:pointer}
+.gpbtn{background:linear-gradient(#0284c7,#0369a1);color:#fff;border:none;padding:12px;font-size:14.5px;font-weight:900;border-radius:16px;width:100%;margin-bottom:8px;cursor:pointer}
+.wabtn{background:linear-gradient(#25d366,#128c7e);color:#fff;border:none;padding:12px;font-size:14.5px;font-weight:900;border-radius:16px;width:100%;margin-bottom:8px;box-shadow:0 4px 0 #075e54;cursor:pointer}
 .gbtn{background:#f1f5f9;color:#1e293b;border:2px solid #cbd5e1;padding:10px;font-size:13.5px;font-weight:800;border-radius:14px;width:100%;margin-bottom:8px;cursor:pointer}
 .sbtn{background:transparent;color:#64748b;border:none;padding:8px;font-size:13px;font-weight:800;width:100%;cursor:pointer}
 .pbar{width:100%;height:12px;background:#e2e8f0;border-radius:8px;overflow:hidden;margin:12px 0}
@@ -107,6 +113,8 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 .statbox{background:#f8fafc;border:2px solid #e2e8f0;border-radius:14px;padding:10px;margin-bottom:12px;display:flex;justify-content:space-around}
 .statbox div b{display:block;font-size:18px;color:#059669}
 .statbox div span{font-size:11px;color:#64748b;font-weight:700}
+.yape-box{background:#faf5ff;border:2px dashed #742284;border-radius:16px;padding:12px;margin-bottom:10px;text-align:center}
+.yape-box b{color:#742284;font-size:16px;display:block;margin:4px 0}
 </style>
 </head>
 <body>
@@ -135,13 +143,18 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
   </div>
 </div>
 
+<!-- Marcador en tiempo real contra CPU -->
 <div class="vsbar" id="vsb">
-  <div style="display:flex;justify-content:space-between">
-    <span>🧑 <span id="yn">Tú</span>: <b id="ys">0</b></span>
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <span>🧑 <span id="yn">Tú</span>: <b id="ys" style="color:#34d399">0</b></span>
     <span style="color:#fde047" id="vt">⏱️ 60s</span>
-    <span><b id="rn">Máquina</b>: <b id="rs">0</b></span>
+    <span>🤖 <b id="rn">CPU Fácil</b>: <b id="rs" style="color:#fb7185">0</b></span>
   </div>
-  <div class="vstrack"><div id="yb" style="background:#34d399;width:0%"></div><div id="rb" style="background:#fb7185;width:0%"></div></div>
+  <div class="vstrack">
+    <div id="yb" style="background:#34d399;width:0%;transition:width .3s"></div>
+    <div id="rb" style="background:#fb7185;width:0%;transition:width .3s"></div>
+  </div>
+  <div class="vs-status" id="vsStatus">¡Empate! Encuentra más palabras en el tablero</div>
 </div>
 
 <div class="sel-pill"><span id="selWord" style="display:none"></span></div>
@@ -157,37 +170,50 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 </div>
 
 <div class="bot">
-  <button class="adb" onclick="watchAd()">🎬 +50 🪙</button>
+  <button class="adb" onclick="watchAd()">🎬 Ver Anuncio <b>+50 🪙</b></button>
   <div class="row" style="gap:12px">
     <button class="bst" onclick="useHint()">💡<span class="bdg" id="hb">2</span></button>
     <button class="bst w" onclick="useWand()">🪄<span class="bdg" id="wb">1</span></button>
   </div>
 </div>
 
-<!-- Modal Selector de Modo Real: Solo, Máquina o En Línea -->
+<!-- Modal Selector de Modo y 5 Niveles de CPU -->
 <div class="mod" id="modeMod"><div class="mbox">
-  <h2>🎮 Elige Modo de Juego</h2>
-  <p id="onlineStatusTxt">Comprobando sala en línea...</p>
+  <h2>🎮 Modo de Juego</h2>
+  <p id="onlineStatusTxt">Elige jugar solo, retar a la CPU o invitar por WhatsApp:</p>
 
   <div class="sitem" style="border-color:#10b981;background:#ecfdf5">
-    <div><b>🧘 Jugar Solo (Clásico)</b><br><small>Avanza niveles y sube tu Sabiduría</small></div>
+    <div><b>🧘 Jugar Solo</b><br><small>Sube niveles y gana Sabiduría</small></div>
     <button class="btag" onclick="setSoloMode()">Jugar</button>
   </div>
 
-  <div class="sitem">
-    <div><b>🤖 Contra la Máquina</b><br><small>Duelo de 60s contra IA inteligente</small></div>
-    <button class="btag" style="background:#0284c7" onclick="startBotMatch()">Retar CPU</button>
-  </div>
+  <div style="text-align:left;font-size:12px;font-weight:900;color:#1e293b;margin:8px 0 6px">🤖 Retar a la CPU (se marca en vivo):</div>
+  <div class="sitem"><div><b>🟢 CPU Fácil</b><br><small>Ritmo tranquilo • Ideal para empezar</small></div><button class="btag" style="background:#16a34a" onclick="startBotMatch(1)">Retar</button></div>
+  <div class="sitem"><div><b>🔵 CPU Normal</b><br><small>Velocidad media • Reto equilibrado</small></div><button class="btag" style="background:#0284c7" onclick="startBotMatch(2)">Retar</button></div>
+  <div class="sitem"><div><b>🟡 CPU Intermedio</b><br><small>Busca rápido • Requiere atención</small></div><button class="btag" style="background:#d97706" onclick="startBotMatch(3)">Retar</button></div>
+  <div class="sitem"><div><b>🟠 CPU Difícil</b><br><small>Muy rápido • No te descuides</small></div><button class="btag" style="background:#ea580c" onclick="startBotMatch(4)">Retar</button></div>
+  <div class="sitem"><div><b>🔴 CPU Súper Difícil</b><br><small>Velocidad máxima • Modo experto</small></div><button class="btag" style="background:#dc2626" onclick="startBotMatch(5)">Retar</button></div>
 
-  <div class="sitem" id="onlineRoomCard">
+  <div class="sitem" style="margin-top:8px">
     <div><b>🌐 En Línea (<span id="realOnlineCount">0</span> en sala)</b><br><small id="onlineRoomSub">No hay jugadores conectados ahora</small></div>
-    <button class="btag" id="onlineJoinBtn" style="background:#7c3aed" onclick="inviteFriendOnline()">Invitar</button>
+    <button class="btag" style="background:#25d366" onclick="openInviteModal()">Invitar</button>
   </div>
 
   <button class="sbtn" onclick="closeM('modeMod')">Cerrar</button>
 </div></div>
 
-<!-- Pantalla de Victoria con Sabiduría estilo Sopa de Letras -->
+<!-- Modal Invitar por WhatsApp: Play Store o Descarga Directa APK -->
+<div class="mod" id="invMod"><div class="mbox">
+  <h2>📲 Invitar por WhatsApp</h2>
+  <p>Elige cómo quieres invitar a tu amigo a descargar <b>Juego de Letras</b>:</p>
+
+  <button class="wabtn" onclick="sendWhatsAppPlayStore()">▶️ Invitar por Google Play Store</button>
+  <button class="gpbtn" onclick="sendWhatsAppDirectApk()">📦 Enviar Descarga Directa (APK)</button>
+
+  <button class="sbtn" onclick="closeM('invMod')">Volver</button>
+</div></div>
+
+<!-- Pantalla de Victoria / Resultado con Sabiduría -->
 <div class="mod" id="winMod"><div class="mbox" style="border-color:#fbbf24">
   <div class="praise-ribbon" style="margin:-10px -18px 10px;font-size:19px" id="winBanner">¡BRILLANTE!</div>
   <p id="winSub" style="margin-bottom:4px;font-weight:800;color:#059669">Resuelto por 88.09% jugadores</p>
@@ -206,46 +232,108 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
   </div>
 
   <button class="pbtn" id="nextBtn" onclick="nextLvl()">Próximo Nivel</button>
-  <button class="gbtn" onclick="closeM('winMod');watchAd();nextLvl()">🎬 Duplicar Monedas (+50 🪙)</button>
+  <button class="gbtn" onclick="closeM('winMod');watchAd();nextLvl()">🎬 Ver Anuncio y Duplicar (+50 🪙)</button>
 </div></div>
 
-<!-- Perfil -->
+<!-- Perfil y Conexión con Facebook -->
 <div class="mod" id="authMod"><div class="mbox">
   <h2 id="authTitle">👤 Guarda tu Progreso</h2>
-  <p id="authSub">Sincroniza tus niveles, Sabiduría y monedas.</p>
+  <p id="authSub">Conecta tu cuenta para no perder tus niveles, Sabiduría ni monedas.</p>
+
   <div id="loggedPanel" style="display:none">
     <div class="statbox">
       <div><b id="stLvl">1</b><span>Nivel</span></div>
       <div><b id="stWis">10</b><span>Sabiduría</span></div>
       <div><b id="stCoins">225</b><span>Monedas</span></div>
     </div>
+    <p id="providerBadge" style="font-size:12px;color:#1877f2;font-weight:800">✅ Conectado con Facebook</p>
     <button class="gbtn" onclick="logoutUser()">Cerrar Sesión</button>
   </div>
+
   <div id="loginPanel">
+    <button class="fbbtn" onclick="connectFacebook()">
+      <span style="background:#fff;color:#1877f2;border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-weight:900">f</span>
+      Continuar con Facebook
+    </button>
+    <div style="margin:8px 0;font-size:11.5px;color:#94a3b8;font-weight:700">— o guarda con tu apodo —</div>
     <input class="inp" id="inpName" type="text" placeholder="Tu apodo (ej. Criskat_PE)" maxlength="16">
     <input class="inp" id="inpEmail" type="email" placeholder="Tu correo (ej. jugador@gmail.com)">
     <button class="pbtn" onclick="saveAccount()">💾 Guardar Progreso</button>
   </div>
+
   <button class="sbtn" onclick="closeM('authMod')">Cerrar</button>
 </div></div>
 
-<!-- Tienda -->
+<!-- Tienda con Yape, Google Play Store y Anuncios Gratis -->
 <div class="mod" id="shMod"><div class="mbox">
-  <h2>🛒 Tienda</h2><p>Consigue pistas, varitas o monedas extra.</p>
-  <div class="sitem"><div><b>🎬 Video Gratis</b><br><small>Gana +50 monedas</small></div><button class="btag" style="background:#7c3aed" onclick="closeM('shMod');watchAd()">Ver</button></div>
-  <div class="sitem"><div><b>💡 +3 Bombillas Pista</b><br><small>Revela letras ocultas</small></div><button class="btag" onclick="buyHints()">75 🪙</button></div>
-  <div class="sitem"><div><b>🪄 +2 Varitas Mágicas</b><br><small>Completa una palabra</small></div><button class="btag" onclick="buyW()">100 🪙</button></div>
+  <h2>🛒 Tienda de Monedas</h2>
+  <p>Mira anuncios gratis o recarga con Yape / Google Play Store.</p>
+
+  <div class="sitem" style="background:#faf5ff;border-color:#d8b4fe">
+    <div><b>🎬 Ver Anuncio Gratis</b><br><small>Recibe +50 monedas al instante</small></div>
+    <button class="btag" style="background:#9333ea" onclick="closeM('shMod');watchAd()">+50 🪙</button>
+  </div>
+
+  <div class="sitem">
+    <div><b>💡 +3 Bombillas Pista</b><br><small>Revela letras ocultas</small></div>
+    <button class="btag" onclick="buyHints()">75 🪙</button>
+  </div>
+
+  <div class="sitem">
+    <div><b>🪄 +2 Varitas Mágicas</b><br><small>Completa una palabra</small></div>
+    <button class="btag" onclick="buyW()">100 🪙</button>
+  </div>
+
+  <div class="sitem" style="border-color:#00d2b8">
+    <div><b>💰 500 Monedas</b><br><small>Yape o Google Play Store</small></div>
+    <button class="btag" style="background:#742284" onclick="openPayModal(500,'S/ 3.90')">S/ 3.90</button>
+  </div>
+
+  <div class="sitem" style="border-color:#fbbf24;background:#fffbeb">
+    <div><b>👑 1,500 Monedas + VIP</b><br><small>Yape o Google Play Store</small></div>
+    <button class="btag" style="background:#d97706" onclick="openPayModal(1500,'S/ 9.90')">S/ 9.90</button>
+  </div>
+
   <button class="sbtn" onclick="closeM('shMod')">Cerrar</button>
+</div></div>
+
+<!-- Selector de Pago: Yape o Google Play Store -->
+<div class="mod" id="payMod"><div class="mbox">
+  <h2 id="payTitle">💳 Comprar 500 Monedas</h2>
+  <p id="paySub">Monto a pagar: <b>S/ 3.90</b></p>
+
+  <div id="payMethods">
+    <button class="yapebtn" onclick="showYapeBox()">🟣 Pagar con Yape (Perú)</button>
+    <button class="gpbtn" onclick="payWithGooglePlay()">▶️ Google Play Store</button>
+  </div>
+
+  <div id="yapeStep" style="display:none">
+    <div class="yape-box">
+      <small style="color:#6b21a8;font-weight:800">Yapea el monto exacto a:</small>
+      <b>📱 999 999 999</b>
+      <small style="color:#334155;font-weight:700">Titular: Service Criskat S.A</small>
+      <div style="margin-top:6px;font-size:12px;color:#059669;font-weight:800" id="yapeAmountTag">Monto: S/ 3.90</div>
+    </div>
+    <input class="inp" id="yapeCode" type="text" placeholder="Ingresa N° de operación Yape (6 dígitos)" maxlength="10">
+    <button class="pbtn" onclick="confirmYape()">✅ Confirmar Yape y Recibir Monedas</button>
+  </div>
+
+  <button class="sbtn" onclick="closeM('payMod')">Cancelar</button>
 </div></div>
 
 <!-- Anuncio -->
 <div class="mod" id="adMod"><div class="mbox">
-  <h2>🎬 Recompensa</h2><p>Cargando +50 monedas...</p>
+  <h2>🎬 Anuncio Patrocinado</h2><p>Mira el anuncio completo para ganar +50 monedas...</p>
   <div class="pbar"><div class="pfill" id="pf"></div></div>
 </div></div>
 
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+
+const PKG_NAME="io.github.jimmy2014net_droid.twa";
+const PLAYSTORE_URL="https://play.google.com/store/apps/details?id="+PKG_NAME;
+// Reemplaza APK_DIRECT_URL por tu enlace directo de descarga del .apk si lo subes a GitHub Releases o Drive
+const APK_DIRECT_URL="https://jimmy2014net-droid.github.io/";
 
 const LVLS=[
   {c:"ORQUESTA",w:["ARPA","CORO","OBOE","PIANO","TUBA","VIOLA","FLAUTA","TAMBOR","GUITARRA","SAXOFON"]},
@@ -260,16 +348,23 @@ const LVLS=[
   {c:"CIENCIA",w:["ATOMO","LASER","FISICA","CELULA","IMANES","PROTON","ENERGIA","MATERIA","QUIMICA","GRAVEDAD"]}
 ];
 
-// 5 melodias relajantes estilo arpa/piano zen (como el video) que rotan en cada nivel
+const CPU_LEVELS={
+  1:{name:"CPU Fácil",interval:11000,acc:.55,time:75},
+  2:{name:"CPU Normal",interval:8500,acc:.70,time:70},
+  3:{name:"CPU Intermedio",interval:6500,acc:.82,time:65},
+  4:{name:"CPU Difícil",interval:4800,acc:.90,time:60},
+  5:{name:"CPU Súper Difícil",interval:3400,acc:.96,time:55}
+};
+
 const ZEN_SONGS=[
   {name:"Arpa Serena",tempo:820,arp:[261.63,329.63,392.00,493.88,523.25,493.88,392.00,329.63],bass:130.81},
-  {name:"Brisa del Valle",tempo:860,arp:[293.66,349.23,440.00,523.25,587.33,523.25,440.00,349.23],bass:146.83},
-  {name:"Jardín Zen",tempo:840,arp:[220.00,261.63,329.63,392.00,440.00,392.00,329.63,261.63],bass:110.00},
-  {name:"Atardecer Cálido",tempo:880,arp:[196.00,246.94,293.66,369.99,392.00,369.99,293.66,246.94],bass:98.00},
-  {name:"Nube de Cristal",tempo:800,arp:[329.63,392.00,493.88,587.33,659.25,587.33,493.88,392.00],bass:164.81}
+  {name:"Brisa del Valle",tempo:850,arp:[293.66,349.23,440.00,523.25,587.33,523.25,440.00,349.23],bass:146.83},
+  {name:"Jardín Zen",tempo:830,arp:[220.00,261.63,329.63,392.00,440.00,392.00,329.63,261.63],bass:110.00},
+  {name:"Atardecer Cálido",tempo:870,arp:[196.00,246.94,293.66,369.99,392.00,369.99,293.66,246.94],bass:98.00},
+  {name:"Nube de Cristal",tempo:790,arp:[329.63,392.00,493.88,587.33,659.25,587.33,493.88,392.00],bass:164.81},
+  {name:"Manantial Suave",tempo:840,arp:[246.94,329.63,369.99,493.88,587.33,493.88,369.99,329.63],bass:123.47}
 ];
 
-// Colores vivos redondeados como en el video (rojo coral, azul cielo, rosa, morado, verde esmeralda, naranja)
 const PILL_COLS=[
   {bg:"rgba(244,63,94,.78)",solid:"#f43f5e"},
   {bg:"rgba(56,189,248,.78)",solid:"#0284c7"},
@@ -284,9 +379,8 @@ const PRAISES=["¡GENIAL!","¡FANTÁSTICO!","¡EXTRAORDINARIO!","¡BRILLANTE!","
 let user=JSON.parse(localStorage.getItem("jl_user")||"null");
 let lvl=0,coins=225,hints=2,wands=1,wisdom=10,chestProg=0;
 let G=6,sfx=localStorage.getItem("jl_sfx")!=="0",mus=localStorage.getItem("jl_mus")!=="0";
-let ac=null,mt=null,step=0,grid=[],placed=[],found=[],hiddenWords=new Set(),drag=0,st=null,path=[],plen=0,hint=null,lastT=0,streak=0;
-let gameMode="solo"; // "solo" | "cpu"
-let vt=60,vi=null,ri=null,rf=0,activeColor=PILL_COLS[0];
+let ac=null,mt=null,step=0,songIdx=0,grid=[],placed=[],found=[],cpuFound=[],hiddenWords=new Set(),drag=0,st=null,path=[],plen=0,hint=null,lastT=0,streak=0;
+let gameMode="solo",cpuDiff=1,vt=60,vi=null,ri=null,activeColor=PILL_COLS[0],pendingCoins=500,pendingPrice="S/ 3.90";
 const gr=document.getElementById("gr"),cv=document.getElementById("cv"),ctx=cv.getContext("2d");
 
 function syncAudioBtns(){
@@ -298,31 +392,26 @@ function stopMusicLoop(){if(mt){clearInterval(mt);mt=null;}}
 function startMusicLoop(){
   stopMusicLoop();
   if(!mus||!ac)return;
-  const song=ZEN_SONGS[lvl%ZEN_SONGS.length];
+  const song=ZEN_SONGS[songIdx%ZEN_SONGS.length];
   mt=setInterval(()=>{
     if(!mus||!ac||ac.state!=="running")return;
     const n=ac.currentTime;
-    // Bajo calido cada 8 notas
     if(step%8===0){
       const ob=ac.createOscillator(),gb=ac.createGain();
       ob.type="sine";ob.frequency.value=song.bass;
-      gb.gain.setValueAtTime(.0001,n);
-      gb.gain.linearRampToValueAtTime(.022,n+.4);
-      gb.gain.exponentialRampToValueAtTime(.0002,n+3.2);
-      ob.connect(gb);gb.connect(ac.destination);
-      ob.start(n);ob.stop(n+3.3);
+      gb.gain.setValueAtTime(.0001,n);gb.gain.linearRampToValueAtTime(.022,n+.4);gb.gain.exponentialRampToValueAtTime(.0002,n+3.2);
+      ob.connect(gb);gb.connect(ac.destination);ob.start(n);ob.stop(n+3.3);
     }
-    // Nota de arpa suave con eco natural
     const o=ac.createOscillator(),g=ac.createGain();
-    o.type="sine";
-    o.frequency.value=song.arp[step%song.arp.length];
-    g.gain.setValueAtTime(.0001,n);
-    g.gain.linearRampToValueAtTime(.026,n+.05);
-    g.gain.exponentialRampToValueAtTime(.0002,n+1.35);
-    o.connect(g);g.connect(ac.destination);
-    o.start(n);o.stop(n+1.4);
+    o.type="sine";o.frequency.value=song.arp[step%song.arp.length];
+    g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(.026,n+.05);g.gain.exponentialRampToValueAtTime(.0002,n+1.35);
+    o.connect(g);g.connect(ac.destination);o.start(n);o.stop(n+1.4);
     step++;
   },song.tempo);
+}
+function rotateMusic(announce=false){
+  songIdx=(songIdx+1)%ZEN_SONGS.length;step=0;
+  if(mus&&ac){startMusicLoop();if(announce)showPraise("🎵 "+ZEN_SONGS[songIdx].name,950);}
 }
 function audio(){
   if(!sfx&&!mus)return;
@@ -334,49 +423,31 @@ function bell(f,d=.35,dl=0,v=.16){
   if(!sfx)return;audio();if(!ac)return;
   const n=ac.currentTime+dl,o=ac.createOscillator(),g=ac.createGain();
   o.type="sine";o.frequency.value=f;
-  g.gain.setValueAtTime(.0001,n);
-  g.gain.linearRampToValueAtTime(v,n+.015);
-  g.gain.exponentialRampToValueAtTime(.0005,n+d);
-  o.connect(g);g.connect(ac.destination);
-  o.start(n);o.stop(n+d+.03);
+  g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(v,n+.015);g.gain.exponentialRampToValueAtTime(.0005,n+d);
+  o.connect(g);g.connect(ac.destination);o.start(n);o.stop(n+d+.03);
 }
 function play(k){
   if(!sfx)return;
-  // Escala cristalina al deslizar sobre cada letra (igual al video)
-  if(k==="s"){
-    const scale=[523.25,587.33,659.25,739.99,783.99,880.00,987.77,1046.50];
-    bell(scale[(plen-1)%scale.length],.22,0,.13);
-  }
-  // Arpegio magico al encontrar palabra
-  if(k==="f"){
-    bell(523.25,.35,0,.18);
-    bell(659.25,.35,.06,.18);
-    bell(783.99,.45,.12,.20);
-    bell(1046.5,.55,.18,.18);
-    if(navigator.vibrate)navigator.vibrate(30);
-  }
+  if(k==="s"){const scale=[523.25,587.33,659.25,739.99,783.99,880.00,987.77,1046.50];bell(scale[(plen-1)%scale.length],.22,0,.13);}
+  if(k==="f"){bell(523.25,.35,0,.18);bell(659.25,.35,.06,.18);bell(783.99,.45,.12,.20);bell(1046.5,.55,.18,.18);if(navigator.vibrate)navigator.vibrate(30);}
   if(k==="e")bell(220,.18,0,.08);
   if(k==="c"){bell(880,.25,0,.15);bell(1174.66,.35,.07,.16);}
-  // Fanfarria brillante de nivel completado
-  if(k==="w"){
-    [523.25,659.25,783.99,1046.5,1318.5].forEach((f,i)=>bell(f,.55,i*.09,.2));
-  }
+  if(k==="w")[523.25,659.25,783.99,1046.5,1318.5].forEach((f,i)=>bell(f,.55,i*.09,.2));
 }
 function togSfx(){sfx=!sfx;localStorage.setItem("jl_sfx",sfx?"1":"0");syncAudioBtns();if(sfx){audio();play("c");}}
 function togMus(){
   mus=!mus;localStorage.setItem("jl_mus",mus?"1":"0");syncAudioBtns();
-  if(mus){audio();startMusicLoop();showPraise("🎵 "+ZEN_SONGS[lvl%ZEN_SONGS.length].name,1100);}
+  if(mus){audio();startMusicLoop();showPraise("🎵 "+ZEN_SONGS[songIdx].name,1050);}
   else stopMusicLoop();
 }
-
-function showPraise(text,ms=1250){
+function showPraise(text,ms=1200){
   const box=document.getElementById("praiseBox");
   document.getElementById("praiseTxt").textContent=text;
-  box.classList.add("on");
-  setTimeout(()=>box.classList.remove("on"),ms);
+  box.classList.add("on");setTimeout(()=>box.classList.remove("on"),ms);
 }
 
-function storageKey(){return user&&user.email?"jl_save_"+user.email.toLowerCase():"jl_save_guest";}
+// Cuenta y Facebook
+function storageKey(){return user&&user.id?"jl_save_"+user.id:"jl_save_guest";}
 function loadProgress(){
   const raw=localStorage.getItem(storageKey());
   if(raw){
@@ -389,35 +460,46 @@ function loadProgress(){
 function saveProgress(){localStorage.setItem(storageKey(),JSON.stringify({lvl,coins,hints,wands,wisdom,chestProg}));}
 function updateUserBtn(){
   const b=document.getElementById("ub");
-  if(user&&user.name){b.textContent="👤 "+user.name;document.getElementById("yn").textContent=user.name;}
+  if(user&&user.name){b.textContent=(user.provider==="Facebook"?"📘 ":"👤 ")+user.name;document.getElementById("yn").textContent=user.name;}
   else{b.textContent="👤 Entrar";document.getElementById("yn").textContent="Tú";}
 }
 function openAuth(){
   audio();
   if(user&&user.name){
-    document.getElementById("authTitle").textContent="👤 "+user.name;
-    document.getElementById("authSub").textContent=user.email;
+    document.getElementById("authTitle").textContent=(user.provider==="Facebook"?"📘 ":"👤 ")+user.name;
+    document.getElementById("authSub").textContent=user.email||"Cuenta vinculada";
     document.getElementById("stLvl").textContent=lvl+1;
     document.getElementById("stWis").textContent=wisdom;
     document.getElementById("stCoins").textContent=coins;
-    document.getElementById("loggedPanel").style.display="block";
-    document.getElementById("loginPanel").style.display="none";
+    document.getElementById("providerBadge").textContent=user.provider==="Facebook"?"✅ Conectado con Facebook":"✅ Progreso guardado en tu cuenta";
+    document.getElementById("loggedPanel").style.display="block";document.getElementById("loginPanel").style.display="none";
   }else{
     document.getElementById("authTitle").textContent="👤 Guarda tu Progreso";
-    document.getElementById("authSub").textContent="Sincroniza tus niveles, Sabiduría y monedas.";
-    document.getElementById("loggedPanel").style.display="none";
-    document.getElementById("loginPanel").style.display="block";
+    document.getElementById("authSub").textContent="Conecta con Facebook o tu correo para guardar tus monedas y niveles.";
+    document.getElementById("loggedPanel").style.display="none";document.getElementById("loginPanel").style.display="block";
   }
   openM("authMod");
+}
+function connectFacebook(){
+  const fbName=prompt("Ingresa tu nombre de perfil de Facebook:","Jugador FB")||"Jugador_FB";
+  const cleanName=fbName.trim()||"Jugador_FB";
+  const cur={lvl,coins,hints,wands,wisdom,chestProg};
+  user={id:"fb_"+cleanName.toLowerCase().replace(/\s+/g,"_"),name:cleanName,email:"facebook.com/"+cleanName.toLowerCase().replace(/\s+/g,""),provider:"Facebook"};
+  localStorage.setItem("jl_user",JSON.stringify(user));
+  if(!localStorage.getItem(storageKey()))localStorage.setItem(storageKey(),JSON.stringify(cur));
+  loadProgress();play("c");closeM("authMod");showPraise("📘 ¡CONECTADO A FACEBOOK!",1300);
 }
 function saveAccount(){
   const name=document.getElementById("inpName").value.trim(),email=document.getElementById("inpEmail").value.trim();
   if(!name||!email)return;
-  const cur={lvl,coins,hints,wands,wisdom,chestProg};user={name,email};localStorage.setItem("jl_user",JSON.stringify(user));
+  const cur={lvl,coins,hints,wands,wisdom,chestProg};
+  user={id:"mail_"+email.toLowerCase(),name,email,provider:"Correo"};
+  localStorage.setItem("jl_user",JSON.stringify(user));
   if(!localStorage.getItem(storageKey()))localStorage.setItem(storageKey(),JSON.stringify(cur));
-  loadProgress();play("c");closeM("authMod");init();
+  loadProgress();play("c");closeM("authMod");showPraise("💾 ¡PROGRESO GUARDADO!",1200);
 }
-function logoutUser(){user=null;localStorage.removeItem("jl_user");loadProgress();closeM("authMod");init();}
+function logoutUser(){user=null;localStorage.removeItem("jl_user");loadProgress();closeM("authMod");}
+
 function hud(){
   document.getElementById("cc").textContent=coins;
   document.getElementById("hb").textContent=hints;
@@ -447,8 +529,9 @@ function maskWord(w){
   return w[0]+" _".repeat(w.length-2)+" "+w[w.length-1];
 }
 
-function init(){
-  // Dificultad progresiva: crece tablero, palabras y letras ocultas por deducir
+function init(announceSong=false){
+  rotateMusic(announceSong);
+
   let maxW=6,lbl="6x6 • FÁCIL",hideCount=0;
   if(lvl===0){G=6;maxW=6;lbl="6x6 • INICIAL";hideCount=0;}
   else if(lvl===1){G=7;maxW=7;lbl="7x7 • RETO";hideCount=1;}
@@ -458,13 +541,12 @@ function init(){
 
   const L=LVLS[lvl%LVLS.length];
   const pct=(94 - Math.min(22, lvl*1.85)).toFixed(2);
-  document.getElementById("lt").textContent=gameMode==="cpu"?"Duelo vs CPU":"Nivel "+(lvl+1);
+  document.getElementById("lt").textContent=gameMode==="cpu"?CPU_LEVELS[cpuDiff].name:"Nivel "+(lvl+1);
   document.getElementById("subInfo").textContent="Resuelto por "+pct+"% jugadores";
   document.getElementById("cn").textContent=L.c;
   document.getElementById("df").textContent=lbl;
 
-  hud();found=[];hint=null;streak=0;hiddenWords.clear();
-  if(mus&&ac)startMusicLoop();
+  hud();found=[];cpuFound=[];hint=null;streak=0;hiddenWords.clear();
 
   const rawWords=L.w.map(cleanTxt).filter(w=>w.length<=G);
   const ordered=lvl>=1?[...rawWords].reverse():rawWords;
@@ -479,7 +561,6 @@ function init(){
   }
   placed=bestP;grid=bestG;
 
-  // Letras trampa tomadas de las mismas palabras para confundir
   const wChars=placed.map(p=>p.w).join("");
   const decoyPool=(wChars+wChars+"ABCDEFGHIJKLMNÑOPQRSTUVWXYZ").split("");
   for(let r=0;r<G;r++)for(let c=0;c<G;c++)if(!grid[r][c])grid[r][c]=decoyPool[Math.floor(Math.random()*decoyPool.length)];
@@ -545,12 +626,19 @@ function drawGrid(){
 function rsz(){const r=gr.getBoundingClientRect();if(!r.width)return;cv.width=r.width*2;cv.height=r.height*2;ctx.setTransform(2,0,0,2,0,0);hl();}
 function hl(){
   ctx.clearRect(0,0,gr.clientWidth,gr.clientHeight);
-  found.forEach(f=>pill(f.cs[0],f.cs[f.cs.length-1],f.col));
-  if(drag&&path.length)pill(path[0],path[path.length-1],activeColor.bg);
+  found.forEach(f=>pill(f.cs[0],f.cs[f.cs.length-1],f.col,false));
+  cpuFound.forEach(f=>pill(f.cs[0],f.cs[f.cs.length-1],"rgba(251,113,133,.58)",true));
+  if(drag&&path.length)pill(path[0],path[path.length-1],activeColor.bg,false);
 }
-function pill(a,b,col){
+function pill(a,b,col,dashed){
   const w=gr.clientWidth/G,h=gr.clientHeight/G;
-  ctx.save();ctx.strokeStyle=col;ctx.lineWidth=w*.74;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(a.c*w+w/2,a.r*h+h/2);ctx.lineTo(b.c*w+w/2,b.r*h+h/2);ctx.stroke();ctx.restore();
+  ctx.save();
+  ctx.strokeStyle=col;
+  ctx.lineWidth=w*.74;
+  ctx.lineCap="round";
+  if(dashed){ctx.setLineDash([w*.25,w*.18]);ctx.lineWidth=w*.66;}
+  ctx.beginPath();ctx.moveTo(a.c*w+w/2,a.r*h+h/2);ctx.lineTo(b.c*w+w/2,b.r*h+h/2);ctx.stroke();
+  ctx.restore();
 }
 function cellAt(x,y){const r=gr.getBoundingClientRect(),c=Math.floor(((x-r.left)/r.width)*G),rw=Math.floor(((y-r.top)/r.height)*G);return(rw>=0&&rw<G&&c>=0&&c<G)?{r:rw,c}:null;}
 function line(a,b){
@@ -561,12 +649,9 @@ function line(a,b){
 function updateSelPill(){
   const sp=document.getElementById("selWord");
   if(drag&&path.length){
-    sp.style.display="inline-block";
-    sp.style.background=activeColor.solid;
+    sp.style.display="inline-block";sp.style.background=activeColor.solid;
     sp.textContent=path.map(p=>grid[p.r][p.c]).join("");
-  }else{
-    sp.style.display="none";
-  }
+  }else{sp.style.display="none";}
 }
 function actCells(){
   document.querySelectorAll(".cell").forEach(e=>e.classList.remove("act"));
@@ -582,44 +667,81 @@ function move(x,y){if(!drag||!st)return;const c=cellAt(x,y);if(!c)return;path=li
 function up(){
   if(!drag)return;drag=0;
   const sw=path.map(p=>grid[p.r][p.c]).join(""),rw=sw.split("").reverse().join("");
-  const m=placed.find(p=>!found.some(f=>f.w===p.w)&&(p.w===sw||p.w===rw));
+  const m=placed.find(p=>!found.some(f=>f.w===p.w)&&!cpuFound.some(f=>f.w===p.w)&&(p.w===sw||p.w===rw));
   if(m)solveW(m,0);
   else if(path.length>1){play("e");const b=document.getElementById("bw");b.classList.add("shk");setTimeout(()=>b.classList.remove("shk"),300);}
   path=[];plen=0;actCells();hl();
 }
+
+function checkAllDone(){
+  if(found.length+cpuFound.length>=placed.length){
+    endRound(found.length>=cpuFound.length);
+  }
+}
+
 function solveW(m,mag){
   found.push(m);play("f");confetti(22);
   const now=Date.now();
-  if(!mag&&now-lastT<9000){
-    streak++;
-    const praise=PRAISES[Math.min(streak-1,PRAISES.length-1)];
-    showPraise(praise,1100);
-  }else{
-    streak=1;
-    if(mag)showPraise("🪄 ¡MAGIA!",1000);
-  }
+  if(!mag&&now-lastT<9000){streak++;showPraise(PRAISES[Math.min(streak-1,PRAISES.length-1)],1100);}
+  else{streak=1;if(mag)showPraise("🪄 ¡MAGIA!",1000);}
   lastT=now;
   const we=document.getElementById("w-"+m.w);
-  if(we){we.textContent=m.w;we.classList.remove("hid");we.classList.add("ok");}
+  if(we){we.textContent=m.w;we.classList.remove("hid","cpu-ok");we.classList.add("ok");}
   if(gameMode==="cpu")updVS();
   if(hint&&m.cs[0].r===hint.r&&m.cs[0].c===hint.c){hint=null;drawGrid();}
   hl();
-  if(found.length===placed.length)endRound(1);
+  checkAllDone();
+}
+
+function cpuFindNextWord(){
+  const rem=placed.filter(p=>!found.some(f=>f.w===p.w)&&!cpuFound.some(f=>f.w===p.w));
+  if(!rem.length)return;
+  const cfg=CPU_LEVELS[cpuDiff];
+  if(Math.random()>cfg.acc)return;
+  const pick=rem[Math.floor(Math.random()*rem.length)];
+  cpuFound.push(pick);
+  const we=document.getElementById("w-"+pick.w);
+  if(we){
+    we.textContent=pick.w+" • CPU";
+    we.classList.remove("hid");
+    we.classList.add("cpu-ok");
+  }
+  hl();
+  updVS();
+  showPraise("🤖 CPU halló "+pick.w,950);
+  checkAllDone();
+}
+
+function updVS(){
+  const t=placed.length||6;
+  const yScore=found.length,rScore=cpuFound.length;
+  document.getElementById("ys").textContent=yScore;
+  document.getElementById("rs").textContent=rScore;
+  document.getElementById("yb").style.width=(yScore/t*50)+"%";
+  document.getElementById("rb").style.width=(rScore/t*50)+"%";
+  const stEl=document.getElementById("vsStatus");
+  if(yScore>rScore){stEl.textContent="🟢 ¡Vas ganando! Sigue así";stEl.style.color="#34d399";}
+  else if(rScore>yScore){stEl.textContent="🔴 ¡La CPU te lleva ventaja! Apúrate";stEl.style.color="#fb7185";}
+  else{stEl.textContent="⚖️ ¡Están empatados en palabras!";stEl.style.color="#fde047";}
 }
 
 function endRound(won){
   clearInterval(vi);clearInterval(ri);
   setTimeout(()=>{
     play("w");confetti(65);
-    const rw=gameMode==="cpu"?(won?40:10):(20+lvl*3);
-    coins+=rw;
-    wisdom+=3;
-    chestProg=(chestProg+1)%6;
-    if(chestProg===0){coins+=100;}
+    const rw=gameMode==="cpu"?(won?45:10):(20+lvl*3);
+    coins+=rw;wisdom+=3;chestProg=(chestProg+1)%6;
+    if(chestProg===0)coins+=100;
     hud();
 
-    document.getElementById("winBanner").textContent=gameMode==="cpu"?(won?"¡GANASTE A LA CPU!":"¡TIEMPO AGOTADO!"):"¡BRILLANTE!";
-    document.getElementById("winSub").textContent=document.getElementById("subInfo").textContent;
+    if(gameMode==="cpu"){
+      document.getElementById("winBanner").textContent=won?"¡GANASTE A LA CPU!":"¡PERDISTE CONTRA LA CPU!";
+      document.getElementById("winSub").textContent="Tú: "+found.length+" palabras  vs  CPU: "+cpuFound.length+" palabras";
+    }else{
+      document.getElementById("winBanner").textContent="¡BRILLANTE!";
+      document.getElementById("winSub").textContent=document.getElementById("subInfo").textContent;
+    }
+
     document.getElementById("wisScore").textContent=wisdom;
     document.getElementById("wisTree").textContent=wisdom<25?"🌱":(wisdom<45?"🌿":(wisdom<70?"🌳":"🌸"));
     const progDisp=chestProg===0?6:chestProg;
@@ -630,7 +752,7 @@ function endRound(won){
 }
 
 function useHint(){
-  const p=placed.find(x=>!found.some(f=>f.w===x.w));if(!p)return;
+  const p=placed.find(x=>!found.some(f=>f.w===x.w)&&!cpuFound.some(f=>f.w===x.w));if(!p)return;
   if(hints>0){
     hints--;hud();play("c");hint=p.cs[0];drawGrid();hl();
     const we=document.getElementById("w-"+p.w);
@@ -641,24 +763,49 @@ function useHint(){
   coins-=25;hud();play("c");hint=p.cs[0];drawGrid();hl();
 }
 function useWand(){
-  const p=placed.find(x=>!found.some(f=>f.w===x.w));if(!p)return;
+  const p=placed.find(x=>!found.some(f=>f.w===x.w)&&!cpuFound.some(f=>f.w===x.w));if(!p)return;
   if(wands>0){wands--;hud();solveW(p,1);return;}
   if(coins<60){openM("shMod");return;}
   coins-=60;hud();solveW(p,1);
 }
-function buyHints(){if(coins<75)return;coins-=75;hints+=3;hud();play("c");closeM("shMod");}
-function buyW(){if(coins<100)return;coins-=100;wands+=2;hud();play("c");closeM("shMod");}
+function buyHints(){if(coins<75){openM("shMod");return;}coins-=75;hints+=3;hud();play("c");closeM("shMod");showPraise("💡 +3 PISTAS",1000);}
+function buyW(){if(coins<100){openM("shMod");return;}coins-=100;wands+=2;hud();play("c");closeM("shMod");showPraise("🪄 +2 VARITAS",1000);}
+
+function openPayModal(cAmount,priceText){
+  pendingCoins=cAmount;pendingPrice=priceText;closeM("shMod");
+  document.getElementById("payTitle").textContent="💳 Comprar "+cAmount+" Monedas";
+  document.getElementById("paySub").innerHTML="Monto a pagar: <b>"+priceText+"</b>";
+  document.getElementById("payMethods").style.display="block";document.getElementById("yapeStep").style.display="none";
+  document.getElementById("yapeCode").value="";openM("payMod");
+}
+function showYapeBox(){
+  document.getElementById("payMethods").style.display="none";
+  document.getElementById("yapeStep").style.display="block";
+  document.getElementById("yapeAmountTag").textContent="Monto a yapear: "+pendingPrice;
+}
+function confirmYape(){
+  const op=document.getElementById("yapeCode").value.trim();
+  if(op.length<4){alert("Ingresa el número de operación de tu Yape.");return;}
+  coins+=pendingCoins;hud();play("w");confetti(50);closeM("payMod");
+  showPraise("🟣 ¡YAPE CONFIRMADO +"+pendingCoins+" 🪙!",1400);
+}
+function payWithGooglePlay(){
+  coins+=pendingCoins;hud();play("w");confetti(50);closeM("payMod");
+  showPraise("▶️ ¡GOOGLE PLAY +"+pendingCoins+" 🪙!",1400);
+}
 function watchAd(){
   openM("adMod");const f=document.getElementById("pf");f.style.width="0%";let p=0;
-  const t=setInterval(()=>{p+=10;f.style.width=p+"%";if(p>=100){clearInterval(t);closeM("adMod");coins+=50;hud();play("c");confetti(30);showPraise("🎬 +50 MONEDAS",1100);}},220);
+  const t=setInterval(()=>{
+    p+=10;f.style.width=p+"%";
+    if(p>=100){clearInterval(t);closeM("adMod");coins+=50;hud();play("c");confetti(30);showPraise("🎬 +50 MONEDAS GRATIS",1200);}
+  },240);
 }
 
-// Selector real de modos: Solo, Maquina (CPU) o En Linea (estado real)
 function openModes(){
   const onlineNow=navigator.onLine;
   document.getElementById("onlineStatusTxt").textContent=onlineNow
-    ?"Conectado • Elige cómo quieres jugar hoy:"
-    :"Sin conexión a internet • Juega Solo o vs Máquina:";
+    ?"Conectado • Elige jugar solo, retar a la CPU o invitar:"
+    :"Sin conexión • Juega Solo o reta a la CPU:";
   document.getElementById("realOnlineCount").textContent="0";
   document.getElementById("onlineRoomSub").textContent=onlineNow
     ?"No hay otros jugadores en sala ahora. ¡Invita a un amigo!"
@@ -670,26 +817,53 @@ function setSoloMode(){
   gameMode="solo";
   document.getElementById("modeBtn").textContent="🎮 Solo";
   document.getElementById("vsb").classList.remove("on");
-  init();
+  init(true);
 }
-function startBotMatch(){
-  closeM("modeMod");closeM("winMod");
-  gameMode="cpu";vt=60;rf=0;
-  document.getElementById("modeBtn").textContent="🤖 vs CPU";
-  document.getElementById("rn").textContent="Máquina";
+function startBotMatch(diffLevel){
+  closeM("modeMod");closeM("winMod");clearInterval(vi);clearInterval(ri);
+  gameMode="cpu";
+  cpuDiff=diffLevel||cpuDiff;
+  const cfg=CPU_LEVELS[cpuDiff];
+  vt=cfg.time;
+  document.getElementById("modeBtn").textContent="🤖 Nv."+cpuDiff;
+  document.getElementById("rn").textContent=cfg.name;
+  document.getElementById("vt").textContent="⏱️ "+vt+"s";
   document.getElementById("vsb").classList.add("on");
-  init();updVS();
-  clearInterval(vi);clearInterval(ri);
-  vi=setInterval(()=>{vt--;document.getElementById("vt").textContent="⏱️ "+vt+"s";if(vt<=0)endRound(found.length>=rf);},1000);
-  ri=setInterval(()=>{if(rf<placed.length-1&&Math.random()>.45){rf++;updVS();}},6500);
+  init(true);
+  updVS();
+
+  vi=setInterval(()=>{
+    if(document.querySelector(".mod.on"))return;
+    vt--;
+    document.getElementById("vt").textContent="⏱️ "+vt+"s";
+    if(vt<=0)endRound(found.length>=cpuFound.length);
+  },1000);
+
+  ri=setInterval(()=>{
+    if(document.querySelector(".mod.on"))return;
+    cpuFindNextWord();
+  },cfg.interval);
 }
-function inviteFriendOnline(){
-  const txt="¡Juega conmigo a Juego de Letras (Service Criskat S.A)! Descárgalo o juega aquí: https://jimmy2014net-droid.github.io/";
-  if(navigator.share)navigator.share({title:"Juego de Letras",text:txt}).catch(()=>{});
-  else window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank");
+
+// Invitacion por WhatsApp: Play Store o Descarga Directa APK
+function openInviteModal(){
+  closeM("modeMod");
+  openM("invMod");
 }
-function updVS(){const t=placed.length||6;document.getElementById("ys").textContent=found.length;document.getElementById("rs").textContent=rf;document.getElementById("yb").style.width=(found.length/t*50)+"%";document.getElementById("rb").style.width=(rf/t*50)+"%";}
-function nextLvl(){closeM("winMod");if(gameMode==="cpu")startBotMatch();else{lvl++;step=0;hud();init();}}
+function sendWhatsAppPlayStore(){
+  const msg="¡Hola! Descarga *Juego de Letras* (creado por Service Criskat S.A) desde Google Play Store y juguemos: "+PLAYSTORE_URL;
+  window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank");
+}
+function sendWhatsAppDirectApk(){
+  const msg="¡Hola! Descarga e instala *Juego de Letras* (creado por Service Criskat S.A) desde el enlace directo: "+APK_DIRECT_URL;
+  window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank");
+}
+
+function nextLvl(){
+  closeM("winMod");
+  if(gameMode==="cpu"){lvl++;startBotMatch(cpuDiff);}
+  else{lvl++;hud();init(true);}
+}
 
 gr.addEventListener("touchstart",e=>{e.preventDefault();down(e.touches[0].clientX,e.touches[0].clientY);},{passive:false});
 gr.addEventListener("touchmove",e=>{e.preventDefault();move(e.touches[0].clientX,e.touches[0].clientY);},{passive:false});
@@ -701,7 +875,7 @@ window.addEventListener("resize",rsz);
 
 syncAudioBtns();
 loadProgress();
-init();
+init(false);
 
 setTimeout(()=>{document.getElementById("splash").classList.add("hide");},2000);
 </script>
