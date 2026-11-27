@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#ec4899">
+<meta name="theme-color" content="#10b981">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -11,91 +11,116 @@
 <style>
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;touch-action:none;font-family:system-ui,-apple-system,sans-serif}
 html,body{margin:0;padding:0;width:100%;height:100dvh;overflow:hidden}
-body{display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:radial-gradient(circle at top,#ff7eb3,#db2777 50%,#581c87);color:#fff;padding:8px 0 12px;position:relative}
-body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(circle at 15% 20%,rgba(255,255,255,.15) 0 18px,transparent 19px),radial-gradient(circle at 85% 30%,rgba(255,255,255,.12) 0 26px,transparent 27px),radial-gradient(circle at 20% 80%,rgba(255,255,255,.14) 0 22px,transparent 23px);pointer-events:none;z-index:0}
-#cf{position:fixed;inset:0;pointer-events:none;z-index:35}
-.splash{position:fixed;inset:0;z-index:99;background:radial-gradient(circle at top,#ec4899,#7e22ce 60%,#3b0764);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .45s ease,visibility .45s ease}
+body{display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:linear-gradient(160deg,#1e1b4b 0%,#4c1d95 45%,#9d174d 100%);color:#fff;padding:8px 0 12px;position:relative}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle at 20% 15%,rgba(255,255,255,.14),transparent 45%),radial-gradient(circle at 80% 85%,rgba(251,191,36,.14),transparent 50%);pointer-events:none;z-index:0}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:55}
+
+/* Pantalla de bienvenida Service Criskat S.A */
+.splash{position:fixed;inset:0;z-index:99;background:radial-gradient(circle at top,#059669,#1e1b4b 70%,#0f172a);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .45s ease,visibility .45s ease}
 .splash.hide{opacity:0;visibility:hidden;pointer-events:none}
-.splash-icon{width:92px;height:92px;border-radius:24px;border:4px solid #fde047;box-shadow:0 10px 25px rgba(0,0,0,.35);margin-bottom:14px;animation:popIn .6s ease}
-.splash h1{margin:0 0 6px;font-size:28px;font-weight:900;text-shadow:0 3px 0 #831843}
-.splash .brand{background:rgba(255,255,255,.15);border:2px solid #fbcfe8;padding:8px 18px;border-radius:20px;font-size:14px;font-weight:900;color:#fde047;letter-spacing:.5px;margin-top:8px}
+.splash-icon{width:92px;height:92px;border-radius:24px;border:4px solid #fde047;box-shadow:0 10px 25px rgba(0,0,0,.4);margin-bottom:14px;animation:popIn .6s ease}
+.splash h1{margin:0 0 6px;font-size:28px;font-weight:900;text-shadow:0 3px 0 #064e3b}
+.splash .brand{background:rgba(255,255,255,.14);border:2px solid #6ee7b7;padding:8px 18px;border-radius:20px;font-size:14px;font-weight:900;color:#fde047;letter-spacing:.5px;margin-top:8px}
 @keyframes popIn{0%{transform:scale(.5);opacity:0}80%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+
+/* Cinta de elogio estilo Sopa de Letras */
+.praise-banner{position:fixed;top:43%;left:50%;transform:translate(-50%,-50%) scale(.4);z-index:50;pointer-events:none;opacity:0;transition:all .28s cubic-bezier(.17,.89,.32,1.28);width:92%;max-width:390px;text-align:center}
+.praise-banner.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.praise-ribbon{background:linear-gradient(90deg,transparent,#ec4899 15%,#f43f5e 50%,#ec4899 85%,transparent);padding:10px 24px;color:#fff;font-size:22px;font-weight:900;letter-spacing:1.5px;text-shadow:0 2px 4px rgba(0,0,0,.45);border-top:2px solid #fbcfe8;border-bottom:2px solid #fbcfe8;position:relative}
+.praise-ribbon::before{content:'🌸✨';position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:18px}
+.praise-ribbon::after{content:'✨🌺';position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:18px}
+
+/* Barra superior */
 .top{position:relative;z-index:2;width:94%;max-width:430px;display:flex;justify-content:space-between;align-items:center}
 .row{display:flex;align-items:center;gap:5px}
-.cbtn{width:34px;height:34px;border-radius:50%;border:2px solid #fff;background:linear-gradient(#38bdf8,#0284c7);color:#fff;font-size:14px;box-shadow:0 3px 0 #0369a1;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.cbtn.off{background:linear-gradient(#94a3b8,#475569);box-shadow:0 3px 0 #334155;opacity:.85}
-.cbtn:active{transform:translateY(2px)}
-.ubtn{background:linear-gradient(#c084fc,#9333ea);border:2px solid #f3e8ff;color:#fff;padding:4px 8px;border-radius:15px;font-size:11px;font-weight:900;box-shadow:0 3px 0 #6b21a8;cursor:pointer;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lvl{text-align:center;background:rgba(88,28,135,.55);padding:3px 10px;border-radius:18px;border:1.5px solid rgba(255,255,255,.4)}
-.lvl small{display:block;font-size:8.5px;font-weight:900;color:#fde047;letter-spacing:.6px}
-.lvl b{font-size:14px}
-.vsb{background:linear-gradient(#4ade80,#16a34a);border:2px solid #dcfce7;color:#fff;padding:4px 8px;border-radius:15px;font-size:11px;font-weight:900;box-shadow:0 3px 0 #15803d;cursor:pointer;position:relative}
-.vsb .dot{position:absolute;top:-3px;right:-3px;width:9px;height:9px;background:#fde047;border-radius:50%;border:1.5px solid #14532d;animation:pls 1s infinite}
-.shopb{background:linear-gradient(#facc15,#eab308);border:2px solid #fef9c3;color:#713f12;padding:4px 8px;border-radius:16px;font-weight:900;font-size:12px;box-shadow:0 3px 0 #a16207;cursor:pointer}
-.invite-bar{position:fixed;top:52px;left:50%;transform:translate(-50%,-140%);z-index:40;width:92%;max-width:410px;background:linear-gradient(90deg,#1e1b4b,#4c1d95);border:2px solid #4ade80;border-radius:16px;padding:7px 12px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 8px 20px rgba(0,0,0,.45);transition:transform .35s ease}
-.invite-bar.on{transform:translate(-50%,0)}
-.invite-bar span{font-size:12px;font-weight:800;color:#f0fdf4}
-.invite-bar button{background:#22c55e;color:#fff;border:none;padding:5px 10px;border-radius:10px;font-weight:900;font-size:11px;cursor:pointer;margin-left:6px}
-.vsbar{position:relative;z-index:2;display:none;width:92%;max-width:420px;background:rgba(59,7,100,.85);border-radius:12px;padding:5px 10px;border:2px solid #f472b6;font-size:12px;font-weight:800}
+.cbtn{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:rgba(15,23,42,.45);color:#fff;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.cbtn.off{opacity:.5;background:rgba(15,23,42,.8)}
+.cbtn:active{transform:scale(.92)}
+.ubtn{background:rgba(15,23,42,.45);border:1.5px solid rgba(255,255,255,.6);color:#fff;padding:5px 9px;border-radius:15px;font-size:11px;font-weight:800;cursor:pointer;max-width:88px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lvl{text-align:center}
+.lvl b{display:block;font-size:17px;font-weight:900;text-shadow:0 2px 4px rgba(0,0,0,.4)}
+.lvl small{display:block;font-size:10px;font-weight:700;color:#e2e8f0;opacity:.9}
+.modeb{background:linear-gradient(#10b981,#059669);border:2px solid #a7f3d0;color:#fff;padding:5px 9px;border-radius:15px;font-size:11px;font-weight:900;box-shadow:0 3px 0 #065f46;cursor:pointer}
+.shopb{background:rgba(15,23,42,.5);border:1.5px solid #fde047;color:#fff;padding:5px 9px;border-radius:16px;font-weight:900;font-size:12px;cursor:pointer}
+
+/* Barra de duelo (solo visible en modo CPU u Online) */
+.vsbar{position:relative;z-index:2;display:none;width:92%;max-width:420px;background:rgba(15,23,42,.75);border-radius:14px;padding:6px 12px;border:1.5px solid #34d399;font-size:12px;font-weight:800}
 .vsbar.on{display:block}
 .vstrack{height:7px;background:rgba(255,255,255,.2);border-radius:5px;overflow:hidden;display:flex;justify-content:space-between;margin-top:4px}
-.card{position:relative;z-index:2;width:92%;max-width:420px;background:#fff1f2;border:3px solid #fbcfe8;border-radius:18px;overflow:hidden;box-shadow:0 5px 0 #be185d}
-.cat{background:linear-gradient(90deg,#ec4899,#8b5cf6);padding:5px 12px;font-weight:900;font-size:11.5px;display:flex;justify-content:space-between;align-items:center}
-.wlist{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px;padding:6px 7px}
-.wi{font-size:11.5px;font-weight:900;color:#831843;background:#fce7f3;padding:2px 7px;border-radius:10px;border:1.5px solid #f9a8d4;transition:.2s;letter-spacing:.5px}
-.wi.hid{background:#ede9fe;border-color:#c4b5fd;color:#5b21b6}
-.wi.ok{background:#d1fae5;border-color:#6ee7b7;color:#059669;text-decoration:line-through;transform:scale(.94)}
-.bw{position:relative;z-index:2;width:min(91vw,49dvh,395px);height:min(91vw,49dvh,395px);background:rgba(88,28,135,.55);border:4px solid #f9a8d4;border-radius:24px;padding:7px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+
+/* Píldora flotante de letra actual al deslizar (como en el video) */
+.sel-pill{position:relative;z-index:2;min-height:24px;display:flex;align-items:center;justify-content:center}
+.sel-pill span{background:#0284c7;color:#fff;padding:2px 14px;border-radius:12px;font-size:13px;font-weight:900;letter-spacing:1.5px;box-shadow:0 3px 8px rgba(0,0,0,.3);border:1.5px solid #bae6fd}
+
+/* Tarjeta de categoría y palabras */
+.card{position:relative;z-index:2;width:92%;max-width:420px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.cat{background:linear-gradient(90deg,#10b981,#059669);padding:6px 14px;font-weight:900;font-size:12.5px;letter-spacing:.8px;display:flex;justify-content:space-between;align-items:center;color:#fff}
+.wlist{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;padding:9px 12px;background:#fff}
+.wi{font-size:13.5px;font-weight:900;color:#1e293b;letter-spacing:.6px;transition:.25s}
+.wi.hid{color:#7c3aed;background:#f3e8ff;padding:1px 7px;border-radius:8px;border:1px dashed #c084fc}
+.wi.ok{color:#cbd5e1;text-decoration:line-through;background:transparent;border:none}
+
+/* Tablero blanco limpio estilo Sopa de Letras */
+.bw{position:relative;z-index:2;width:min(91vw,48dvh,395px);height:min(91vw,48dvh,395px);background:#fff;border-radius:22px;padding:8px;box-shadow:0 10px 28px rgba(0,0,0,.35)}
 .bw.shk{animation:shk .3s}
 @keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-#cv{position:absolute;top:7px;left:7px;width:calc(100% - 14px);height:calc(100% - 14px);pointer-events:none;z-index:3}
-.grid{position:relative;z-index:2;width:100%;height:100%;display:grid;gap:3.5px}
-.cell{display:flex;align-items:center;justify-content:center;font-weight:900;color:#4a044e;background:linear-gradient(#fff,#fce7f3 75%,#fbcfe8);border-radius:10px;box-shadow:0 2px 0 #db2777;transition:transform .1s}
-.cell.act{transform:scale(1.09);background:linear-gradient(#fef08a,#facc15);color:#713f12}
-.cell.hnt{background:linear-gradient(#fde047,#f59e0b);color:#fff;animation:pls .8s infinite}
-@keyframes pls{50%{transform:scale(1.08)}}
-.toast{position:fixed;top:42%;left:50%;transform:translate(-50%,-50%) scale(.5);background:linear-gradient(90deg,#facc15,#f97316);color:#fff;border:2px solid #fff;padding:7px 18px;border-radius:20px;font-size:17px;font-weight:900;opacity:0;pointer-events:none;z-index:30;transition:.25s}
-.toast.on{opacity:1;transform:translate(-50%,-85%) scale(1)}
+#cv{position:absolute;top:8px;left:8px;width:calc(100% - 16px);height:calc(100% - 16px);pointer-events:none;z-index:2}
+.grid{position:relative;z-index:3;width:100%;height:100%;display:grid;gap:2px}
+.cell{display:flex;align-items:center;justify-content:center;font-weight:900;color:#0f172a;border-radius:10px;transition:transform .1s,color .15s}
+.cell.act{transform:scale(1.12);color:#fff}
+.cell.hnt{background:#fde047;color:#713f12;animation:pls .8s infinite}
+@keyframes pls{50%{transform:scale(1.1)}}
+
+/* Botonera inferior */
 .bot{position:relative;z-index:2;width:92%;max-width:420px;display:flex;justify-content:space-between;align-items:center}
-.adb{background:linear-gradient(#a855f7,#7e22ce);border:2px solid #e9d5ff;color:#fff;padding:8px 12px;border-radius:16px;font-size:12px;font-weight:900;box-shadow:0 4px 0 #581c87;cursor:pointer}
-.bst{position:relative;width:45px;height:45px;border-radius:15px;border:2px solid #fff;background:linear-gradient(#fb7185,#e11d48);color:#fff;font-size:19px;box-shadow:0 4px 0 #9f1239;cursor:pointer}
-.bst.w{background:linear-gradient(#38bdf8,#0284c7);box-shadow:0 4px 0 #0369a1}
-.bdg{position:absolute;top:-6px;right:-6px;background:#facc15;color:#713f12;font-size:10px;font-weight:900;padding:1px 5px;border-radius:9px;border:1.5px solid #fff}
-.mod{position:fixed;inset:0;background:rgba(46,16,101,.88);display:none;align-items:center;justify-content:center;z-index:45;padding:16px}
+.adb{background:rgba(15,23,42,.55);border:1.5px solid rgba(255,255,255,.5);color:#fff;padding:8px 12px;border-radius:16px;font-size:12px;font-weight:800;cursor:pointer}
+.bst{position:relative;width:46px;height:46px;border-radius:50%;border:2px solid #fff;background:linear-gradient(#10b981,#059669);color:#fff;font-size:19px;box-shadow:0 4px 10px rgba(0,0,0,.3);cursor:pointer}
+.bst.w{background:linear-gradient(#0ea5e9,#0284c7)}
+.bdg{position:absolute;top:-5px;right:-5px;background:#ef4444;color:#fff;font-size:10px;font-weight:900;padding:1px 6px;border-radius:10px;border:1.5px solid #fff}
+
+/* Modales y Pantalla de Victoria con Sabiduría */
+.mod{position:fixed;inset:0;background:rgba(15,23,42,.88);display:none;align-items:center;justify-content:center;z-index:45;padding:16px;backdrop-filter:blur(4px)}
 .mod.on{display:flex}
-.mbox{background:#fff1f2;border:4px solid #f472b6;color:#4a044e;width:100%;max-width:350px;border-radius:24px;padding:20px 16px;text-align:center}
-.mbox h2{margin:0 0 6px;color:#db2777;font-size:21px}
-.mbox p{margin:0 0 12px;color:#6b21a8;font-size:13px;font-weight:700}
-.inp{width:100%;padding:11px 14px;border-radius:14px;border:2px solid #f472b6;font-size:15px;font-weight:700;color:#4a044e;margin-bottom:10px;outline:none;user-select:text;-webkit-user-select:text;touch-action:auto}
-.sitem{background:#fff;border:2px solid #fbcfe8;border-radius:14px;padding:9px 11px;display:flex;justify-content:space-between;align-items:center;text-align:left;margin-bottom:8px;font-size:13px}
-.btag{background:linear-gradient(#4ade80,#16a34a);color:#fff;border:none;padding:6px 11px;border-radius:10px;font-weight:900;cursor:pointer}
-.pbtn{background:linear-gradient(#ec4899,#be185d);color:#fff;border:2px solid #fbcfe8;padding:12px;font-size:15px;font-weight:900;border-radius:14px;width:100%;margin-bottom:8px;box-shadow:0 4px 0 #831843;cursor:pointer}
-.gbtn{background:#fff;color:#374151;border:2px solid #d1d5db;padding:11px;font-size:14px;font-weight:800;border-radius:14px;width:100%;margin-bottom:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
-.sbtn{background:#fce7f3;color:#831843;border:2px solid #f9a8d4;padding:9px;font-size:13px;font-weight:800;border-radius:14px;width:100%;cursor:pointer}
-.pbar{width:100%;height:12px;background:#fbcfe8;border-radius:8px;overflow:hidden;margin:12px 0}
-.pfill{height:100%;width:0%;background:linear-gradient(90deg,#ec4899,#8b5cf6)}
-.statbox{background:#fff;border:2px solid #fbcfe8;border-radius:14px;padding:10px;margin-bottom:12px;display:flex;justify-content:space-around}
-.statbox div b{display:block;font-size:18px;color:#db2777}
-.statbox div span{font-size:11px;color:#6b7280;font-weight:700}
+.mbox{background:#fff;border:3px solid #10b981;color:#0f172a;width:100%;max-width:360px;border-radius:26px;padding:20px 18px;text-align:center;box-shadow:0 15px 35px rgba(0,0,0,.4)}
+.mbox h2{margin:0 0 6px;color:#059669;font-size:22px;font-weight:900}
+.mbox p{margin:0 0 12px;color:#475569;font-size:13px;font-weight:600}
+
+/* Círculo de Sabiduría estilo video */
+.wisdom-wrap{margin:10px auto 14px;display:flex;flex-direction:column;align-items:center}
+.wisdom-circle{width:118px;height:118px;border-radius:50%;border:4px solid #fbbf24;background:linear-gradient(180deg,#bae6fd 0%,#fef08a 55%,#4ade80 56%,#15803d 100%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.25);position:relative}
+.wisdom-tree{font-size:44px;margin-bottom:26px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.2))}
+.wisdom-num{width:100%;background:rgba(255,255,255,.94);padding:4px 0 6px;color:#0f172a}
+.wisdom-num b{display:block;font-size:18px;line-height:1.1}
+.wisdom-num span{font-size:10px;color:#64748b;font-weight:800}
+.gift-track{display:flex;align-items:center;gap:8px;width:85%;margin:8px auto 14px}
+.gift-bar{flex:1;height:10px;background:#e2e8f0;border-radius:8px;overflow:hidden}
+.gift-fill{height:100%;background:linear-gradient(90deg,#10b981,#34d399);transition:width .4s}
+
+.inp{width:100%;padding:11px 14px;border-radius:14px;border:2px solid #cbd5e1;font-size:15px;font-weight:700;color:#0f172a;margin-bottom:10px;outline:none;user-select:text;-webkit-user-select:text;touch-action:auto}
+.sitem{background:#f8fafc;border:2px solid #e2e8f0;border-radius:14px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;text-align:left;margin-bottom:8px;font-size:13px}
+.btag{background:linear-gradient(#10b981,#059669);color:#fff;border:none;padding:7px 12px;border-radius:10px;font-weight:900;cursor:pointer}
+.pbtn{background:linear-gradient(#22c55e,#16a34a);color:#fff;border:none;padding:13px;font-size:16px;font-weight:900;border-radius:16px;width:100%;margin-bottom:8px;box-shadow:0 4px 0 #15803d;cursor:pointer}
+.gbtn{background:#f1f5f9;color:#1e293b;border:2px solid #cbd5e1;padding:10px;font-size:13.5px;font-weight:800;border-radius:14px;width:100%;margin-bottom:8px;cursor:pointer}
+.sbtn{background:transparent;color:#64748b;border:none;padding:8px;font-size:13px;font-weight:800;width:100%;cursor:pointer}
+.pbar{width:100%;height:12px;background:#e2e8f0;border-radius:8px;overflow:hidden;margin:12px 0}
+.pfill{height:100%;width:0%;background:linear-gradient(90deg,#10b981,#0ea5e9)}
+.statbox{background:#f8fafc;border:2px solid #e2e8f0;border-radius:14px;padding:10px;margin-bottom:12px;display:flex;justify-content:space-around}
+.statbox div b{display:block;font-size:18px;color:#059669}
+.statbox div span{font-size:11px;color:#64748b;font-weight:700}
 </style>
 </head>
 <body>
 <div class="splash" id="splash">
   <img src="icon.png" class="splash-icon" alt="Juego de Letras">
-  <h1>🍭 Juego de Letras</h1>
+  <h1>Juego de Letras</h1>
   <div class="brand">Creado por Service Criskat S.A</div>
 </div>
 
-<div class="invite-bar" id="invBar">
-  <span id="invTxt">🟢 Camila_PE está en línea</span>
-  <div>
-    <button onclick="acceptInvite()">Unirse</button>
-    <button style="background:#64748b" onclick="hideInvite()">✕</button>
-  </div>
+<div class="praise-banner" id="praiseBox">
+  <div class="praise-ribbon" id="praiseTxt">¡EXTRAORDINARIO!</div>
 </div>
 
 <canvas id="cf"></canvas>
-<div class="toast" id="tst">¡Dulce!</div>
 
 <div class="top">
   <div class="row">
@@ -103,10 +128,10 @@ body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(
     <button class="cbtn" id="mb" onclick="togMus()" title="Música">🎵</button>
     <button class="ubtn" id="ub" onclick="openAuth()">👤 Entrar</button>
   </div>
-  <div class="lvl"><small id="tmr">⏱️ LIBRE</small><b id="lt">Nivel 1</b></div>
+  <div class="lvl"><b id="lt">Nivel 1</b><small id="subInfo">Resuelto por 92.40% jugadores</small></div>
   <div class="row">
-    <button class="vsb" onclick="openLobby()"><span class="dot"></span>🌐 <span id="onCnt">4</span></button>
-    <button class="shopb" onclick="openM('shMod')">🛒 <span id="cc">200</span>🪙</button>
+    <button class="modeb" id="modeBtn" onclick="openModes()">🎮 Solo</button>
+    <button class="shopb" onclick="openM('shMod')"><span id="cc">225</span> 🪙</button>
   </div>
 </div>
 
@@ -114,13 +139,15 @@ body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(
   <div style="display:flex;justify-content:space-between">
     <span>🧑 <span id="yn">Tú</span>: <b id="ys">0</b></span>
     <span style="color:#fde047" id="vt">⏱️ 60s</span>
-    <span><b id="rn">Sofía</b>: <b id="rs">0</b></span>
+    <span><b id="rn">Máquina</b>: <b id="rs">0</b></span>
   </div>
-  <div class="vstrack"><div id="yb" style="background:#4ade80;width:0%"></div><div id="rb" style="background:#fb7185;width:0%"></div></div>
+  <div class="vstrack"><div id="yb" style="background:#34d399;width:0%"></div><div id="rb" style="background:#fb7185;width:0%"></div></div>
 </div>
 
+<div class="sel-pill"><span id="selWord" style="display:none"></span></div>
+
 <div class="card">
-  <div class="cat"><span id="cn">COMEDIA</span><span id="df" style="font-size:10px;opacity:.95">6x6 • FÁCIL</span><span id="cmb" style="background:#facc15;color:#713f12;padding:1px 7px;border-radius:8px;font-size:10px;display:none">COMBO</span></div>
+  <div class="cat"><span id="cn">ORQUESTA</span><span id="df" style="font-size:10.5px;background:rgba(0,0,0,.2);padding:2px 8px;border-radius:10px">6x6 • FÁCIL</span></div>
   <div class="wlist" id="wl"></div>
 </div>
 
@@ -130,95 +157,136 @@ body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(
 </div>
 
 <div class="bot">
-  <button class="adb" onclick="watchAd()">🎬 Ver Anuncio <b>+50🪙</b></button>
-  <div class="row" style="gap:10px">
-    <button class="bst" onclick="useHint()">💡<span class="bdg">25</span></button>
-    <button class="bst w" onclick="useWand()">🪄<span class="bdg" id="wb">1 gratis</span></button>
+  <button class="adb" onclick="watchAd()">🎬 +50 🪙</button>
+  <div class="row" style="gap:12px">
+    <button class="bst" onclick="useHint()">💡<span class="bdg" id="hb">2</span></button>
+    <button class="bst w" onclick="useWand()">🪄<span class="bdg" id="wb">1</span></button>
   </div>
 </div>
 
+<!-- Modal Selector de Modo Real: Solo, Máquina o En Línea -->
+<div class="mod" id="modeMod"><div class="mbox">
+  <h2>🎮 Elige Modo de Juego</h2>
+  <p id="onlineStatusTxt">Comprobando sala en línea...</p>
+
+  <div class="sitem" style="border-color:#10b981;background:#ecfdf5">
+    <div><b>🧘 Jugar Solo (Clásico)</b><br><small>Avanza niveles y sube tu Sabiduría</small></div>
+    <button class="btag" onclick="setSoloMode()">Jugar</button>
+  </div>
+
+  <div class="sitem">
+    <div><b>🤖 Contra la Máquina</b><br><small>Duelo de 60s contra IA inteligente</small></div>
+    <button class="btag" style="background:#0284c7" onclick="startBotMatch()">Retar CPU</button>
+  </div>
+
+  <div class="sitem" id="onlineRoomCard">
+    <div><b>🌐 En Línea (<span id="realOnlineCount">0</span> en sala)</b><br><small id="onlineRoomSub">No hay jugadores conectados ahora</small></div>
+    <button class="btag" id="onlineJoinBtn" style="background:#7c3aed" onclick="inviteFriendOnline()">Invitar</button>
+  </div>
+
+  <button class="sbtn" onclick="closeM('modeMod')">Cerrar</button>
+</div></div>
+
+<!-- Pantalla de Victoria con Sabiduría estilo Sopa de Letras -->
+<div class="mod" id="winMod"><div class="mbox" style="border-color:#fbbf24">
+  <div class="praise-ribbon" style="margin:-10px -18px 10px;font-size:19px" id="winBanner">¡BRILLANTE!</div>
+  <p id="winSub" style="margin-bottom:4px;font-weight:800;color:#059669">Resuelto por 88.09% jugadores</p>
+
+  <div class="wisdom-wrap">
+    <div class="wisdom-circle">
+      <div class="wisdom-tree" id="wisTree">🌳</div>
+      <div class="wisdom-num"><b id="wisScore">43</b><span>Sabiduría</span></div>
+    </div>
+    <div class="gift-track">
+      <span style="font-size:16px">⭐</span>
+      <div class="gift-bar"><div class="gift-fill" id="giftFill" style="width:66%"></div></div>
+      <span style="font-size:18px">🎁</span>
+    </div>
+    <small id="giftTxt" style="color:#64748b;font-weight:800">4/6 niveles para el cofre (+100 🪙)</small>
+  </div>
+
+  <button class="pbtn" id="nextBtn" onclick="nextLvl()">Próximo Nivel</button>
+  <button class="gbtn" onclick="closeM('winMod');watchAd();nextLvl()">🎬 Duplicar Monedas (+50 🪙)</button>
+</div></div>
+
+<!-- Perfil -->
 <div class="mod" id="authMod"><div class="mbox">
   <h2 id="authTitle">👤 Guarda tu Progreso</h2>
-  <p id="authSub">Inicia sesión para no perder tus niveles, monedas ni tus varitas mágicas.</p>
+  <p id="authSub">Sincroniza tus niveles, Sabiduría y monedas.</p>
   <div id="loggedPanel" style="display:none">
     <div class="statbox">
-      <div><b id="stLvl">1</b><span>Nivel Actual</span></div>
-      <div><b id="stCoins">200</b><span>Monedas 🪙</span></div>
-      <div><b id="stWords">0</b><span>Palabras</span></div>
+      <div><b id="stLvl">1</b><span>Nivel</span></div>
+      <div><b id="stWis">10</b><span>Sabiduría</span></div>
+      <div><b id="stCoins">225</b><span>Monedas</span></div>
     </div>
-    <p style="font-size:12px;color:#059669">✅ Progreso sincronizado con tu cuenta</p>
-    <button class="sbtn" style="margin-bottom:8px" onclick="logoutUser()">Cerrar Sesión</button>
+    <button class="gbtn" onclick="logoutUser()">Cerrar Sesión</button>
   </div>
   <div id="loginPanel">
     <input class="inp" id="inpName" type="text" placeholder="Tu apodo (ej. Criskat_PE)" maxlength="16">
     <input class="inp" id="inpEmail" type="email" placeholder="Tu correo (ej. jugador@gmail.com)">
-    <button class="pbtn" onclick="saveAccount()">💾 Guardar y Continuar</button>
-    <button class="gbtn" onclick="quickGoogleDemo()">🔵 Continuar con Google</button>
+    <button class="pbtn" onclick="saveAccount()">💾 Guardar Progreso</button>
   </div>
   <button class="sbtn" onclick="closeM('authMod')">Cerrar</button>
 </div></div>
 
+<!-- Tienda -->
 <div class="mod" id="shMod"><div class="mbox">
-  <h2>🛒 Tienda Dulce</h2><p>Consigue monedas, mejoras o mira un anuncio gratis.</p>
-  <div class="sitem"><div><b>🎬 Video Gratis</b><br><small>Gana +50 monedas</small></div><button class="btag" style="background:#9333ea" onclick="closeM('shMod');watchAd()">Ver</button></div>
-  <div class="sitem"><div><b>🪄 2 Varitas Mágicas</b><br><small>Resuelve palabras al instante</small></div><button class="btag" onclick="buyW()">100🪙</button></div>
-  <div class="sitem"><div><b>💰 500 Monedas</b><br><small>Paquete Google Play</small></div><button class="btag" onclick="buyC(500)">S/ 3.90</button></div>
-  <div class="sitem"><div><b>👑 1,500 Monedas + VIP</b><br><small>Sin anuncios</small></div><button class="btag" onclick="buyC(1500)">S/ 9.90</button></div>
+  <h2>🛒 Tienda</h2><p>Consigue pistas, varitas o monedas extra.</p>
+  <div class="sitem"><div><b>🎬 Video Gratis</b><br><small>Gana +50 monedas</small></div><button class="btag" style="background:#7c3aed" onclick="closeM('shMod');watchAd()">Ver</button></div>
+  <div class="sitem"><div><b>💡 +3 Bombillas Pista</b><br><small>Revela letras ocultas</small></div><button class="btag" onclick="buyHints()">75 🪙</button></div>
+  <div class="sitem"><div><b>🪄 +2 Varitas Mágicas</b><br><small>Completa una palabra</small></div><button class="btag" onclick="buyW()">100 🪙</button></div>
   <button class="sbtn" onclick="closeM('shMod')">Cerrar</button>
 </div></div>
 
+<!-- Anuncio -->
 <div class="mod" id="adMod"><div class="mbox">
-  <h2>🎬 Anuncio Patrocinado</h2><p>Cargando recompensa de +50 monedas...</p>
+  <h2>🎬 Recompensa</h2><p>Cargando +50 monedas...</p>
   <div class="pbar"><div class="pfill" id="pf"></div></div>
-</div></div>
-
-<div class="mod" id="winMod"><div class="mbox">
-  <h2 id="wt">🍬 ¡Nivel Superado!</h2><p id="wd">Ganaste +25 monedas.</p>
-  <button class="pbtn" id="nextBtn" onclick="nextLvl()">Siguiente Nivel ➔</button>
-  <button class="sbtn" onclick="closeM('winMod');watchAd();nextLvl()">🎬 Duplicar Premio (+50🪙)</button>
-</div></div>
-
-<div class="mod" id="onMod"><div class="mbox">
-  <h2>🌐 Sala Multijugador</h2><p>Jugadores activos listos para duelo de Sopa de Letras (+50🪙):</p>
-  <div id="lobbyList"></div>
-  <button class="gbtn" onclick="shareRoom()">📲 Invitar Amigo por WhatsApp</button>
-  <button class="sbtn" onclick="closeM('onMod')">Volver</button>
 </div></div>
 
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+
 const LVLS=[
-  {c:"COMEDIA",w:["RISA","HUMOR","BURLA","CHISTE","IRONIA","SATIRA","BROMA","MUECA","PAYASO","COMICO","PARODIA","MONOLOGO"]},
-  {c:"DULCES",w:["FLAN","DONA","MIEL","DULCE","TORTA","HELADO","BUDIN","CREMA","GALLETA","CARAMELO","BIZCOCHO","MERENGUE"]},
-  {c:"FRUTAS",w:["COCO","KIWI","PERA","FRESA","LIMON","MANGO","CEREZA","SANDIA","NARANJA","DURAZNO","MANZANA","MANDARINA"]},
-  {c:"EN LA MESA",w:["PAN","COPA","TAZA","VASO","PLATO","MANTEL","CUCHARA","TENEDOR","JARRA","CUCHILLO","SERVILLETA","AZUCARERA"]},
-  {c:"ANIMALES",w:["GATO","LEON","OSO","CEBRA","PERRO","TIGRE","CONEJO","JIRAFA","PANTERA","ELEFANTE","COCODRILO","MURCIELAGO"]},
-  {c:"DEPORTES",w:["GOLF","JUDO","BOXEO","RUGBY","TENIS","FUTBOL","KARATE","NATACION","CICLISMO","ATLETISMO","VOLEIBOL","BALONCESTO"]},
-  {c:"PAISES",w:["CUBA","PERU","CHILE","ITALIA","JAPON","BRASIL","CANADA","ESPANA","MEXICO","ARGENTINA","COLOMBIA","PORTUGAL"]},
-  {c:"ESPACIO",w:["SOL","LUNA","ASTRO","MARTE","COMETA","ORBITA","GALAXIA","PLANETA","SATURNO","ASTEROIDE","UNIVERSO","METEORITO"]},
-  {c:"COCINA",w:["OLLA","HORNO","MOLDE","SARTEN","TAZON","COLADOR","BATIDORA","LICUADORA","ESPATULA","CAZUELA","FREIDORA","EXPRIMIDOR"]},
-  {c:"OCEANO",w:["OLA","PEZ","ISLA","YATE","ARENA","CORAL","DELFIN","BALLENA","TIBURON","MEDUSA","ARRECIFE","SUBMARINO"]},
-  {c:"CIENCIA",w:["ATOMO","LASER","FISICA","CELULA","IMANES","PROTON","ENERGIA","MATERIA","QUIMICA","MOLECULA","ELECTRON","GRAVEDAD"]},
-  {c:"MUSICA",w:["ARPA","CORO","OBOE","TUBA","PIANO","VIOLA","TAMBOR","FLAUTA","GUITARRA","SAXOFON","ORQUESTA","ACORDEON"]}
+  {c:"ORQUESTA",w:["ARPA","CORO","OBOE","PIANO","TUBA","VIOLA","FLAUTA","TAMBOR","GUITARRA","SAXOFON"]},
+  {c:"FRASES DE PERROS",w:["GUAU","PATA","PASEO","JUGAR","CARINO","PELOTA","HUESO","COLLAR","LADRA","CACHORRO"]},
+  {c:"FRUTAS DULCES",w:["COCO","KIWI","PERA","FRESA","LIMON","MANGO","CEREZA","SANDIA","NARANJA","DURAZNO"]},
+  {c:"COMEDIA",w:["RISA","HUMOR","BURLA","CHISTE","IRONIA","SATIRA","BROMA","MUECA","PAYASO","PARODIA"]},
+  {c:"EN LA COCINA",w:["OLLA","HORNO","MOLDE","SARTEN","TAZON","COLADOR","BATIDORA","ESPATULA","CAZUELA","FREIDORA"]},
+  {c:"UNIVERSO",w:["SOL","LUNA","ASTRO","MARTE","COMETA","ORBITA","GALAXIA","PLANETA","SATURNO","ECLIPSE"]},
+  {c:"OCEANO",w:["OLA","PEZ","ISLA","YATE","ARENA","CORAL","DELFIN","BALLENA","TIBURON","ARRECIFE"]},
+  {c:"PAISES",w:["CUBA","PERU","CHILE","ITALIA","JAPON","BRASIL","CANADA","ESPANA","MEXICO","COLOMBIA"]},
+  {c:"DEPORTES",w:["GOLF","JUDO","BOXEO","RUGBY","TENIS","FUTBOL","KARATE","NATACION","CICLISMO","VOLEIBOL"]},
+  {c:"CIENCIA",w:["ATOMO","LASER","FISICA","CELULA","IMANES","PROTON","ENERGIA","MATERIA","QUIMICA","GRAVEDAD"]}
 ];
 
-// Melodias suaves tipo marimba / arpa estilo Candy Crush (ritmo relajante)
-const CANDY_SONGS=[
-  {name:"Brisa Dulce",tempo:680,notes:[523.25,659.25,783.99,1046.5,783.99,659.25,587.33,783.99],pad:[261.63,329.63,392.00]},
-  {name:"Reino de Caramelo",tempo:720,notes:[587.33,739.99,880.00,1174.66,880.00,739.99,659.25,880.00],pad:[293.66,369.99,440.00]},
-  {name:"Nube de Algodón",tempo:750,notes:[440.00,523.25,659.25,880.00,783.99,659.25,523.25,587.33],pad:[220.00,261.63,329.63]},
-  {name:"Bosque Mágico",tempo:700,notes:[392.00,493.88,587.33,783.99,659.25,587.33,493.88,523.25],pad:[196.00,246.94,293.66]},
-  {name:"Cascada de Miel",tempo:660,notes:[493.88,659.25,739.99,987.77,739.99,659.25,587.33,739.99],pad:[246.94,329.63,369.99]}
+// 5 melodias relajantes estilo arpa/piano zen (como el video) que rotan en cada nivel
+const ZEN_SONGS=[
+  {name:"Arpa Serena",tempo:820,arp:[261.63,329.63,392.00,493.88,523.25,493.88,392.00,329.63],bass:130.81},
+  {name:"Brisa del Valle",tempo:860,arp:[293.66,349.23,440.00,523.25,587.33,523.25,440.00,349.23],bass:146.83},
+  {name:"Jardín Zen",tempo:840,arp:[220.00,261.63,329.63,392.00,440.00,392.00,329.63,261.63],bass:110.00},
+  {name:"Atardecer Cálido",tempo:880,arp:[196.00,246.94,293.66,369.99,392.00,369.99,293.66,246.94],bass:98.00},
+  {name:"Nube de Cristal",tempo:800,arp:[329.63,392.00,493.88,587.33,659.25,587.33,493.88,392.00],bass:164.81}
 ];
 
-const RIVALS=["Camila_PE","Mateo_Lima","Valeria_99","Diego_Pro","Lucia_Sweet","Andres_Top"];
-const COLS=["rgba(236,72,153,.45)","rgba(14,165,233,.45)","rgba(168,85,247,.45)","rgba(34,197,94,.45)","rgba(249,115,22,.45)","rgba(234,179,8,.45)"];
+// Colores vivos redondeados como en el video (rojo coral, azul cielo, rosa, morado, verde esmeralda, naranja)
+const PILL_COLS=[
+  {bg:"rgba(244,63,94,.78)",solid:"#f43f5e"},
+  {bg:"rgba(56,189,248,.78)",solid:"#0284c7"},
+  {bg:"rgba(232,121,249,.78)",solid:"#c026d3"},
+  {bg:"rgba(129,140,248,.78)",solid:"#4f46e5"},
+  {bg:"rgba(52,211,153,.78)",solid:"#059669"},
+  {bg:"rgba(251,146,60,.78)",solid:"#ea580c"}
+];
+
+const PRAISES=["¡GENIAL!","¡FANTÁSTICO!","¡EXTRAORDINARIO!","¡BRILLANTE!","¡INCREÍBLE!","¡MAGNÍFICO!"];
 
 let user=JSON.parse(localStorage.getItem("jl_user")||"null");
-let lvl=0,coins=200,wands=1,totalWords=0;
+let lvl=0,coins=225,hints=2,wands=1,wisdom=10,chestProg=0;
 let G=6,sfx=localStorage.getItem("jl_sfx")!=="0",mus=localStorage.getItem("jl_mus")!=="0";
-let ac=null,mt=null,step=0,grid=[],placed=[],found=[],hiddenWords=new Set(),drag=0,st=null,path=[],plen=0,hint=null,lastT=0,cmb=1;
-let vs=0,vt=60,vi=null,ri=null,rf=0,lvlTimer=null,lvlSec=0,pendingRival="Camila_PE";
+let ac=null,mt=null,step=0,grid=[],placed=[],found=[],hiddenWords=new Set(),drag=0,st=null,path=[],plen=0,hint=null,lastT=0,streak=0;
+let gameMode="solo"; // "solo" | "cpu"
+let vt=60,vi=null,ri=null,rf=0,activeColor=PILL_COLS[0];
 const gr=document.getElementById("gr"),cv=document.getElementById("cv"),ctx=cv.getContext("2d");
 
 function syncAudioBtns(){
@@ -230,33 +298,29 @@ function stopMusicLoop(){if(mt){clearInterval(mt);mt=null;}}
 function startMusicLoop(){
   stopMusicLoop();
   if(!mus||!ac)return;
-  const song=CANDY_SONGS[lvl%CANDY_SONGS.length];
+  const song=ZEN_SONGS[lvl%ZEN_SONGS.length];
   mt=setInterval(()=>{
     if(!mus||!ac||ac.state!=="running")return;
     const n=ac.currentTime;
-    // Acorde colchón muy suave cada 4 tiempos
-    if(step%4===0){
-      song.pad.forEach(f=>{
-        const o=ac.createOscillator(),g=ac.createGain();
-        o.type="sine";o.frequency.value=f;
-        g.gain.setValueAtTime(.0001,n);
-        g.gain.linearRampToValueAtTime(.014,n+.25);
-        g.gain.exponentialRampToValueAtTime(.0003,n+2.2);
-        o.connect(g);g.connect(ac.destination);
-        o.start(n);o.stop(n+2.3);
-      });
+    // Bajo calido cada 8 notas
+    if(step%8===0){
+      const ob=ac.createOscillator(),gb=ac.createGain();
+      ob.type="sine";ob.frequency.value=song.bass;
+      gb.gain.setValueAtTime(.0001,n);
+      gb.gain.linearRampToValueAtTime(.022,n+.4);
+      gb.gain.exponentialRampToValueAtTime(.0002,n+3.2);
+      ob.connect(gb);gb.connect(ac.destination);
+      ob.start(n);ob.stop(n+3.3);
     }
-    // Nota tipo marimba dulce con pausa respiratoria
-    if(step%8!==7){
-      const o=ac.createOscillator(),g=ac.createGain();
-      o.type="sine";
-      o.frequency.value=song.notes[step%song.notes.length];
-      g.gain.setValueAtTime(.0001,n);
-      g.gain.linearRampToValueAtTime(.032,n+.03);
-      g.gain.exponentialRampToValueAtTime(.0004,n+.65);
-      o.connect(g);g.connect(ac.destination);
-      o.start(n);o.stop(n+.68);
-    }
+    // Nota de arpa suave con eco natural
+    const o=ac.createOscillator(),g=ac.createGain();
+    o.type="sine";
+    o.frequency.value=song.arp[step%song.arp.length];
+    g.gain.setValueAtTime(.0001,n);
+    g.gain.linearRampToValueAtTime(.026,n+.05);
+    g.gain.exponentialRampToValueAtTime(.0002,n+1.35);
+    o.connect(g);g.connect(ac.destination);
+    o.start(n);o.stop(n+1.4);
     step++;
   },song.tempo);
 }
@@ -266,35 +330,63 @@ function audio(){
   if(ac&&ac.state==="suspended")ac.resume();
   if(mus&&!mt&&ac)startMusicLoop();
 }
-function tone(f,t="sine",d=.15,dl=0,v=.18){
+function bell(f,d=.35,dl=0,v=.16){
   if(!sfx)return;audio();if(!ac)return;
   const n=ac.currentTime+dl,o=ac.createOscillator(),g=ac.createGain();
-  o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);
-  o.connect(g);g.connect(ac.destination);o.start(n);o.stop(n+d+.02);
+  o.type="sine";o.frequency.value=f;
+  g.gain.setValueAtTime(.0001,n);
+  g.gain.linearRampToValueAtTime(v,n+.015);
+  g.gain.exponentialRampToValueAtTime(.0005,n+d);
+  o.connect(g);g.connect(ac.destination);
+  o.start(n);o.stop(n+d+.03);
 }
 function play(k){
   if(!sfx)return;
-  if(k==="s")tone([523,587,659,784,880,1046][(plen-1)%6],"sine",.1,0,.14);
-  if(k==="f"){tone(523,"sine",.18,0,.2);tone(659,"sine",.18,.08,.2);tone(784,"sine",.24,.16,.22);if(navigator.vibrate)navigator.vibrate(35);}
-  if(k==="e")tone(196,"triangle",.12,0,.09);
-  if(k==="c"){tone(880,"sine",.12,0,.16);tone(1174,"sine",.22,.08,.18);}
-  if(k==="w")[523,659,784,1046,1318].forEach((f,i)=>tone(f,"sine",.26,i*.09,.22));
+  // Escala cristalina al deslizar sobre cada letra (igual al video)
+  if(k==="s"){
+    const scale=[523.25,587.33,659.25,739.99,783.99,880.00,987.77,1046.50];
+    bell(scale[(plen-1)%scale.length],.22,0,.13);
+  }
+  // Arpegio magico al encontrar palabra
+  if(k==="f"){
+    bell(523.25,.35,0,.18);
+    bell(659.25,.35,.06,.18);
+    bell(783.99,.45,.12,.20);
+    bell(1046.5,.55,.18,.18);
+    if(navigator.vibrate)navigator.vibrate(30);
+  }
+  if(k==="e")bell(220,.18,0,.08);
+  if(k==="c"){bell(880,.25,0,.15);bell(1174.66,.35,.07,.16);}
+  // Fanfarria brillante de nivel completado
+  if(k==="w"){
+    [523.25,659.25,783.99,1046.5,1318.5].forEach((f,i)=>bell(f,.55,i*.09,.2));
+  }
 }
-function togSfx(){sfx=!sfx;localStorage.setItem("jl_sfx",sfx?"1":"0");syncAudioBtns();if(sfx){audio();play("c");toast("🔊 Efectos activos");}else toast("🔇 Efectos muteados");}
+function togSfx(){sfx=!sfx;localStorage.setItem("jl_sfx",sfx?"1":"0");syncAudioBtns();if(sfx){audio();play("c");}}
 function togMus(){
   mus=!mus;localStorage.setItem("jl_mus",mus?"1":"0");syncAudioBtns();
-  if(mus){audio();startMusicLoop();toast("🎵 "+CANDY_SONGS[lvl%CANDY_SONGS.length].name);}
-  else{stopMusicLoop();toast("🔕 Música muteada");}
+  if(mus){audio();startMusicLoop();showPraise("🎵 "+ZEN_SONGS[lvl%ZEN_SONGS.length].name,1100);}
+  else stopMusicLoop();
+}
+
+function showPraise(text,ms=1250){
+  const box=document.getElementById("praiseBox");
+  document.getElementById("praiseTxt").textContent=text;
+  box.classList.add("on");
+  setTimeout(()=>box.classList.remove("on"),ms);
 }
 
 function storageKey(){return user&&user.email?"jl_save_"+user.email.toLowerCase():"jl_save_guest";}
 function loadProgress(){
   const raw=localStorage.getItem(storageKey());
-  if(raw){const d=JSON.parse(raw);lvl=d.lvl||0;coins=d.coins!==undefined?d.coins:200;wands=d.wands!==undefined?d.wands:1;totalWords=d.totalWords||0;}
-  else{lvl=0;coins=200;wands=1;totalWords=0;}
+  if(raw){
+    const d=JSON.parse(raw);
+    lvl=d.lvl||0;coins=d.coins!==undefined?d.coins:225;hints=d.hints!==undefined?d.hints:2;
+    wands=d.wands!==undefined?d.wands:1;wisdom=d.wisdom||10;chestProg=d.chestProg||0;
+  }
   updateUserBtn();
 }
-function saveProgress(){localStorage.setItem(storageKey(),JSON.stringify({lvl,coins,wands,totalWords}));}
+function saveProgress(){localStorage.setItem(storageKey(),JSON.stringify({lvl,coins,hints,wands,wisdom,chestProg}));}
 function updateUserBtn(){
   const b=document.getElementById("ub");
   if(user&&user.name){b.textContent="👤 "+user.name;document.getElementById("yn").textContent=user.name;}
@@ -306,13 +398,13 @@ function openAuth(){
     document.getElementById("authTitle").textContent="👤 "+user.name;
     document.getElementById("authSub").textContent=user.email;
     document.getElementById("stLvl").textContent=lvl+1;
+    document.getElementById("stWis").textContent=wisdom;
     document.getElementById("stCoins").textContent=coins;
-    document.getElementById("stWords").textContent=totalWords;
     document.getElementById("loggedPanel").style.display="block";
     document.getElementById("loginPanel").style.display="none";
   }else{
     document.getElementById("authTitle").textContent="👤 Guarda tu Progreso";
-    document.getElementById("authSub").textContent="Inicia sesión para no perder tus niveles ni monedas.";
+    document.getElementById("authSub").textContent="Sincroniza tus niveles, Sabiduría y monedas.";
     document.getElementById("loggedPanel").style.display="none";
     document.getElementById("loginPanel").style.display="block";
   }
@@ -320,27 +412,26 @@ function openAuth(){
 }
 function saveAccount(){
   const name=document.getElementById("inpName").value.trim(),email=document.getElementById("inpEmail").value.trim();
-  if(!name||!email){toast("Escribe tu apodo y correo");return;}
-  const cur={lvl,coins,wands,totalWords};user={name,email};localStorage.setItem("jl_user",JSON.stringify(user));
+  if(!name||!email)return;
+  const cur={lvl,coins,hints,wands,wisdom,chestProg};user={name,email};localStorage.setItem("jl_user",JSON.stringify(user));
   if(!localStorage.getItem(storageKey()))localStorage.setItem(storageKey(),JSON.stringify(cur));
-  loadProgress();play("c");toast("¡Bienvenido "+name+"!");closeM("authMod");init();
+  loadProgress();play("c");closeM("authMod");init();
 }
-function quickGoogleDemo(){
-  const name="Jugador_"+Math.floor(100+Math.random()*900),email=name.toLowerCase()+"@gmail.com";
-  const cur={lvl,coins,wands,totalWords};user={name,email};localStorage.setItem("jl_user",JSON.stringify(user));
-  localStorage.setItem(storageKey(),JSON.stringify(cur));loadProgress();play("c");toast("¡Conectado como "+name+"!");closeM("authMod");
+function logoutUser(){user=null;localStorage.removeItem("jl_user");loadProgress();closeM("authMod");init();}
+function hud(){
+  document.getElementById("cc").textContent=coins;
+  document.getElementById("hb").textContent=hints;
+  document.getElementById("wb").textContent=wands;
+  saveProgress();
 }
-function logoutUser(){user=null;localStorage.removeItem("jl_user");loadProgress();closeM("authMod");toast("Sesión cerrada");init();}
-function toast(t){const e=document.getElementById("tst");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),1100);}
-function hud(){document.getElementById("cc").textContent=coins;document.getElementById("wb").textContent=wands>0?wands+" gratis":"60";saveProgress();}
 function openM(id){audio();document.getElementById(id).classList.add("on");}
 function closeM(id){document.getElementById(id).classList.remove("on");}
 
 const cCanvas=document.getElementById("cf"),cCtx=cCanvas.getContext("2d");let parts=[];
-function confetti(amt=35){
+function confetti(amt=40){
   cCanvas.width=window.innerWidth;cCanvas.height=window.innerHeight;
-  const cols=["#fde047","#f472b6","#38bdf8","#4ade80","#c084fc"];
-  for(let i=0;i<amt;i++)parts.push({x:window.innerWidth/2+(Math.random()-.5)*120,y:window.innerHeight*.45,vx:(Math.random()-.5)*10,vy:(Math.random()-1.2)*9,s:Math.random()*7+4,c:cols[i%5],l:55});
+  const cols=["#fde047","#f43f5e","#38bdf8","#10b981","#c084fc"];
+  for(let i=0;i<amt;i++)parts.push({x:window.innerWidth/2+(Math.random()-.5)*140,y:window.innerHeight*.42,vx:(Math.random()-.5)*11,vy:(Math.random()-1.2)*10,s:Math.random()*8+4,c:cols[i%5],l:60});
   if(parts.length===amt)animCf();
 }
 function animCf(){
@@ -352,55 +443,28 @@ function animCf(){
 
 function cleanTxt(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase();}
 function maskWord(w){
-  if(w.length<=4)return w[0]+"_".repeat(w.length-1);
-  return w[0]+"_".repeat(w.length-2)+w[w.length-1];
-}
-
-function startLevelTimer(sec){
-  clearInterval(lvlTimer);
-  const tmr=document.getElementById("tmr");
-  if(vs||sec<=0){tmr.textContent="🍭 JUEGO DE LETRAS";return;}
-  lvlSec=sec;
-  tmr.textContent="⏱️ "+lvlSec+"s";
-  lvlTimer=setInterval(()=>{
-    if(document.querySelector(".mod.on"))return;
-    lvlSec--;
-    tmr.textContent="⏱️ "+lvlSec+"s";
-    if(lvlSec<=10)tmr.style.color="#fb7185";
-    else tmr.style.color="#fde047";
-    if(lvlSec<=0){
-      clearInterval(lvlTimer);
-      play("e");
-      document.getElementById("wt").textContent="⏰ ¡Tiempo Agotado!";
-      document.getElementById("wd").textContent="¡Inténtalo de nuevo! Cada palabra suma +6 segundos.";
-      const nb=document.getElementById("nextBtn");
-      nb.textContent="🔄 Reintentar Nivel";
-      nb.onclick=()=>{closeM("winMod");init();};
-      openM("winMod");
-    }
-  },1000);
+  if(w.length<=4)return w[0]+" _".repeat(w.length-1);
+  return w[0]+" _".repeat(w.length-2)+" "+w[w.length-1];
 }
 
 function init(){
-  let maxW=5,lbl="6x6 • INICIAL",timeLimit=0,hideCount=0;
-  if(lvl===0){G=6;maxW=5;lbl="6x6 • INICIAL";timeLimit=0;hideCount=0;}
-  else if(lvl===1){G=7;maxW=7;lbl="7x7 • RETO";timeLimit=110;hideCount=1;}
-  else if(lvl===2){G=8;maxW=9;lbl="8x8 • MEDIO";timeLimit=105;hideCount=2;}
-  else if(lvl<5){G=9;maxW=10;lbl="9x9 • DIFÍCIL";timeLimit=100;hideCount=3;}
-  else{G=10;maxW=12;lbl="10x10 • MAESTRO";timeLimit=95;hideCount=4;}
+  // Dificultad progresiva: crece tablero, palabras y letras ocultas por deducir
+  let maxW=6,lbl="6x6 • FÁCIL",hideCount=0;
+  if(lvl===0){G=6;maxW=6;lbl="6x6 • INICIAL";hideCount=0;}
+  else if(lvl===1){G=7;maxW=7;lbl="7x7 • RETO";hideCount=1;}
+  else if(lvl===2){G=8;maxW=8;lbl="8x8 • MEDIO";hideCount=2;}
+  else if(lvl<5){G=9;maxW=9;lbl="9x9 • DIFÍCIL";hideCount=3;}
+  else{G=10;maxW=10;lbl="10x10 • MAESTRO";hideCount=4;}
 
   const L=LVLS[lvl%LVLS.length];
-  document.getElementById("lt").textContent=vs?"Duelo Online":"Nivel "+(lvl+1);
+  const pct=(94 - Math.min(22, lvl*1.85)).toFixed(2);
+  document.getElementById("lt").textContent=gameMode==="cpu"?"Duelo vs CPU":"Nivel "+(lvl+1);
+  document.getElementById("subInfo").textContent="Resuelto por "+pct+"% jugadores";
   document.getElementById("cn").textContent=L.c;
   document.getElementById("df").textContent=lbl;
-  document.getElementById("cmb").style.display="none";
-  const nb=document.getElementById("nextBtn");
-  nb.textContent="Siguiente Nivel ➔";
-  nb.onclick=nextLvl;
 
-  hud();found=[];hint=null;cmb=1;hiddenWords.clear();
+  hud();found=[];hint=null;streak=0;hiddenWords.clear();
   if(mus&&ac)startMusicLoop();
-  startLevelTimer(timeLimit);
 
   const rawWords=L.w.map(cleanTxt).filter(w=>w.length<=G);
   const ordered=lvl>=1?[...rawWords].reverse():rawWords;
@@ -409,19 +473,19 @@ function init(){
   let bestP=[],bestG=null;
   for(let b=0;b<120;b++){
     grid=Array.from({length:G},()=>Array(G).fill(""));placed=[];
-    [...pool].sort((a,b)=>b.length-a.length).forEach((w,i)=>putW(w,COLS[i%6]));
+    [...pool].sort((a,b)=>b.length-a.length).forEach((w,i)=>putW(w,PILL_COLS[i%PILL_COLS.length]));
     if(placed.length>bestP.length){bestP=[...placed];bestG=grid.map(r=>[...r]);}
     if(placed.length===pool.length)break;
   }
   placed=bestP;grid=bestG;
 
-  // Relleno inteligente con letras y fragmentos de las palabras para mayor dificultad
+  // Letras trampa tomadas de las mismas palabras para confundir
   const wChars=placed.map(p=>p.w).join("");
-  const decoyPool=(wChars+wChars+wChars+"ABCDEFGHIJKLMNÑOPQRSTUVWXYZ").split("");
+  const decoyPool=(wChars+wChars+"ABCDEFGHIJKLMNÑOPQRSTUVWXYZ").split("");
   for(let r=0;r<G;r++)for(let c=0;c<G;c++)if(!grid[r][c])grid[r][c]=decoyPool[Math.floor(Math.random()*decoyPool.length)];
 
   const sortedWords=placed.map(p=>p.w).sort();
-  if(!vs&&hideCount>0){
+  if(gameMode==="solo"&&hideCount>0){
     sortedWords.slice(-hideCount).forEach(w=>hiddenWords.add(w));
   }
 
@@ -437,13 +501,11 @@ function init(){
   drawGrid();setTimeout(rsz,50);
 }
 
-function putW(w,col){
-  // En niveles >=1 prioriza diagonales e invertidas para estilo sopa de letras real
+function putW(w,colObj){
   const dirs=lvl===0
     ?[[0,1],[1,0],[1,1],[-1,1],[0,-1],[-1,0]]
     :[[-1,-1],[1,-1],[-1,1],[1,1],[0,-1],[-1,0],[0,1],[1,0]];
 
-  // Intenta primero cruzar con una letra ya puesta en el tablero
   if(lvl>=1&&placed.length>0){
     for(let a=0;a<90;a++){
       const d=dirs[Math.floor(Math.random()*dirs.length)];
@@ -456,7 +518,7 @@ function putW(w,col){
         if(grid[r][c]){if(grid[r][c]!==w[i]){ok=0;break;}cross++;}
         cs.push({r,c});
       }
-      if(ok&&cross>0){cs.forEach((p,i)=>grid[p.r][p.c]=w[i]);placed.push({w,cs,col});return;}
+      if(ok&&cross>0){cs.forEach((p,i)=>grid[p.r][p.c]=w[i]);placed.push({w,cs,col:colObj.bg});return;}
     }
   }
   for(let a=0;a<160;a++){
@@ -464,7 +526,7 @@ function putW(w,col){
     if(r1<0||r1>=G||c1<0||c1>=G)continue;
     let ok=1,cs=[];
     for(let i=0;i<w.length;i++){const r=r0+d[0]*i,c=c0+d[1]*i;if(grid[r][c]&&grid[r][c]!==w[i]){ok=0;break;}cs.push({r,c});}
-    if(ok){cs.forEach((p,i)=>grid[p.r][p.c]=w[i]);placed.push({w,cs,col});return;}
+    if(ok){cs.forEach((p,i)=>grid[p.r][p.c]=w[i]);placed.push({w,cs,col:colObj.bg});return;}
   }
 }
 
@@ -472,7 +534,7 @@ function drawGrid(){
   gr.innerHTML="";
   gr.style.gridTemplateColumns=`repeat(${G},1fr)`;
   gr.style.gridTemplateRows=`repeat(${G},1fr)`;
-  const fSize=G<=6?"clamp(19px,5.4vw,24px)":(G===7?"clamp(16px,4.6vw,21px)":(G===8?"clamp(14px,4vw,19px)":(G===9?"clamp(12px,3.5vw,17px)":"clamp(11px,3.1vw,15px)")));
+  const fSize=G<=6?"clamp(20px,5.6vw,25px)":(G===7?"clamp(17px,4.8vw,22px)":(G===8?"clamp(15px,4.2vw,19px)":(G===9?"clamp(13px,3.6vw,17px)":"clamp(11.5px,3.2vw,15px)")));
   for(let r=0;r<G;r++)for(let c=0;c<G;c++){
     const d=document.createElement("div");d.className="cell";d.style.fontSize=fSize;
     if(hint&&hint.r===r&&hint.c===c)d.classList.add("hnt");
@@ -484,11 +546,11 @@ function rsz(){const r=gr.getBoundingClientRect();if(!r.width)return;cv.width=r.
 function hl(){
   ctx.clearRect(0,0,gr.clientWidth,gr.clientHeight);
   found.forEach(f=>pill(f.cs[0],f.cs[f.cs.length-1],f.col));
-  if(drag&&path.length)pill(path[0],path[path.length-1],"rgba(250,204,21,.55)");
+  if(drag&&path.length)pill(path[0],path[path.length-1],activeColor.bg);
 }
 function pill(a,b,col){
   const w=gr.clientWidth/G,h=gr.clientHeight/G;
-  ctx.save();ctx.strokeStyle=col;ctx.lineWidth=w*.68;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(a.c*w+w/2,a.r*h+h/2);ctx.lineTo(b.c*w+w/2,b.r*h+h/2);ctx.stroke();ctx.restore();
+  ctx.save();ctx.strokeStyle=col;ctx.lineWidth=w*.74;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(a.c*w+w/2,a.r*h+h/2);ctx.lineTo(b.c*w+w/2,b.r*h+h/2);ctx.stroke();ctx.restore();
 }
 function cellAt(x,y){const r=gr.getBoundingClientRect(),c=Math.floor(((x-r.left)/r.width)*G),rw=Math.floor(((y-r.top)/r.height)*G);return(rw>=0&&rw<G&&c>=0&&c<G)?{r:rw,c}:null;}
 function line(a,b){
@@ -496,8 +558,26 @@ function line(a,b){
   if(!dr||!dc||ar===ac2){const s=Math.max(ar,ac2),sr=dr?dr/ar:0,sc=dc?dc/ac2:0,p=[];for(let i=0;i<=s;i++)p.push({r:a.r+sr*i,c:a.c+sc*i});return p;}
   return[a];
 }
-function actCells(){document.querySelectorAll(".cell").forEach(e=>e.classList.remove("act"));path.forEach(p=>{const el=gr.children[p.r*G+p.c];if(el)el.classList.add("act");});}
-function down(x,y){audio();const c=cellAt(x,y);if(!c)return;drag=1;st=c;path=[c];plen=1;play("s");actCells();hl();}
+function updateSelPill(){
+  const sp=document.getElementById("selWord");
+  if(drag&&path.length){
+    sp.style.display="inline-block";
+    sp.style.background=activeColor.solid;
+    sp.textContent=path.map(p=>grid[p.r][p.c]).join("");
+  }else{
+    sp.style.display="none";
+  }
+}
+function actCells(){
+  document.querySelectorAll(".cell").forEach(e=>e.classList.remove("act"));
+  path.forEach(p=>{const el=gr.children[p.r*G+p.c];if(el)el.classList.add("act");});
+  updateSelPill();
+}
+function down(x,y){
+  audio();const c=cellAt(x,y);if(!c)return;
+  activeColor=PILL_COLS[found.length%PILL_COLS.length];
+  drag=1;st=c;path=[c];plen=1;play("s");actCells();hl();
+}
 function move(x,y){if(!drag||!st)return;const c=cellAt(x,y);if(!c)return;path=line(st,c);if(path.length!==plen){plen=path.length;play("s");actCells();}hl();}
 function up(){
   if(!drag)return;drag=0;
@@ -508,89 +588,108 @@ function up(){
   path=[];plen=0;actCells();hl();
 }
 function solveW(m,mag){
-  found.push(m);totalWords++;play("f");confetti(20);
-  if(!vs&&lvlSec>0){lvlSec+=6;document.getElementById("tmr").textContent="⏱️ "+lvlSec+"s";}
+  found.push(m);play("f");confetti(22);
   const now=Date.now();
-  if(!mag&&now-lastT<7500){cmb++;const e=document.getElementById("cmb");e.textContent="COMBO x"+cmb;e.style.display="inline-block";coins+=5;}
-  else{cmb=1;document.getElementById("cmb").style.display="none";}
-  lastT=now;hud();toast(mag?"🪄 ¡Magia!":(cmb>1?"¡Genial! +5🪙":(lvlSec>0?"¡Bien! +6s":"¡Dulce!")));
+  if(!mag&&now-lastT<9000){
+    streak++;
+    const praise=PRAISES[Math.min(streak-1,PRAISES.length-1)];
+    showPraise(praise,1100);
+  }else{
+    streak=1;
+    if(mag)showPraise("🪄 ¡MAGIA!",1000);
+  }
+  lastT=now;
   const we=document.getElementById("w-"+m.w);
   if(we){we.textContent=m.w;we.classList.remove("hid");we.classList.add("ok");}
-  if(vs)updVS();
+  if(gameMode==="cpu")updVS();
   if(hint&&m.cs[0].r===hint.r&&m.cs[0].c===hint.c){hint=null;drawGrid();}
   hl();
   if(found.length===placed.length)endRound(1);
 }
+
 function endRound(won){
-  clearInterval(vi);clearInterval(ri);clearInterval(lvlTimer);
+  clearInterval(vi);clearInterval(ri);
   setTimeout(()=>{
-    play("w");confetti(60);const rw=vs?(won?50:10):(25+lvl*5);coins+=rw;hud();
-    const nextSong=CANDY_SONGS[(lvl+1)%CANDY_SONGS.length].name;
-    document.getElementById("wt").textContent=vs?(won?"🏆 ¡Ganaste el Duelo!":"⏱️ Tiempo Agotado"):"🍬 ¡Nivel "+(lvl+1)+" Superado!";
-    document.getElementById("wd").textContent=vs?"Ganaste +"+rw+" monedas.":"Ganaste +"+rw+" monedas. Siguiente música: 🎵 "+nextSong;
+    play("w");confetti(65);
+    const rw=gameMode==="cpu"?(won?40:10):(20+lvl*3);
+    coins+=rw;
+    wisdom+=3;
+    chestProg=(chestProg+1)%6;
+    if(chestProg===0){coins+=100;}
+    hud();
+
+    document.getElementById("winBanner").textContent=gameMode==="cpu"?(won?"¡GANASTE A LA CPU!":"¡TIEMPO AGOTADO!"):"¡BRILLANTE!";
+    document.getElementById("winSub").textContent=document.getElementById("subInfo").textContent;
+    document.getElementById("wisScore").textContent=wisdom;
+    document.getElementById("wisTree").textContent=wisdom<25?"🌱":(wisdom<45?"🌿":(wisdom<70?"🌳":"🌸"));
+    const progDisp=chestProg===0?6:chestProg;
+    document.getElementById("giftFill").style.width=(progDisp/6*100)+"%";
+    document.getElementById("giftTxt").textContent=chestProg===0?"🎁 ¡Cofre abierto! +100 🪙 extra":(progDisp+"/6 niveles para el cofre (+100 🪙)");
     openM("winMod");
-  },300);
+  },350);
 }
+
 function useHint(){
   const p=placed.find(x=>!found.some(f=>f.w===x.w));if(!p)return;
-  if(coins<25){toast("Sin monedas: mira un anuncio 🎬");openM("shMod");return;}
+  if(hints>0){
+    hints--;hud();play("c");hint=p.cs[0];drawGrid();hl();
+    const we=document.getElementById("w-"+p.w);
+    if(we&&hiddenWords.has(p.w)){we.textContent=p.w;we.classList.remove("hid");}
+    return;
+  }
+  if(coins<25){openM("shMod");return;}
   coins-=25;hud();play("c");hint=p.cs[0];drawGrid();hl();
-  const we=document.getElementById("w-"+p.w);
-  if(we&&hiddenWords.has(p.w)){we.textContent=p.w;we.classList.remove("hid");}
 }
 function useWand(){
   const p=placed.find(x=>!found.some(f=>f.w===x.w));if(!p)return;
   if(wands>0){wands--;hud();solveW(p,1);return;}
-  if(coins<60){toast("Necesitas 60🪙 o ver anuncio");openM("shMod");return;}
+  if(coins<60){openM("shMod");return;}
   coins-=60;hud();solveW(p,1);
 }
-function buyW(){if(coins<100){toast("Monedas insuficientes");return;}coins-=100;wands+=2;hud();play("c");toast("+2 Varitas 🪄");closeM("shMod");}
-function buyC(n){coins+=n;hud();play("c");confetti(35);toast("¡Recibiste +"+n+"🪙!");closeM("shMod");}
+function buyHints(){if(coins<75)return;coins-=75;hints+=3;hud();play("c");closeM("shMod");}
+function buyW(){if(coins<100)return;coins-=100;wands+=2;hud();play("c");closeM("shMod");}
 function watchAd(){
   openM("adMod");const f=document.getElementById("pf");f.style.width="0%";let p=0;
-  const t=setInterval(()=>{p+=10;f.style.width=p+"%";if(p>=100){clearInterval(t);closeM("adMod");coins+=50;hud();play("c");confetti(30);toast("🎬 ¡Ganaste +50🪙!");}},250);
+  const t=setInterval(()=>{p+=10;f.style.width=p+"%";if(p>=100){clearInterval(t);closeM("adMod");coins+=50;hud();play("c");confetti(30);showPraise("🎬 +50 MONEDAS",1100);}},220);
 }
 
-// Sistema Multijugador Activo y Sugerencia de Unión
-function openLobby(){
-  const list=document.getElementById("lobbyList");list.innerHTML="";
-  const picks=[...RIVALS].sort(()=>Math.random()-.5).slice(0,3);
-  picks.forEach(name=>{
-    const lv=Math.max(1,lvl+Math.floor(Math.random()*3));
-    const div=document.createElement("div");div.className="sitem";
-    div.innerHTML=`<div><b>🟢 ${name}</b><br><small>Nivel ${lv} • Buscando partida</small></div><button class="btag" onclick="startVS('${name}')">⚡ Unirse</button>`;
-    list.appendChild(div);
-  });
-  openM("onMod");
+// Selector real de modos: Solo, Maquina (CPU) o En Linea (estado real)
+function openModes(){
+  const onlineNow=navigator.onLine;
+  document.getElementById("onlineStatusTxt").textContent=onlineNow
+    ?"Conectado • Elige cómo quieres jugar hoy:"
+    :"Sin conexión a internet • Juega Solo o vs Máquina:";
+  document.getElementById("realOnlineCount").textContent="0";
+  document.getElementById("onlineRoomSub").textContent=onlineNow
+    ?"No hay otros jugadores en sala ahora. ¡Invita a un amigo!"
+    :"Requiere conexión a internet";
+  openM("modeMod");
 }
-function shareRoom(){
-  const txt="¡Te reto en Juego de Letras! Únete ahora: https://jimmy2014net-droid.github.io/";
+function setSoloMode(){
+  closeM("modeMod");clearInterval(vi);clearInterval(ri);
+  gameMode="solo";
+  document.getElementById("modeBtn").textContent="🎮 Solo";
+  document.getElementById("vsb").classList.remove("on");
+  init();
+}
+function startBotMatch(){
+  closeM("modeMod");closeM("winMod");
+  gameMode="cpu";vt=60;rf=0;
+  document.getElementById("modeBtn").textContent="🤖 vs CPU";
+  document.getElementById("rn").textContent="Máquina";
+  document.getElementById("vsb").classList.add("on");
+  init();updVS();
+  clearInterval(vi);clearInterval(ri);
+  vi=setInterval(()=>{vt--;document.getElementById("vt").textContent="⏱️ "+vt+"s";if(vt<=0)endRound(found.length>=rf);},1000);
+  ri=setInterval(()=>{if(rf<placed.length-1&&Math.random()>.45){rf++;updVS();}},6500);
+}
+function inviteFriendOnline(){
+  const txt="¡Juega conmigo a Juego de Letras (Service Criskat S.A)! Descárgalo o juega aquí: https://jimmy2014net-droid.github.io/";
   if(navigator.share)navigator.share({title:"Juego de Letras",text:txt}).catch(()=>{});
   else window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank");
 }
-function triggerOnlineSuggest(){
-  if(vs||document.querySelector(".mod.on"))return;
-  pendingRival=RIVALS[Math.floor(Math.random()*RIVALS.length)];
-  document.getElementById("invTxt").textContent="🟢 "+pendingRival+" entró en línea • ¿Unirse?";
-  document.getElementById("invBar").classList.add("on");
-  document.getElementById("onCnt").textContent=Math.floor(3+Math.random()*6);
-  setTimeout(hideInvite,7500);
-}
-function hideInvite(){document.getElementById("invBar").classList.remove("on");}
-function acceptInvite(){hideInvite();startVS(pendingRival);}
-
-function startVS(rivalName){
-  hideInvite();closeM("onMod");closeM("winMod");clearInterval(lvlTimer);
-  vs=1;vt=60;rf=0;
-  document.getElementById("rn").textContent=rivalName||"Sofía";
-  lvl=Math.floor(Math.random()*LVLS.length);
-  document.getElementById("vsb").classList.add("on");init();updVS();
-  clearInterval(vi);clearInterval(ri);
-  vi=setInterval(()=>{vt--;document.getElementById("vt").textContent="⏱️ "+vt+"s";if(vt<=0)endRound(found.length>=rf);},1000);
-  ri=setInterval(()=>{if(rf<placed.length-1&&Math.random()>.4){rf++;updVS();toast("⚡ "+(rivalName||"Rival")+" encontró 1 palabra");}},5500);
-}
-function updVS(){const t=placed.length||5;document.getElementById("ys").textContent=found.length;document.getElementById("rs").textContent=rf;document.getElementById("yb").style.width=(found.length/t*50)+"%";document.getElementById("rb").style.width=(rf/t*50)+"%";}
-function nextLvl(){closeM("winMod");if(vs)startVS(document.getElementById("rn").textContent);else{lvl++;step=0;hud();init();}}
+function updVS(){const t=placed.length||6;document.getElementById("ys").textContent=found.length;document.getElementById("rs").textContent=rf;document.getElementById("yb").style.width=(found.length/t*50)+"%";document.getElementById("rb").style.width=(rf/t*50)+"%";}
+function nextLvl(){closeM("winMod");if(gameMode==="cpu")startBotMatch();else{lvl++;step=0;hud();init();}}
 
 gr.addEventListener("touchstart",e=>{e.preventDefault();down(e.touches[0].clientX,e.touches[0].clientY);},{passive:false});
 gr.addEventListener("touchmove",e=>{e.preventDefault();move(e.touches[0].clientX,e.touches[0].clientY);},{passive:false});
@@ -604,11 +703,7 @@ syncAudioBtns();
 loadProgress();
 init();
 
-setInterval(triggerOnlineSuggest,28000);
-setTimeout(()=>{
-  document.getElementById("splash").classList.add("hide");
-  setTimeout(triggerOnlineSuggest,6000);
-},2200);
+setTimeout(()=>{document.getElementById("splash").classList.add("hide");},2000);
 </script>
 </body>
 </html>
