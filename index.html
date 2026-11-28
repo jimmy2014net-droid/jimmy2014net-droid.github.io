@@ -707,12 +707,13 @@ function showPraise(text,ms=1200){
 // Pega aquí los datos de tu proyecto Firebase (Configuración del proyecto > Tus apps > SDK config).
 // Mientras diga "PEGA_AQUI", el juego guarda solo en el celular, como antes.
 const FIREBASE_CONFIG={
-  apiKey:"PEGA_AQUI_TU_API_KEY",
-  authDomain:"",
-  projectId:"",
-  storageBucket:"",
-  messagingSenderId:"",
-  appId:""
+  apiKey:"AIzaSyDq8VVf7gNAdtL3qkV6OUhX_OqpT2EC4Hk",
+  authDomain:"juego-de-letras-69643.firebaseapp.com",
+  projectId:"juego-de-letras-69643",
+  storageBucket:"juego-de-letras-69643.firebasestorage.app",
+  messagingSenderId:"353045030328",
+  appId:"1:353045030328:web:3d25ce7aedb6cd8134db4d",
+  measurementId:"G-WZZDTZQXML"
 };
 const CLOUD=typeof firebase!=="undefined"&&!!FIREBASE_CONFIG.apiKey&&!FIREBASE_CONFIG.apiKey.startsWith("PEGA");
 let auth=null,db=null,authTab="reg",cloudTimer=null,pendingName="";
@@ -1175,7 +1176,7 @@ function showYapeBox(){
   document.getElementById("yapeAmountTag").textContent="Monto a yapear: "+pendingPrice;
 }
 // ===== PAGOS YAPE CON APROBACIÓN MANUAL =====
-const ADMIN_EMAIL="PEGA_AQUI_TU_CORREO@gmail.com"; // tu Gmail: solo esa cuenta verá el panel para aprobar pagos
+const ADMIN_EMAIL="jimmy2014net@gmail.com"; // tu Gmail: solo esa cuenta verá el panel para aprobar pagos
 const SUPPORT_WA="51944265462";                    // WhatsApp de soporte (51 = Perú)
 const WAIT_MS=10*60*1000;                          // 10 minutos antes de ofrecer WhatsApp
 let myBuys=[],unsubBuys=null,unsubAdmin=null,pendTick=null,adminList=[],curPend=null,curWA=null,crediting=new Set(),adminLoaded=false;
