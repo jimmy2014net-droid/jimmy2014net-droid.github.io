@@ -115,6 +115,17 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 .statbox div span{font-size:11px;color:#64748b;font-weight:700}
 .yape-box{background:#faf5ff;border:2px dashed #742284;border-radius:16px;padding:12px;margin-bottom:10px;text-align:center}
 .yape-box b{color:#742284;font-size:16px;display:block;margin:4px 0}
+.ggbtn{background:#fff;color:#1e293b;border:2px solid #cbd5e1;padding:11px;font-size:14.5px;font-weight:900;border-radius:16px;width:100%;margin-bottom:8px;box-shadow:0 4px 0 #cbd5e1;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.tabs{display:flex;gap:6px;margin-bottom:9px;background:#f1f5f9;padding:4px;border-radius:14px}
+.tab{flex:1;border:none;background:transparent;padding:8px;border-radius:10px;font-weight:900;font-size:13px;color:#64748b;cursor:pointer}
+.tab.on{background:#10b981;color:#fff}
+.pwrow{position:relative}
+.pwrow .inp{padding-right:46px}
+.eye{position:absolute;right:6px;top:5px;border:none;background:transparent;font-size:18px;padding:6px;cursor:pointer}
+.pnote{background:#fefce8;border:2px dashed #eab308;border-radius:14px;padding:10px;margin-bottom:9px;font-size:13px;color:#713f12;font-weight:700}
+.pnote b{font-size:17px;color:#0f172a;letter-spacing:.5px}
+.amsg{min-height:16px;font-size:12.5px;font-weight:800;margin-bottom:6px}
+.pbtn:disabled{opacity:.6}
 </style>
 </head>
 <body>
@@ -235,10 +246,10 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
   <button class="gbtn" onclick="closeM('winMod');watchAd();nextLvl()">🎬 Ver Anuncio y Duplicar (+50 🪙)</button>
 </div></div>
 
-<!-- Perfil y Conexión con Facebook -->
+<!-- Perfil y Cuenta (Firebase: correo + clave, Google, Facebook) -->
 <div class="mod" id="authMod"><div class="mbox">
   <h2 id="authTitle">👤 Guarda tu Progreso</h2>
-  <p id="authSub">Conecta tu cuenta para no perder tus niveles, Sabiduría ni monedas.</p>
+  <p id="authSub">Crea tu cuenta para no perder tus niveles, Sabiduría ni monedas, aunque cambies de celular.</p>
 
   <div id="loggedPanel" style="display:none">
     <div class="statbox">
@@ -246,19 +257,41 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
       <div><b id="stWis">10</b><span>Sabiduría</span></div>
       <div><b id="stCoins">225</b><span>Monedas</span></div>
     </div>
-    <p id="providerBadge" style="font-size:12px;color:#1877f2;font-weight:800">✅ Conectado con Facebook</p>
+    <p id="providerBadge" style="font-size:12px;color:#1877f2;font-weight:800">✅ Conectado</p>
+    <button class="pbtn" id="adminBtn" style="display:none;background:linear-gradient(#f59e0b,#d97706);box-shadow:0 4px 0 #92400e" onclick="openAdmin()">🛠️ Aprobar pagos <span id="adminCount"></span></button>
     <button class="gbtn" onclick="logoutUser()">Cerrar Sesión</button>
   </div>
 
   <div id="loginPanel">
-    <button class="fbbtn" onclick="connectFacebook()">
-      <span style="background:#fff;color:#1877f2;border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-weight:900">f</span>
-      Continuar con Facebook
-    </button>
-    <div style="margin:8px 0;font-size:11.5px;color:#94a3b8;font-weight:700">— o guarda con tu apodo —</div>
+    <div id="socialBox">
+      <button class="fbbtn" onclick="connectFacebook()">
+        <span style="background:#fff;color:#1877f2;border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-weight:900">f</span>
+        Continuar con Facebook
+      </button>
+      <button class="ggbtn" onclick="connectGoogle()">
+        <span style="color:#ea4335;font-weight:900;font-size:17px">G</span> Continuar con Google
+      </button>
+      <div style="margin:8px 0;font-size:11.5px;color:#94a3b8;font-weight:700">— o con tu correo —</div>
+    </div>
+    <div class="tabs" id="tabsBox">
+      <button class="tab on" id="tabReg" onclick="setAuthTab('reg')">Crear cuenta</button>
+      <button class="tab" id="tabLog" onclick="setAuthTab('log')">Ya tengo cuenta</button>
+    </div>
     <input class="inp" id="inpName" type="text" placeholder="Tu apodo (ej. Criskat_PE)" maxlength="16">
     <input class="inp" id="inpEmail" type="email" placeholder="Tu correo (ej. jugador@gmail.com)">
-    <button class="pbtn" onclick="saveAccount()">💾 Guardar Progreso</button>
+    <div class="pwrow" id="passBox">
+      <input class="inp" id="inpPass" type="password" placeholder="Tu clave (mínimo 6 caracteres)" maxlength="40">
+      <button class="eye" onclick="togPass()" title="Ver clave">👁️</button>
+    </div>
+    <button class="gbtn" id="genBtn" onclick="genPass()">🎲 Generar una clave por mí</button>
+    <div class="pnote" id="passNote" style="display:none">
+      🔑 Tu clave es: <b id="passShow"></b><br>
+      <small>Anótala o tómale captura para entrar desde otro celular.</small><br>
+      <button class="btag" style="margin-top:6px" onclick="copyPass()">📋 Copiar clave</button>
+    </div>
+    <div class="amsg" id="authMsg"></div>
+    <button class="pbtn" id="authGo" onclick="emailAuth()">💾 Crear cuenta y guardar</button>
+    <button class="sbtn" id="forgotBtn" style="display:none" onclick="forgotPass()">¿Olvidaste tu clave?</button>
   </div>
 
   <button class="sbtn" onclick="closeM('authMod')">Cerrar</button>
@@ -269,6 +302,11 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
   <h2>🛒 Tienda de Monedas</h2>
   <p>Mira anuncios gratis o recarga con Yape / Google Play Store.</p>
   <div style="background:linear-gradient(90deg,#dc2626,#16a34a);color:#fff;border-radius:14px;padding:8px;margin-bottom:10px;font-weight:900;font-size:13.5px">🎄 OFERTA NAVIDEÑA: ¡50% DE DESCUENTO! 🎅</div>
+
+  <div class="sitem" id="pendRow" style="display:none;border-color:#f59e0b;background:#fffbeb">
+    <div><b>⏳ Compra pendiente</b><br><small id="pendRowTxt">1 pago en revisión</small></div>
+    <button class="btag" style="background:#f59e0b" onclick="openPending()">Ver</button>
+  </div>
 
   <div class="sitem" style="background:#faf5ff;border-color:#d8b4fe">
     <div><b>🎬 Ver Anuncio Gratis</b><br><small>Recibe +50 monedas al instante</small></div>
@@ -306,6 +344,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
   <div id="payMethods">
     <button class="yapebtn" onclick="showYapeBox()">🟣 Pagar con Yape (Perú)</button>
     <button class="gpbtn" onclick="payWithGooglePlay()">▶️ Google Play Store</button>
+    <div class="amsg" id="payNote" style="color:#0369a1"></div>
   </div>
 
   <div id="yapeStep" style="display:none">
@@ -315,11 +354,35 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
       <small style="color:#334155;font-weight:700">Titular: Jimmy P</small>
       <div style="margin-top:6px;font-size:12px;color:#059669;font-weight:800" id="yapeAmountTag">Monto: S/ 3.90</div>
     </div>
-    <input class="inp" id="yapeCode" type="text" placeholder="Ingresa N° de operación Yape (6 dígitos)" maxlength="10">
-    <button class="pbtn" onclick="confirmYape()">✅ Confirmar Yape y Recibir Monedas</button>
+    <input class="inp" id="yapeCode" type="text" inputmode="numeric" placeholder="Ingresa N° de operación Yape" maxlength="12">
+    <small style="display:block;color:#64748b;font-weight:700;margin:-4px 0 8px">Tus monedas llegan cuando confirmemos tu pago.</small>
+    <div class="amsg" id="yapeMsg" style="color:#dc2626"></div>
+    <button class="pbtn" onclick="confirmYape()">✅ Enviar pago para revisión</button>
   </div>
 
   <button class="sbtn" onclick="closeM('payMod')">Cancelar</button>
+</div></div>
+
+<!-- Pago en revisión / soporte por WhatsApp -->
+<div class="mod" id="pendMod"><div class="mbox" style="border-color:#f59e0b">
+  <h2 id="pendTitle" style="color:#d97706">⏳ Pago en revisión</h2>
+  <p id="pendInfo"></p>
+  <div class="yape-box" style="border-color:#f59e0b;background:#fffbeb">
+    <small style="color:#92400e;font-weight:800">N° de operación</small>
+    <b id="pendOp" style="color:#92400e"></b>
+    <small id="pendId" style="color:#64748b;font-weight:700"></small>
+  </div>
+  <p id="pendWait" style="font-weight:800;color:#475569"></p>
+  <button class="wabtn" id="pendWa" style="display:none" onclick="sendVoucherWA()">📲 Enviar voucher por WhatsApp</button>
+  <button class="sbtn" onclick="closeM('pendMod')">Seguir jugando</button>
+</div></div>
+
+<!-- Panel para aprobar pagos (solo administrador) -->
+<div class="mod" id="adminMod"><div class="mbox" style="border-color:#f59e0b">
+  <h2 style="color:#d97706">🛠️ Pagos por aprobar</h2>
+  <p>Revisa tu Yape y aprueba solo si el pago llegó.</p>
+  <div id="adminList"></div>
+  <button class="sbtn" onclick="closeM('adminMod')">Cerrar</button>
 </div></div>
 
 <!-- Anuncio -->
@@ -328,6 +391,9 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
   <div class="pbar"><div class="pfill" id="pf"></div></div>
 </div></div>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
 
@@ -637,59 +703,188 @@ function showPraise(text,ms=1200){
   box.classList.add("on");setTimeout(()=>box.classList.remove("on"),ms);
 }
 
-// Cuenta y Facebook
+// ===== CUENTAS REALES CON FIREBASE =====
+// Pega aquí los datos de tu proyecto Firebase (Configuración del proyecto > Tus apps > SDK config).
+// Mientras diga "PEGA_AQUI", el juego guarda solo en el celular, como antes.
+const FIREBASE_CONFIG={
+  apiKey:"PEGA_AQUI_TU_API_KEY",
+  authDomain:"",
+  projectId:"",
+  storageBucket:"",
+  messagingSenderId:"",
+  appId:""
+};
+const CLOUD=typeof firebase!=="undefined"&&!!FIREBASE_CONFIG.apiKey&&!FIREBASE_CONFIG.apiKey.startsWith("PEGA");
+let auth=null,db=null,authTab="reg",cloudTimer=null,pendingName="";
+if(CLOUD){try{firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();auth.languageCode="es";db=firebase.firestore();}catch(e){console.warn(e);}}
+const AUTH_ERR={
+  "auth/email-already-in-use":"Ese correo ya tiene cuenta. Toca \"Ya tengo cuenta\".",
+  "auth/invalid-email":"El correo no es válido.",
+  "auth/weak-password":"La clave debe tener al menos 6 caracteres.",
+  "auth/wrong-password":"Clave incorrecta.",
+  "auth/invalid-credential":"Correo o clave incorrectos.",
+  "auth/invalid-login-credentials":"Correo o clave incorrectos.",
+  "auth/user-not-found":"No existe una cuenta con ese correo.",
+  "auth/missing-password":"Escribe tu clave.",
+  "auth/too-many-requests":"Demasiados intentos. Espera unos minutos.",
+  "auth/network-request-failed":"Sin conexión a internet.",
+  "auth/popup-closed-by-user":"Cerraste la ventana antes de terminar.",
+  "auth/cancelled-popup-request":"Cerraste la ventana antes de terminar.",
+  "auth/unauthorized-domain":"Falta autorizar este dominio en Firebase.",
+  "auth/operation-not-allowed":"Este método de inicio no está activado en Firebase.",
+  "auth/account-exists-with-different-credential":"Ese correo ya está registrado con otro método. Entra con tu correo y clave."
+};
+
 function storageKey(){return user&&user.id?"jl_save_"+user.id:"jl_save_guest";}
+function applyData(d){
+  lvl=d.lvl||0;coins=d.coins!==undefined?d.coins:225;hints=d.hints!==undefined?d.hints:2;
+  wands=d.wands!==undefined?d.wands:1;wisdom=d.wisdom||10;chestProg=d.chestProg||0;
+}
 function loadProgress(){
   const raw=localStorage.getItem(storageKey());
-  if(raw){
-    const d=JSON.parse(raw);
-    lvl=d.lvl||0;coins=d.coins!==undefined?d.coins:225;hints=d.hints!==undefined?d.hints:2;
-    wands=d.wands!==undefined?d.wands:1;wisdom=d.wisdom||10;chestProg=d.chestProg||0;
-  }
+  if(raw){try{applyData(JSON.parse(raw));}catch(e){}}
   updateUserBtn();
 }
-function saveProgress(){localStorage.setItem(storageKey(),JSON.stringify({lvl,coins,hints,wands,wisdom,chestProg}));}
+function saveProgress(){
+  const d={lvl,coins,hints,wands,wisdom,chestProg};
+  localStorage.setItem(storageKey(),JSON.stringify(d));
+  if(CLOUD&&auth&&auth.currentUser){
+    clearTimeout(cloudTimer);
+    const uid=auth.currentUser.uid;
+    cloudTimer=setTimeout(()=>{db.collection("jugadores").doc(uid).set({...d,nombre:user?user.name:"",actualizado:Date.now()},{merge:true}).catch(()=>{});},1500);
+  }
+}
 function updateUserBtn(){
   const b=document.getElementById("ub");
-  if(user&&user.name){b.textContent=(user.provider==="Facebook"?"📘 ":"👤 ")+user.name;document.getElementById("yn").textContent=user.name;}
+  const ico={Facebook:"📘 ",Google:"🟢 ",Correo:"👤 "};
+  if(user&&user.name){b.textContent=(ico[user.provider]||"👤 ")+user.name;document.getElementById("yn").textContent=user.name;}
   else{b.textContent="👤 Entrar";document.getElementById("yn").textContent="Tú";}
 }
+if(CLOUD&&auth){
+  auth.onAuthStateChanged(async u=>{
+    if(!u){
+      watchPurchases();
+      if(user&&user.cloud){user=null;localStorage.removeItem("jl_user");loadProgress();hud();init(false);}
+      return;
+    }
+    const pid=(u.providerData[0]||{}).providerId||"password";
+    user={id:u.uid,name:u.displayName||pendingName||(u.email||"Jugador").split("@")[0],email:u.email||"",
+      provider:pid==="facebook.com"?"Facebook":(pid==="google.com"?"Google":"Correo"),cloud:1};
+    localStorage.setItem("jl_user",JSON.stringify(user));
+    const prevLvl=lvl;
+    try{
+      const ref=db.collection("jugadores").doc(u.uid),snap=await ref.get();
+      if(snap.exists)applyData(snap.data()); // ya tenía cuenta: recupera su progreso
+      else await ref.set({lvl,coins,hints,wands,wisdom,chestProg,nombre:user.name,creado:Date.now()}); // cuenta nueva: sube lo que lleva jugado
+    }catch(e){console.warn(e);}
+    updateUserBtn();hud();watchPurchases();
+    if(lvl!==prevLvl&&gameMode==="solo")init(false);
+  });
+}
+
+function authMsg(t,ok){const m=document.getElementById("authMsg");m.textContent=t||"";m.style.color=ok?"#059669":"#dc2626";}
+function setAuthTab(t){
+  authTab=t;
+  document.getElementById("tabReg").classList.toggle("on",t==="reg");
+  document.getElementById("tabLog").classList.toggle("on",t==="log");
+  document.getElementById("inpName").style.display=t==="reg"?"block":"none";
+  document.getElementById("genBtn").style.display=t==="reg"?"block":"none";
+  document.getElementById("forgotBtn").style.display=t==="log"?"block":"none";
+  document.getElementById("passNote").style.display="none";
+  document.getElementById("authGo").textContent=t==="reg"?"💾 Crear cuenta y guardar":"🔓 Entrar a mi cuenta";
+  authMsg("");
+}
 function openAuth(){
-  audio();
+  audio();authMsg("");
   if(user&&user.name){
-    document.getElementById("authTitle").textContent=(user.provider==="Facebook"?"📘 ":"👤 ")+user.name;
+    document.getElementById("authTitle").textContent=(user.provider==="Facebook"?"📘 ":user.provider==="Google"?"🟢 ":"👤 ")+user.name;
     document.getElementById("authSub").textContent=user.email||"Cuenta vinculada";
     document.getElementById("stLvl").textContent=lvl+1;
     document.getElementById("stWis").textContent=wisdom;
     document.getElementById("stCoins").textContent=coins;
-    document.getElementById("providerBadge").textContent=user.provider==="Facebook"?"✅ Conectado con Facebook":"✅ Progreso guardado en tu cuenta";
+    document.getElementById("providerBadge").textContent=user.cloud
+      ?(user.provider==="Correo"?"✅ Progreso guardado en la nube":"✅ Conectado con "+user.provider)
+      :"📱 Progreso guardado solo en este celular";
+    document.getElementById("adminBtn").style.display=isAdmin()?"block":"none";renderAdmin();
     document.getElementById("loggedPanel").style.display="block";document.getElementById("loginPanel").style.display="none";
   }else{
     document.getElementById("authTitle").textContent="👤 Guarda tu Progreso";
-    document.getElementById("authSub").textContent="Conecta con Facebook o tu correo para guardar tus monedas y niveles.";
+    document.getElementById("authSub").textContent=CLOUD
+      ?"Crea tu cuenta para no perder tus niveles, Sabiduría ni monedas, aunque cambies de celular."
+      :"Guarda tu progreso con tu apodo y correo en este celular.";
+    document.getElementById("socialBox").style.display=CLOUD?"block":"none";
+    document.getElementById("tabsBox").style.display=CLOUD?"flex":"none";
+    document.getElementById("passBox").style.display=CLOUD?"block":"none";
+    setAuthTab(CLOUD?authTab:"reg");
+    if(!CLOUD){document.getElementById("genBtn").style.display="none";document.getElementById("authGo").textContent="💾 Guardar Progreso";}
     document.getElementById("loggedPanel").style.display="none";document.getElementById("loginPanel").style.display="block";
   }
   openM("authMod");
 }
-function connectFacebook(){
-  const fbName=prompt("Ingresa tu nombre de perfil de Facebook:","Jugador FB")||"Jugador_FB";
-  const cleanName=fbName.trim()||"Jugador_FB";
-  const cur={lvl,coins,hints,wands,wisdom,chestProg};
-  user={id:"fb_"+cleanName.toLowerCase().replace(/\s+/g,"_"),name:cleanName,email:"facebook.com/"+cleanName.toLowerCase().replace(/\s+/g,""),provider:"Facebook"};
-  localStorage.setItem("jl_user",JSON.stringify(user));
-  if(!localStorage.getItem(storageKey()))localStorage.setItem(storageKey(),JSON.stringify(cur));
-  loadProgress();play("c");closeM("authMod");showPraise("📘 ¡CONECTADO A FACEBOOK!",1300);
+function togPass(){const p=document.getElementById("inpPass");p.type=p.type==="password"?"text":"password";}
+function genPass(){
+  const words=["Sol","Luna","Mango","Coco","Kiwi","Tigre","Delfin","Astro","Fresa","Panda","Cometa","Coral"];
+  const r=new Uint32Array(2);crypto.getRandomValues(r);
+  const pw=words[r[0]%words.length]+"-"+String(1000+r[1]%9000);
+  const p=document.getElementById("inpPass");p.value=pw;p.type="text";
+  document.getElementById("passShow").textContent=pw;
+  document.getElementById("passNote").style.display="block";
 }
-function saveAccount(){
-  const name=document.getElementById("inpName").value.trim(),email=document.getElementById("inpEmail").value.trim();
-  if(!name||!email)return;
-  const cur={lvl,coins,hints,wands,wisdom,chestProg};
-  user={id:"mail_"+email.toLowerCase(),name,email,provider:"Correo"};
-  localStorage.setItem("jl_user",JSON.stringify(user));
-  if(!localStorage.getItem(storageKey()))localStorage.setItem(storageKey(),JSON.stringify(cur));
-  loadProgress();play("c");closeM("authMod");showPraise("💾 ¡PROGRESO GUARDADO!",1200);
+function copyPass(){
+  const pw=document.getElementById("passShow").textContent;
+  try{navigator.clipboard.writeText(pw).then(()=>authMsg("Clave copiada 👍",true),()=>{});}catch(e){}
 }
-function logoutUser(){user=null;localStorage.removeItem("jl_user");loadProgress();closeM("authMod");}
+async function emailAuth(){
+  const name=document.getElementById("inpName").value.trim(),email=document.getElementById("inpEmail").value.trim(),pass=document.getElementById("inpPass").value;
+  if(!CLOUD){ // modo sin nube: guarda en el celular
+    if(!name||!email){authMsg("Escribe tu apodo y tu correo.");return;}
+    const cur={lvl,coins,hints,wands,wisdom,chestProg};
+    user={id:"mail_"+email.toLowerCase(),name,email,provider:"Correo"};
+    localStorage.setItem("jl_user",JSON.stringify(user));
+    if(!localStorage.getItem(storageKey()))localStorage.setItem(storageKey(),JSON.stringify(cur));
+    loadProgress();hud();play("c");closeM("authMod");showPraise("💾 ¡PROGRESO GUARDADO!",1200);return;
+  }
+  if(authTab==="reg"&&!name){authMsg("Escribe tu apodo.");return;}
+  if(!email){authMsg("Escribe tu correo.");return;}
+  if(pass.length<6){authMsg("La clave debe tener al menos 6 caracteres.");return;}
+  const btn=document.getElementById("authGo");btn.disabled=true;authMsg("Conectando...",true);
+  try{
+    if(authTab==="reg"){
+      pendingName=name;
+      const c=await auth.createUserWithEmailAndPassword(email,pass);
+      await c.user.updateProfile({displayName:name});
+      if(user){user.name=name;localStorage.setItem("jl_user",JSON.stringify(user));updateUserBtn();saveProgress();}
+      showPraise("🎉 ¡CUENTA CREADA!",1300);
+    }else{
+      await auth.signInWithEmailAndPassword(email,pass);
+      showPraise("✅ ¡BIENVENIDO DE NUEVO!",1300);
+    }
+    play("c");closeM("authMod");
+  }catch(e){authMsg(AUTH_ERR[e.code]||"No se pudo conectar ("+(e.code||e.message)+")");}
+  btn.disabled=false;
+}
+async function forgotPass(){
+  const email=document.getElementById("inpEmail").value.trim();
+  if(!email){authMsg("Escribe tu correo y vuelve a tocar \"¿Olvidaste tu clave?\".");return;}
+  try{await auth.sendPasswordResetEmail(email);authMsg("📩 Te enviamos un correo para crear una clave nueva.",true);}
+  catch(e){authMsg(AUTH_ERR[e.code]||"No se pudo enviar el correo.");}
+}
+async function socialLogin(kind){
+  if(!CLOUD)return;
+  const p=kind==="Facebook"?new firebase.auth.FacebookAuthProvider():new firebase.auth.GoogleAuthProvider();
+  authMsg("Conectando con "+kind+"...",true);
+  try{await auth.signInWithPopup(p);play("c");closeM("authMod");showPraise((kind==="Facebook"?"📘":"🟢")+" ¡CONECTADO CON "+kind.toUpperCase()+"!",1300);}
+  catch(e){
+    if(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-this-environment"){auth.signInWithRedirect(p);return;}
+    authMsg(AUTH_ERR[e.code]||"No se pudo conectar ("+e.code+")");
+  }
+}
+function connectFacebook(){socialLogin("Facebook");}
+function connectGoogle(){socialLogin("Google");}
+function logoutUser(){
+  if(CLOUD&&auth&&auth.currentUser)auth.signOut().catch(()=>{});
+  user=null;localStorage.removeItem("jl_user");loadProgress();hud();closeM("authMod");init(false);
+}
 
 function hud(){
   document.getElementById("cc").textContent=coins;
@@ -972,22 +1167,157 @@ function openPayModal(cAmount,priceText,oldPrice){
   document.getElementById("payTitle").textContent="💳 Comprar "+cAmount+" Monedas";
   document.getElementById("paySub").innerHTML="🎄 Oferta navideña: "+(oldPrice?"<s>"+oldPrice+"</s> ":"")+"<b style='color:#dc2626'>"+priceText+"</b>";
   document.getElementById("payMethods").style.display="block";document.getElementById("yapeStep").style.display="none";
-  document.getElementById("yapeCode").value="";openM("payMod");
+  document.getElementById("yapeCode").value="";document.getElementById("yapeMsg").textContent="";document.getElementById("payNote").textContent="";openM("payMod");
 }
 function showYapeBox(){
   document.getElementById("payMethods").style.display="none";
   document.getElementById("yapeStep").style.display="block";
   document.getElementById("yapeAmountTag").textContent="Monto a yapear: "+pendingPrice;
 }
-function confirmYape(){
-  const op=document.getElementById("yapeCode").value.trim();
-  if(op.length<4){alert("Ingresa el número de operación de tu Yape.");return;}
-  coins+=pendingCoins;hud();play("w");confetti(50);closeM("payMod");
-  showPraise("🟣 ¡YAPE CONFIRMADO +"+pendingCoins+" 🪙!",1400);
+// ===== PAGOS YAPE CON APROBACIÓN MANUAL =====
+const ADMIN_EMAIL="PEGA_AQUI_TU_CORREO@gmail.com"; // tu Gmail: solo esa cuenta verá el panel para aprobar pagos
+const SUPPORT_WA="51944265462";                    // WhatsApp de soporte (51 = Perú)
+const WAIT_MS=10*60*1000;                          // 10 minutos antes de ofrecer WhatsApp
+let myBuys=[],unsubBuys=null,unsubAdmin=null,pendTick=null,adminList=[],curPend=null,curWA=null,crediting=new Set(),adminLoaded=false;
+
+function isAdmin(){return CLOUD&&auth&&auth.currentUser&&(auth.currentUser.email||"").toLowerCase()===ADMIN_EMAIL.toLowerCase();}
+function buyCode(b){return b&&b.id?b.id.slice(0,6).toUpperCase():"";}
+
+function watchPurchases(){
+  if(unsubBuys){unsubBuys();unsubBuys=null;}
+  if(unsubAdmin){unsubAdmin();unsubAdmin=null;}
+  myBuys=[];adminList=[];adminLoaded=false;refreshPendRow();
+  if(!CLOUD||!auth||!auth.currentUser)return;
+  const uid=auth.currentUser.uid;
+  unsubBuys=db.collection("compras").where("uid","==",uid).onSnapshot(qs=>{
+    myBuys=qs.docs.map(d=>({id:d.id,...d.data()}));
+    myBuys.forEach(b=>{
+      if(b.estado==="aprobada"&&!b.acreditada&&!crediting.has(b.id)){
+        crediting.add(b.id);
+        db.collection("compras").doc(b.id).update({acreditada:true}).then(()=>{
+          coins+=b.monedas;hud();play("w");confetti(60);
+          if(curPend&&curPend.id===b.id)closeM("pendMod");
+          showPraise("✅ ¡PAGO APROBADO! +"+b.monedas+" 🪙",1800);
+        }).catch(()=>crediting.delete(b.id));
+      }
+      if(b.estado==="rechazada"&&!localStorage.getItem("jl_rej_"+b.id)){
+        localStorage.setItem("jl_rej_"+b.id,"1");
+        showRejected(b);
+      }
+    });
+    refreshPendRow();
+  },e=>console.warn(e));
+  if(isAdmin()){
+    unsubAdmin=db.collection("compras").where("estado","==","pendiente").onSnapshot(qs=>{
+      const before=adminList.length;
+      adminList=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.creado-b.creado);
+      if(adminLoaded&&adminList.length>before){play("c");showPraise("🛠️ NUEVO PAGO POR APROBAR",1500);}
+      adminLoaded=true;renderAdmin();
+    },e=>console.warn(e));
+  }
+}
+function refreshPendRow(){
+  const pend=myBuys.filter(b=>b.estado==="pendiente");
+  const row=document.getElementById("pendRow");if(!row)return;
+  row.style.display=pend.length?"flex":"none";
+  document.getElementById("pendRowTxt").textContent=pend.length===1?"1 pago en revisión":pend.length+" pagos en revisión";
+}
+
+async function confirmYape(){
+  const op=document.getElementById("yapeCode").value.trim().replace(/\s+/g,"");
+  const ym=document.getElementById("yapeMsg");ym.style.color="#dc2626";
+  if(!/^\d{4,}$/.test(op)){ym.textContent="Ingresa el número de operación de tu Yape (solo números).";return;}
+  if(!CLOUD){ // sin Firebase todavía: solo por WhatsApp
+    ym.textContent="";closeM("payMod");
+    openPending({id:"",operacion:op,monedas:pendingCoins,precio:pendingPrice,creado:Date.now()-WAIT_MS,estado:"pendiente"});return;
+  }
+  if(!auth.currentUser){ym.textContent="Primero crea tu cuenta para que tus monedas lleguen a tu nombre.";setTimeout(()=>{closeM("payMod");openAuth();},1400);return;}
+  if(myBuys.some(b=>b.operacion===op)){ym.textContent="Ese número de operación ya fue enviado.";return;}
+  ym.style.color="#059669";ym.textContent="Enviando...";
+  try{
+    const d={uid:auth.currentUser.uid,nombre:user?user.name:"",email:auth.currentUser.email||"",monedas:pendingCoins,precio:pendingPrice,operacion:op,estado:"pendiente",acreditada:false,creado:Date.now()};
+    const ref=await db.collection("compras").add(d);
+    ym.textContent="";closeM("payMod");play("c");openPending({id:ref.id,...d});
+  }catch(e){ym.style.color="#dc2626";ym.textContent="No se pudo enviar. Revisa tu internet e intenta otra vez.";}
 }
 function payWithGooglePlay(){
-  coins+=pendingCoins;hud();play("w");confetti(50);closeM("payMod");
-  showPraise("▶️ ¡GOOGLE PLAY +"+pendingCoins+" 🪙!",1400);
+  document.getElementById("payNote").textContent="▶️ Google Play estará disponible pronto. Por ahora puedes pagar con Yape.";
+}
+
+function openPending(b){
+  if(!b)b=myBuys.filter(x=>x.estado==="pendiente").sort((a,c)=>c.creado-a.creado)[0];
+  if(!b)return;
+  curPend=b;curWA=b;closeM("shMod");
+  document.getElementById("pendTitle").textContent="⏳ Pago en revisión";
+  document.getElementById("pendInfo").innerHTML="Compra de <b>"+b.monedas+" 🪙</b> por <b>"+b.precio+"</b>.<br>Te llegarán apenas confirmemos tu Yape.";
+  document.getElementById("pendOp").textContent=b.operacion;
+  document.getElementById("pendId").textContent=b.id?"Código de compra: "+buyCode(b):"";
+  openM("pendMod");
+  clearInterval(pendTick);tickPend();pendTick=setInterval(tickPend,1000);
+}
+function tickPend(){
+  if(!document.getElementById("pendMod").classList.contains("on")||!curPend){clearInterval(pendTick);return;}
+  const left=WAIT_MS-(Date.now()-curPend.creado);
+  const w=document.getElementById("pendWait"),wa=document.getElementById("pendWa");
+  if(left>0){
+    const m=Math.floor(left/60000),s=Math.floor(left%60000/1000);
+    w.textContent="Si en "+m+":"+String(s).padStart(2,"0")+" no se aprueba, podrás enviarnos tu voucher por WhatsApp.";
+    wa.style.display="none";
+  }else{
+    w.textContent="¿Aún no llegan tus monedas? Envíanos la captura de tu voucher por WhatsApp y lo aprobamos.";
+    wa.style.display="block";
+  }
+}
+function showRejected(b){
+  curPend=null;curWA=b;clearInterval(pendTick);
+  document.getElementById("pendTitle").textContent="❌ Pago no encontrado";
+  document.getElementById("pendInfo").innerHTML="No encontramos tu Yape de <b>"+b.precio+"</b>.<br>Si sí pagaste, envíanos tu voucher y lo revisamos.";
+  document.getElementById("pendOp").textContent=b.operacion;
+  document.getElementById("pendId").textContent="Código de compra: "+buyCode(b);
+  document.getElementById("pendWait").textContent="";
+  document.getElementById("pendWa").style.display="block";
+  openM("pendMod");
+}
+function sendVoucherWA(){
+  const b=curWA;if(!b)return;
+  const msg="Hola, soy "+(user&&user.name?user.name:"un jugador")+" de *Juego de Letras*.\n"+
+    "Hice un Yape de "+b.precio+" por "+b.monedas+" monedas.\n"+
+    "N° de operación: "+b.operacion+
+    (b.id?"\nCódigo de compra: "+buyCode(b):"")+
+    (user&&user.email?"\nCorreo: "+user.email:"")+
+    "\nAdjunto mi voucher 👇";
+  window.open("https://wa.me/"+SUPPORT_WA+"?text="+encodeURIComponent(msg),"_blank");
+}
+
+// Panel de administrador (solo tu correo)
+function openAdmin(){closeM("authMod");renderAdmin();openM("adminMod");}
+function renderAdmin(){
+  const c=document.getElementById("adminCount");if(c)c.textContent=adminList.length?"("+adminList.length+")":"";
+  const box=document.getElementById("adminList");if(!box)return;
+  if(!adminList.length){box.innerHTML='<p style="color:#94a3b8">No hay pagos pendientes 🎉</p>';return;}
+  box.innerHTML="";
+  adminList.forEach(b=>{
+    const mins=Math.max(0,Math.floor((Date.now()-b.creado)/60000));
+    const el=document.createElement("div");el.className="sitem";el.style.flexDirection="column";el.style.alignItems="stretch";
+    el.innerHTML='<div><b></b> · <span></span><br><small></small></div><div style="display:flex;gap:6px;margin-top:6px"><button class="btag" style="flex:1">✅ Aprobar</button><button class="btag" style="flex:1;background:#dc2626">❌ Rechazar</button></div>';
+    el.querySelector("b").textContent=b.precio+" → "+b.monedas+" 🪙";
+    el.querySelector("span").textContent=b.nombre||"Jugador";
+    el.querySelector("small").textContent="Op: "+b.operacion+" · Código: "+buyCode(b)+" · hace "+mins+" min"+(b.email?" · "+b.email:"");
+    const bt=el.querySelectorAll("button");
+    bt[0].onclick=()=>decideBuy(b.id,"aprobada",bt[0]);
+    bt[1].onclick=()=>decideBuy(b.id,"rechazada",bt[1]);
+    box.appendChild(el);
+  });
+}
+function decideBuy(id,estado,btn){
+  if(!btn.dataset.sure){ // doble toque para evitar errores
+    btn.dataset.sure="1";const old=btn.textContent;btn.textContent="¿Seguro? Toca otra vez";
+    setTimeout(()=>{if(btn.isConnected){btn.dataset.sure="";btn.textContent=old;}},3000);return;
+  }
+  btn.disabled=true;
+  db.collection("compras").doc(id).update({estado,revisado:Date.now()})
+    .then(()=>showPraise(estado==="aprobada"?"✅ PAGO APROBADO":"❌ PAGO RECHAZADO",1100))
+    .catch(()=>{btn.disabled=false;showPraise("⚠️ No se pudo guardar",1200);});
 }
 function watchAd(){
   openM("adMod");const f=document.getElementById("pf");f.style.width="0%";let p=0;
