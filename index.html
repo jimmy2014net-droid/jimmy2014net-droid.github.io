@@ -460,6 +460,12 @@ const PILL_COLS=[
 const PRAISES=["¡GENIAL!","¡FANTÁSTICO!","¡EXTRAORDINARIO!","¡BRILLANTE!","¡INCREÍBLE!","¡MAGNÍFICO!"];
 
 let user=JSON.parse(localStorage.getItem("jl_user")||"null");
+// Cuenta "falsa" de la versión anterior (sin Firebase): pasa su progreso al modo invitado y la quita
+if(user&&!user.cloud&&typeof firebase!=="undefined"){
+  try{const old=localStorage.getItem("jl_save_"+user.id);if(old&&!localStorage.getItem("jl_save_guest"))localStorage.setItem("jl_save_guest",old);
+  else if(old){const a=JSON.parse(old),b=JSON.parse(localStorage.getItem("jl_save_guest"));if((a.lvl||0)>(b.lvl||0))localStorage.setItem("jl_save_guest",old);}}catch(e){}
+  localStorage.removeItem("jl_user");user=null;
+}
 let lvl=0,coins=225,hints=2,wands=1,wisdom=10,chestProg=0;
 let G=6,sfx=localStorage.getItem("jl_sfx")!=="0",mus=localStorage.getItem("jl_mus")!=="0";
 let ac=null,mt=null,step=0,songIdx=-1,grid=[],placed=[],found=[],cpuFound=[],hiddenWords=new Set(),drag=0,st=null,path=[],plen=0,hint=null,lastT=0,streak=0;
