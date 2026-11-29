@@ -394,6 +394,17 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
   <div class="pbar"><div class="pfill" id="pf"></div></div>
 </div></div>
 
+<!-- Aviso rojo flotante sin Internet -->
+<div id="offline-banner">⚠️ Sin Internet: cuando te conectes se guardarán tus avances</div>
+
+<script>
+function hideSplashNow(){
+  var sp=document.getElementById("splash");
+  if(sp)sp.classList.add("hide");
+}
+setTimeout(hideSplashNow,1800);
+window.addEventListener("load",function(){setTimeout(hideSplashNow,1800);});
+</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -402,7 +413,6 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch
 
 const PKG_NAME="io.github.jimmy2014net_droid.twa";
 const PLAYSTORE_URL="https://play.google.com/store/apps/details?id="+PKG_NAME;
-// Reemplaza APK_DIRECT_URL por tu enlace directo de descarga del .apk si lo subes a GitHub Releases o Drive
 const APK_DIRECT_URL="https://jimmy2014net-droid.github.io/";
 
 const LVLS=[
@@ -426,7 +436,6 @@ const CPU_LEVELS={
   5:{name:"CPU Súper Difícil",interval:3400,acc:.96,time:55}
 };
 
-/* ===== CANCIONES RELAJANTES GENERATIVAS ===== */
 const SONGS=[
   {name:"Campanitas Navideñas",bpm:92,root:7,scale:[0,2,4,7,9],prog:[[0,4,7,12],[5,9,12,17],[-3,0,4,9],[2,7,11,14]],arp:"marimba",mel:"kalimba",bright:1900,perc:1,swing:.1},
   {name:"Arpa Serena",bpm:72,root:0,scale:[0,2,4,7,9],prog:[[0,4,7,11],[-3,0,4,7],[-7,-3,0,4],[-5,-1,2,7]],arp:"pluck",mel:"bell",bright:1500,perc:0,swing:0},
@@ -1198,4 +1207,239 @@ function watchPurchases(){
         }).catch(()=>crediting.delete(b.id));
       }
       if(b.estado==="rechazada"&&!localStorage.getItem("jl_rej_"+b.id)){
-        localStorage.setItem("jl_rej_"+b.id,"
+        localStorage.setItem("jl_rej_"+b.id,"1");
+        showRejected(b);
+      }
+    });
+    refreshPendRow();
+  },e=>console.warn(e));
+  if(isAdmin()){
+    unsubAdmin=db.collection("compras").where("estado","==","pendiente").onSnapshot(qs=>{
+      const before=adminList.length;
+      adminList=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.creado-b.creado);
+      if(adminLoaded&&adminList.length>before){play("c");showPraise("🛠️ NUEVO PAGO POR APROBAR",1500);}
+      adminLoaded=true;renderAdmin();
+    },e=>console.warn(e));
+  }
+}
+function refreshPendRow(){
+  const pend=myBuys.filter(b=>b.estado==="pendiente");
+  const row=document.getElementById("pendRow");if(!row)return;
+  row.style.display=pend.length?"flex":"none";
+  document.getElementById("pendRowTxt").textContent=pend.length===1?"1 pago en revisión":pend.length+" pagos en revisión";
+}
+
+async function confirmYape(){
+  const op=document.getElementById("yapeCode").value.trim().replace(/\s+/g,"");
+  const ym=document.getElementById("yapeMsg");ym.style.color="#dc2626";
+  if(!/^\d{4,}$/.test(op)){ym.textContent="Ingresa el número de operación de tu Yape (solo números).";return;}
+  if(!CLOUD){
+    ym.textContent="";closeM("payMod");
+    openPending({id:"",operacion:op,monedas:pendingCoins,precio:pendingPrice,creado:Date.now()-WAIT_MS,estado:"pendiente"});return;
+  }
+  if(!auth.currentUser){ym.textContent="Primero crea tu cuenta para que tus monedas lleguen a tu nombre.";setTimeout(()=>{closeM("payMod");openAuth();},1400);return;}
+  if(myBuys.some(b=>b.operacion===op)){ym.textContent="Ese número de operación ya fue enviado.";return;}
+  ym.style.color="#059669";ym.textContent="Enviando...";
+  try{
+    const d={uid:auth.currentUser.uid,nombre:user?user.name:"",email:auth.currentUser.email||"",monedas:pendingCoins,precio:pendingPrice,operacion:op,estado:"pendiente",acreditada:false,creado:Date.now()};
+    const ref=await db.collection("compras").add(d);
+    ym.textContent="";closeM("payMod");play("c");openPending({id:ref.id,...d});
+  }catch(e){ym.style.color="#dc2626";ym.textContent="No se pudo enviar. Revisa tu internet e intenta otra vez.";}
+}
+function payWithGooglePlay(){
+  document.getElementById("payNote").textContent="▶️ Google Play estará disponible pronto. Por ahora puedes pagar con Yape.";
+}
+
+function openPending(b){
+  if(!b)b=myBuys.filter(x=>x.estado==="pendiente").sort((a,c)=>c.creado-a.creado)[0];
+  if(!b)return;
+  curPend=b;curWA=b;closeM("shMod");
+  document.getElementById("pendTitle").textContent="⏳ Pago en revisión";
+  document.getElementById("pendInfo").innerHTML="Compra de <b>"+b.monedas+" 🪙</b> por <b>"+b.precio+"</b>.<br>Te llegarán apenas confirmemos tu Yape.";
+  document.getElementById("pendOp").textContent=b.operacion;
+  document.getElementById("pendId").textContent=b.id?"Código de compra: "+buyCode(b):"";
+  openM("pendMod");
+  clearInterval(pendTick);tickPend();pendTick=setInterval(tickPend,1000);
+}
+function tickPend(){
+  if(!document.getElementById("pendMod").classList.contains("on")||!curPend){clearInterval(pendTick);return;}
+  const left=WAIT_MS-(Date.now()-curPend.creado);
+  const w=document.getElementById("pendWait"),wa=document.getElementById("pendWa");
+  if(left>0){
+    const m=Math.floor(left/60000),s=Math.floor(left%60000/1000);
+    w.textContent="Si en "+m+":"+String(s).padStart(2,"0")+" no se aprueba, podrás enviarnos tu voucher por WhatsApp.";
+    wa.style.display="none";
+  }else{
+    w.textContent="¿Aún no llegan tus monedas? Envíanos la captura de tu voucher por WhatsApp y lo aprobamos.";
+    wa.style.display="block";
+  }
+}
+function showRejected(b){
+  curPend=null;curWA=b;clearInterval(pendTick);
+  document.getElementById("pendTitle").textContent="❌ Pago no encontrado";
+  document.getElementById("pendInfo").innerHTML="No encontramos tu Yape de <b>"+b.precio+"</b>.<br>Si sí pagaste, envíanos tu voucher y lo revisamos.";
+  document.getElementById("pendOp").textContent=b.operacion;
+  document.getElementById("pendId").textContent="Código de compra: "+buyCode(b);
+  document.getElementById("pendWait").textContent="";
+  document.getElementById("pendWa").style.display="block";
+  openM("pendMod");
+}
+function sendVoucherWA(){
+  const b=curWA;if(!b)return;
+  const msg="Hola, soy "+(user&&user.name?user.name:"un jugador")+" de *Juego de Letras*.\n"+
+    "Hice un Yape de "+b.precio+" por "+b.monedas+" monedas.\n"+
+    "N° de operación: "+b.operacion+
+    (b.id?"\nCódigo de compra: "+buyCode(b):"")+
+    (user&&user.email?"\nCorreo: "+user.email:"")+
+    "\nAdjunto mi voucher 👇";
+  window.open("https://wa.me/"+SUPPORT_WA+"?text="+encodeURIComponent(msg),"_blank");
+}
+
+function openAdmin(){closeM("authMod");renderAdmin();openM("adminMod");}
+function renderAdmin(){
+  const c=document.getElementById("adminCount");if(c)c.textContent=adminList.length?"("+adminList.length+")":"";
+  const box=document.getElementById("adminList");if(!box)return;
+  if(!adminList.length){box.innerHTML='<p style="color:#94a3b8">No hay pagos pendientes 🎉</p>';return;}
+  box.innerHTML="";
+  adminList.forEach(b=>{
+    const mins=Math.max(0,Math.floor((Date.now()-b.creado)/60000));
+    const el=document.createElement("div");el.className="sitem";el.style.flexDirection="column";el.style.alignItems="stretch";
+    el.innerHTML='<div><b></b> · <span></span><br><small></small></div><div style="display:flex;gap:6px;margin-top:6px"><button class="btag" style="flex:1">✅ Aprobar</button><button class="btag" style="flex:1;background:#dc2626">❌ Rechazar</button></div>';
+    el.querySelector("b").textContent=b.precio+" → "+b.monedas+" 🪙";
+    el.querySelector("span").textContent=b.nombre||"Jugador";
+    el.querySelector("small").textContent="Op: "+b.operacion+" · Código: "+buyCode(b)+" · hace "+mins+" min"+(b.email?" · "+b.email:"");
+    const bt=el.querySelectorAll("button");
+    bt[0].onclick=()=>decideBuy(b.id,"aprobada",bt[0]);
+    bt[1].onclick=()=>decideBuy(b.id,"rechazada",bt[1]);
+    box.appendChild(el);
+  });
+}
+function decideBuy(id,estado,btn){
+  if(!btn.dataset.sure){
+    btn.dataset.sure="1";const old=btn.textContent;btn.textContent="¿Seguro? Toca otra vez";
+    setTimeout(()=>{if(btn.isConnected){btn.dataset.sure="";btn.textContent=old;}},3000);return;
+  }
+  btn.disabled=true;
+  db.collection("compras").doc(id).update({estado,revisado:Date.now()})
+    .then(()=>showPraise(estado==="aprobada"?"✅ PAGO APROBADO":"❌ PAGO RECHAZADO",1100))
+    .catch(()=>{btn.disabled=false;showPraise("⚠️ No se pudo guardar",1200);});
+}
+function watchAd(){
+  openM("adMod");const f=document.getElementById("pf");f.style.width="0%";let p=0;
+  const t=setInterval(()=>{
+    p+=10;f.style.width=p+"%";
+    if(p>=100){clearInterval(t);closeM("adMod");coins+=50;hud();play("c");confetti(30);showPraise("🎬 +50 MONEDAS GRATIS",1200);}
+  },240);
+}
+
+function openModes(){
+  const onlineNow=navigator.onLine;
+  document.getElementById("onlineStatusTxt").textContent=onlineNow
+    ?"Conectado • Elige jugar solo, retar a la CPU o invitar:"
+    :"Sin conexión • Juega Solo o reta a la CPU:";
+  document.getElementById("realOnlineCount").textContent="0";
+  document.getElementById("onlineRoomSub").textContent=onlineNow
+    ?"No hay otros jugadores en sala ahora. ¡Invita a un amigo!"
+    :"Requiere conexión a internet";
+  openM("modeMod");
+}
+function setSoloMode(){
+  closeM("modeMod");clearInterval(vi);clearInterval(ri);
+  gameMode="solo";
+  document.getElementById("modeBtn").textContent="🎮 Solo";
+  document.getElementById("vsb").classList.remove("on");
+  init(true);
+}
+function startBotMatch(diffLevel){
+  closeM("modeMod");closeM("winMod");clearInterval(vi);clearInterval(ri);
+  gameMode="cpu";
+  cpuDiff=diffLevel||cpuDiff;
+  const cfg=CPU_LEVELS[cpuDiff];
+  vt=cfg.time;
+  document.getElementById("modeBtn").textContent="🤖 Nv."+cpuDiff;
+  document.getElementById("rn").textContent=cfg.name;
+  document.getElementById("vt").textContent="⏱️ "+vt+"s";
+  document.getElementById("vsb").classList.add("on");
+  init(true);
+  updVS();
+
+  vi=setInterval(()=>{
+    if(document.querySelector(".mod.on"))return;
+    vt--;
+    document.getElementById("vt").textContent="⏱️ "+vt+"s";
+    if(vt<=0)endRound(found.length>=cpuFound.length);
+  },1000);
+
+  ri=setInterval(()=>{
+    if(document.querySelector(".mod.on"))return;
+    cpuFindNextWord();
+  },cfg.interval);
+}
+
+function openInviteModal(){
+  closeM("modeMod");
+  openM("invMod");
+}
+function sendWhatsAppPlayStore(){
+  const msg="¡Hola! Descarga *Juego de Letras* (creado por Service Criskat S.A) desde Google Play Store y juguemos: "+PLAYSTORE_URL;
+  window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank");
+}
+function sendWhatsAppDirectApk(){
+  const msg="¡Hola! Descarga e instala *Juego de Letras* (creado por Service Criskat S.A) desde el enlace directo: "+APK_DIRECT_URL;
+  window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank");
+}
+
+function nextLvl(){
+  closeM("winMod");
+  if(gameMode==="cpu"){lvl++;startBotMatch(cpuDiff);}
+  else{lvl++;hud();init(true);}
+  setTimeout(()=>play("start"),250);
+}
+
+gr.addEventListener("touchstart",e=>{e.preventDefault();down(e.touches[0].clientX,e.touches[0].clientY);},{passive:false});
+gr.addEventListener("touchmove",e=>{e.preventDefault();move(e.touches[0].clientX,e.touches[0].clientY);},{passive:false});
+gr.addEventListener("touchend",up);
+gr.addEventListener("mousedown",e=>down(e.clientX,e.clientY));
+window.addEventListener("mousemove",e=>move(e.clientX,e.clientY));
+window.addEventListener("mouseup",up);
+window.addEventListener("resize",rsz);
+
+try{syncAudioBtns();}catch(e){console.warn(e);}
+try{loadProgress();}catch(e){console.warn(e);}
+try{init(false);}catch(e){console.warn(e);}
+hideSplashNow();
+</script>
+
+<script>
+(function(){
+  const banner=document.getElementById("offline-banner");
+  let hideTimer=null;
+  function updateConnectionBanner(){
+    if(!banner)return;
+    clearTimeout(hideTimer);
+    if(!navigator.onLine){
+      banner.style.background="#d93025";
+      banner.style.borderColor="#fecaca";
+      banner.textContent="⚠️ Sin Internet: cuando te conectes se guardarán tus avances";
+      banner.style.display="block";
+    }else if(banner.style.display==="block"){
+      banner.style.background="#188038";
+      banner.style.borderColor="#bbf7d0";
+      banner.textContent="✅ Conectado: avances sincronizados";
+      hideTimer=setTimeout(()=>{banner.style.display="none";},3000);
+    }
+  }
+  window.addEventListener("offline",updateConnectionBanner);
+  window.addEventListener("online",updateConnectionBanner);
+  updateConnectionBanner();
+
+  try{
+    history.pushState({jlApp:1},"",location.href);
+    window.addEventListener("popstate",function(){
+      history.pushState({jlApp:1},"",location.href);
+    });
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
