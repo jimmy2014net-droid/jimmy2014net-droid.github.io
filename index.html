@@ -394,6 +394,14 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
   <div class="pbar"><div class="pfill" id="pf"></div></div>
 </div></div>
 
+<!-- Confirmación al salir -->
+<div class="mod" id="exitMod"><div class="mbox" style="border-color:#f59e0b">
+  <h2 style="color:#d97706">🚪 ¿Deseas salir?</h2>
+  <p>¿Seguro que quieres salir de <b>Juego de Letras</b>?</p>
+  <button class="pbtn" onclick="closeExitModal()">🎮 Seguir jugando</button>
+  <button class="gbtn" style="background:#fee2e2;border-color:#fca5a5;color:#991b1b" onclick="confirmExitApp()">🚪 Sí, salir</button>
+</div></div>
+
 <!-- Aviso rojo flotante sin Internet -->
 <div id="offline-banner">⚠️ Sin Internet: cuando te conectes se guardarán tus avances</div>
 
@@ -805,7 +813,7 @@ function openAuth(){
   audio();authMsg("");
   if(user&&user.name){
     document.getElementById("authTitle").textContent=(user.provider==="Facebook"?"📘 ":user.provider==="Google"?"🟢 ":"👤 ")+user.name;
-    document.getElementById("authSub").textContent=user.email||"Cuenta vinculada";
+    document.getElementById("authSub").textContent=(navigator.onLine&&user.email)?user.email:(user.cloud?"Cuenta vinculada":"Progreso guardado en este equipo");
     document.getElementById("stLvl").textContent=lvl+1;
     document.getElementById("stWis").textContent=wisdom;
     document.getElementById("stCoins").textContent=coins;
@@ -1290,7 +1298,7 @@ function sendVoucherWA(){
     "Hice un Yape de "+b.precio+" por "+b.monedas+" monedas.\n"+
     "N° de operación: "+b.operacion+
     (b.id?"\nCódigo de compra: "+buyCode(b):"")+
-    (user&&user.email?"\nCorreo: "+user.email:"")+
+    (navigator.onLine&&user&&user.email?"\nCorreo: "+user.email:"")+
     "\nAdjunto mi voucher 👇";
   window.open("https://wa.me/"+SUPPORT_WA+"?text="+encodeURIComponent(msg),"_blank");
 }
@@ -1307,7 +1315,7 @@ function renderAdmin(){
     el.innerHTML='<div><b></b> · <span></span><br><small></small></div><div style="display:flex;gap:6px;margin-top:6px"><button class="btag" style="flex:1">✅ Aprobar</button><button class="btag" style="flex:1;background:#dc2626">❌ Rechazar</button></div>';
     el.querySelector("b").textContent=b.precio+" → "+b.monedas+" 🪙";
     el.querySelector("span").textContent=b.nombre||"Jugador";
-    el.querySelector("small").textContent="Op: "+b.operacion+" · Código: "+buyCode(b)+" · hace "+mins+" min"+(b.email?" · "+b.email:"");
+    el.querySelector("small").textContent="Op: "+b.operacion+" · Código: "+buyCode(b)+" · hace "+mins+" min"+(navigator.onLine&&b.email?" · "+b.email:"");
     const bt=el.querySelectorAll("button");
     bt[0].onclick=()=>decideBuy(b.id,"aprobada",bt[0]);
     bt[1].onclick=()=>decideBuy(b.id,"rechazada",bt[1]);
@@ -1413,8 +1421,22 @@ hideSplashNow();
 <script>
 (function(){
   const banner=document.getElementById("offline-banner");
+  const exitMod=document.getElementById("exitMod");
   let hideTimer=null;
+
+  function hideEmailWhenOffline(){
+    if(navigator.onLine)return;
+    const sub=document.getElementById("authSub");
+    if(sub&&sub.textContent.includes("@"))sub.textContent="Sin conexión • Progreso guardado en este equipo";
+    document.querySelectorAll("#authMod p, #authMod small, #pendMod p, #pendMod small, #offline-banner").forEach(el=>{
+      if(el.textContent&&el.textContent.includes("@")){
+        el.textContent=el.textContent.replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi,"");
+      }
+    });
+  }
+
   function updateConnectionBanner(){
+    hideEmailWhenOffline();
     if(!banner)return;
     clearTimeout(hideTimer);
     if(!navigator.onLine){
@@ -1429,14 +1451,42 @@ hideSplashNow();
       hideTimer=setTimeout(()=>{banner.style.display="none";},3000);
     }
   }
+
+  window.openExitModal=function(){
+    hideEmailWhenOffline();
+    if(exitMod)exitMod.classList.add("on");
+  };
+
+  window.closeExitModal=function(){
+    if(exitMod)exitMod.classList.remove("on");
+    try{history.pushState({jlApp:1},"",location.href);}catch(e){}
+  };
+
+  window.confirmExitApp=function(){
+    if(exitMod)exitMod.classList.remove("on");
+    try{window.close();}catch(e){}
+    try{history.go(-1);}catch(e){}
+  };
+
+  const prevOpenAuth=window.openAuth;
+  window.openAuth=function(){
+    if(typeof prevOpenAuth==="function")prevOpenAuth();
+    hideEmailWhenOffline();
+  };
+
   window.addEventListener("offline",updateConnectionBanner);
   window.addEventListener("online",updateConnectionBanner);
   updateConnectionBanner();
+  setInterval(hideEmailWhenOffline,1000);
 
   try{
     history.pushState({jlApp:1},"",location.href);
     window.addEventListener("popstate",function(){
-      history.pushState({jlApp:1},"",location.href);
+      if(exitMod&&exitMod.classList.contains("on")){
+        closeExitModal();
+        return;
+      }
+      openExitModal();
     });
   }catch(e){}
 })();
