@@ -1441,5 +1441,87 @@ hideSplashNow();
   }catch(e){}
 })();
 </script>
+
+<script>
+(function(){
+  const ROOM_COL="sala_online";
+  const myId="jl_"+(user&&user.id?user.id:("dev_"+(localStorage.getItem("jl_dev_id")||(function(){const id=Math.random().toString(36).slice(2,10);localStorage.setItem("jl_dev_id",id);return id;})())));
+  let roomUnsub=null,beatTimer=null,onlinePlayers=[];
+
+  function myName(){
+    return (user&&user.name)?user.name:("Jugador_"+myId.slice(-4));
+  }
+
+  function renderRoomUI(){
+    const cntEl=document.getElementById("realOnlineCount");
+    const subEl=document.getElementById("onlineRoomSub");
+    const statusEl=document.getElementById("onlineStatusTxt");
+    if(!cntEl||!subEl)return;
+
+    if(!navigator.onLine){
+      cntEl.textContent="0";
+      subEl.textContent="Requiere conexión a internet";
+      if(statusEl)statusEl.textContent="Sin conexión • Juega Solo o reta a la CPU:";
+      return;
+    }
+
+    if(!CLOUD||!db){
+      cntEl.textContent="1";
+      subEl.textContent="Conecta Firebase para ver otros dispositivos";
+      return;
+    }
+
+    const now=Date.now();
+    const active=onlinePlayers.filter(p=>now-(p.visto||0)<45000);
+    cntEl.textContent=String(active.length);
+    if(active.length>=2){
+      const others=active.filter(p=>p.id!==myId).map(p=>p.nombre||"Jugador");
+      subEl.textContent="Listos para jugar: "+others.join(", ");
+      if(statusEl)statusEl.textContent="🟢 ¡Hay "+active.length+" jugadores en línea ahora mismo!";
+    }else if(active.length===1){
+      subEl.textContent="Tú estás en sala. Abre el juego en el otro equipo.";
+      if(statusEl)statusEl.textContent="Conectado • Elige jugar solo, retar a la CPU o invitar:";
+    }else{
+      subEl.textContent="No hay jugadores conectados ahora";
+    }
+  }
+
+  async function heartbeat(){
+    if(!navigator.onLine||!CLOUD||!db)return;
+    try{
+      await db.collection(ROOM_COL).doc(myId).set({
+        id:myId,
+        nombre:myName(),
+        visto:Date.now()
+      },{merge:true});
+    }catch(e){}
+  }
+
+  function startPresence(){
+    if(!CLOUD||!db)return;
+    heartbeat();
+    clearInterval(beatTimer);
+    beatTimer=setInterval(heartbeat,15000);
+    if(!roomUnsub){
+      roomUnsub=db.collection(ROOM_COL).onSnapshot(qs=>{
+        onlinePlayers=qs.docs.map(d=>d.data());
+        renderRoomUI();
+      },()=>{});
+    }
+  }
+
+  const prevOpenModes=window.openModes;
+  window.openModes=function(){
+    if(typeof prevOpenModes==="function")prevOpenModes();
+    startPresence();
+    renderRoomUI();
+  };
+
+  window.addEventListener("online",()=>{startPresence();renderRoomUI();});
+  window.addEventListener("offline",renderRoomUI);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)heartbeat();});
+  setTimeout(startPresence,1200);
+})();
+</script>
 </body>
 </html>
