@@ -64,7 +64,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 /* Tarjeta de categoría y palabras */
 .card{position:relative;z-index:2;width:92%;max-width:420px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.3)}
 .cat{background:linear-gradient(90deg,#10b981,#059669);padding:6px 14px;font-weight:900;font-size:12.5px;letter-spacing:.8px;display:flex;justify-content:space-between;align-items:center;color:#fff}
-.wlist{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 11px;padding:9px 12px;background:#fff}
+.wlist{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 11px;padding:9px 12px;background:#fff;min-height:36px}
 .wi{font-size:13px;font-weight:900;color:#1e293b;letter-spacing:.6px;transition:.25s}
 .wi.hid{color:#7c3aed;background:#f3e8ff;padding:1px 7px;border-radius:8px;border:1px dashed #c084fc}
 .wi.ok{color:#cbd5e1;text-decoration:line-through;background:transparent;border:none}
@@ -520,8 +520,8 @@ function hideSplashNow(){
   var sp=document.getElementById("splash");
   if(sp)sp.classList.add("hide");
 }
-setTimeout(hideSplashNow,1800);
-window.addEventListener("load",function(){setTimeout(hideSplashNow,1800);});
+setTimeout(hideSplashNow,1400);
+window.addEventListener("load",function(){setTimeout(hideSplashNow,1400);});
 </script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -600,8 +600,8 @@ var A=null,NB=null,curSong=null,nextT=0,mStep=0,cycle=0,melody=[],arpPat=ARP_PAT
 
 function syncAudioBtns(){
   const sb=document.getElementById("sb"),mb=document.getElementById("mb");
-  sb.textContent=sfx?"🔊":"🔇";sb.classList.toggle("off",!sfx);
-  mb.textContent=mus?"🎵":"🔕";mb.classList.toggle("off",!mus);
+  if(sb){sb.textContent=sfx?"🔊":"🔇";sb.classList.toggle("off",!sfx);}
+  if(mb){mb.textContent=mus?"🎵":"🔕";mb.classList.toggle("off",!mus);}
 }
 function makeIR(sec,decay){
   const r=ac.sampleRate,len=Math.floor(r*sec),b=ac.createBuffer(2,len,r);
@@ -735,11 +735,11 @@ function scheduler(){
   }
 }
 function fadeMusic(to,sec){
-  if(!A)return;const g=A.music.gain,n=ac.currentTime;
+  if(!A||!ac)return;const g=A.music.gain,n=ac.currentTime;
   g.cancelScheduledValues(n);g.setValueAtTime(g.value,n);g.linearRampToValueAtTime(to,n+sec);
 }
 function duck(amount,dur){
-  if(!mt||!A)return;const g=A.music.gain,n=ac.currentTime;
+  if(!mt||!A||!ac)return;const g=A.music.gain,n=ac.currentTime;
   g.cancelScheduledValues(n);g.setValueAtTime(g.value,n);
   g.linearRampToValueAtTime(MUSIC_VOL*amount,n+.06);g.linearRampToValueAtTime(MUSIC_VOL,n+dur);
 }
@@ -766,7 +766,7 @@ function audio(){
   if(!ac){const AC=window.AudioContext||window.webkitAudioContext;if(AC)ac=new AC();}
   if(!ac)return;
   if(!A)buildGraph();
-  if(ac.state==="suspended")ac.resume();
+  if(ac.state==="suspended")ac.resume().catch(()=>{});
   if(mus&&!mt)startMusicLoop();
 }
 
@@ -813,15 +813,16 @@ function play(k,arg){
 function togSfx(){sfx=!sfx;localStorage.setItem("jl_sfx",sfx?"1":"0");syncAudioBtns();if(sfx){audio();play("c");}}
 function togMus(){
   mus=!mus;localStorage.setItem("jl_mus",mus?"1":"0");syncAudioBtns();
-  if(mus){audio();startMusicLoop();showPraise("🎵 "+SONGS[songIdx%SONGS.length].name,1050);}
+  if(mus){audio();startMusicLoop();showPraise("🎵 "+SONGS[Math.max(0,songIdx)%SONGS.length].name,1050);}
   else stopMusicLoop();
 }
 document.addEventListener("visibilitychange",()=>{
   if(!ac)return;
-  if(document.hidden)ac.suspend();else if(sfx||mus)ac.resume();
+  if(document.hidden)ac.suspend().catch(()=>{});else if(sfx||mus)ac.resume().catch(()=>{});
 });
 function showPraise(text,ms=1200){
   const box=document.getElementById("praiseBox");
+  if(!box)return;
   document.getElementById("praiseTxt").textContent=text;
   box.classList.add("on");setTimeout(()=>box.classList.remove("on"),ms);
 }
@@ -859,9 +860,121 @@ const AUTH_ERR={
 
 function storageKey(){return user&&user.id?"jl_save_"+user.id:"jl_save_guest";}
 function applyData(d){
+  if(!d)return;
   lvl=d.lvl||0;coins=d.coins!==undefined?d.coins:225;hints=d.hints!==undefined?d.hints:2;
   wands=d.wands!==undefined?d.wands:1;wisdom=d.wisdom||10;chestProg=d.chestProg||0;
 }
 function loadProgress(){
   const raw=localStorage.getItem(storageKey());
-  if(raw){try{applyData(JSON.parse(raw));}catch
+  if(raw){try{applyData(JSON.parse(raw));}catch(e){}}
+  updateUserBtn();
+}
+function saveProgress(){
+  const d={lvl,coins,hints,wands,wisdom,chestProg};
+  localStorage.setItem(storageKey(),JSON.stringify(d));
+  if(CLOUD&&auth&&auth.currentUser&&db){
+    clearTimeout(cloudTimer);
+    const uid=auth.currentUser.uid;
+    cloudTimer=setTimeout(()=>{db.collection("jugadores").doc(uid).set({...d,nombre:user?user.name:"",actualizado:Date.now()},{merge:true}).catch(()=>{});},1500);
+  }
+}
+function updateUserBtn(){
+  const b=document.getElementById("ub");
+  const ico={Facebook:"📘 ",Google:"🟢 ",Correo:"👤 ",Local:"👤 "};
+  if(user&&user.name){b.textContent=(ico[user.provider]||"👤 ")+user.name;document.getElementById("yn").textContent=user.name;}
+  else{b.textContent="👤 Entrar";document.getElementById("yn").textContent="Tú";}
+}
+if(CLOUD&&auth){
+  auth.onAuthStateChanged(async u=>{
+    if(!u){
+      watchPurchases();
+      if(user&&user.cloud){user=null;localStorage.removeItem("jl_user");loadProgress();hud();init(false);}
+      return;
+    }
+    const pid=(u.providerData[0]||{}).providerId||"password";
+    user={id:u.uid,name:u.displayName||pendingName||(u.email||"Jugador").split("@")[0],email:u.email||"",
+      provider:pid==="facebook.com"?"Facebook":(pid==="google.com"?"Google":"Correo"),cloud:1};
+    localStorage.setItem("jl_user",JSON.stringify(user));
+    const prevLvl=lvl;
+    try{
+      const ref=db.collection("jugadores").doc(u.uid),snap=await ref.get();
+      if(snap.exists)applyData(snap.data());
+      else await ref.set({lvl,coins,hints,wands,wisdom,chestProg,nombre:user.name,creado:Date.now()});
+    }catch(e){console.warn(e);}
+    updateUserBtn();hud();watchPurchases();
+    if(lvl!==prevLvl&&gameMode==="solo")init(false);
+  });
+}
+
+function authMsg(t,ok){const m=document.getElementById("authMsg");if(!m)return;m.textContent=t||"";m.style.color=ok?"#059669":"#dc2626";}
+function setAuthTab(t){
+  authTab=t;
+  document.getElementById("tabReg").classList.toggle("on",t==="reg");
+  document.getElementById("tabLog").classList.toggle("on",t==="log");
+  document.getElementById("inpName").style.display=t==="reg"?"block":"none";
+  document.getElementById("genBtn").style.display=t==="reg"?"block":"none";
+  document.getElementById("forgotBtn").style.display=t==="log"?"block":"none";
+  document.getElementById("passNote").style.display="none";
+  document.getElementById("authGo").textContent=t==="reg"?"💾 Crear cuenta y guardar":"🔓 Entrar a mi cuenta";
+  authMsg("");
+}
+function backToAccountPanel(){
+  document.getElementById("editProfilePanel").style.display="none";
+  if(user&&user.name){
+    document.getElementById("loggedPanel").style.display="block";
+    document.getElementById("loginPanel").style.display="none";
+  }else{
+    document.getElementById("loggedPanel").style.display="none";
+    document.getElementById("loginPanel").style.display="block";
+  }
+}
+function openAuth(){
+  audio();authMsg("");
+  document.getElementById("editProfilePanel").style.display="none";
+  if(user&&user.name){
+    document.getElementById("authTitle").textContent=(user.provider==="Facebook"?"📘 ":user.provider==="Google"?"🟢 ":"👤 ")+user.name;
+    document.getElementById("authSub").textContent=(navigator.onLine&&user.email)?user.email:(user.cloud?"Cuenta vinculada":"Progreso guardado en este equipo");
+    document.getElementById("stLvl").textContent=lvl+1;
+    document.getElementById("stWis").textContent=wisdom;
+    document.getElementById("stCoins").textContent=coins;
+    const curSite=typeof window.getActiveSite==="function"?window.getActiveSite():"Perú • Lima";
+    const curGen=localStorage.getItem("jl_gender")||"Género no indicado";
+    document.getElementById("profileSummary").textContent="Apodo: "+user.name+" • Ubicación: "+curSite+" • "+curGen;
+    document.getElementById("providerBadge").textContent=user.cloud
+      ?(user.provider==="Correo"?"✅ Progreso guardado en la nube":"✅ Conectado con "+user.provider)
+      :"📱 Progreso guardado en este equipo";
+    document.getElementById("adminBtn").style.display=isAdmin()?"block":"none";renderAdmin();
+    document.getElementById("loggedPanel").style.display="block";document.getElementById("loginPanel").style.display="none";
+  }else{
+    document.getElementById("authTitle").textContent="👤 Guarda tu Progreso";
+    document.getElementById("authSub").textContent=CLOUD
+      ?"Crea tu cuenta para no perder tus niveles, Sabiduría ni monedas, aunque cambies de celular."
+      :"Guarda tu progreso con tu apodo y correo en este celular.";
+    document.getElementById("socialBox").style.display=CLOUD?"block":"none";
+    document.getElementById("tabsBox").style.display=CLOUD?"flex":"none";
+    document.getElementById("passBox").style.display=CLOUD?"block":"none";
+    setAuthTab(CLOUD?authTab:"reg");
+    if(!CLOUD){document.getElementById("genBtn").style.display="none";document.getElementById("authGo").textContent="💾 Guardar Progreso";}
+    document.getElementById("loggedPanel").style.display="none";document.getElementById("loginPanel").style.display="block";
+  }
+  openM("authMod");
+}
+function togPass(){const p=document.getElementById("inpPass");p.type=p.type==="password"?"text":"password";}
+function genPass(){
+  const words=["Sol","Luna","Mango","Coco","Kiwi","Tigre","Delfin","Astro","Fresa","Panda","Cometa","Coral"];
+  const r=new Uint32Array(2);crypto.getRandomValues(r);
+  const pw=words[r[0]%words.length]+"-"+String(1000+r[1]%9000);
+  const p=document.getElementById("inpPass");p.value=pw;p.type="text";
+  document.getElementById("passShow").textContent=pw;
+  document.getElementById("passNote").style.display="block";
+}
+function copyPass(){
+  const pw=document.getElementById("passShow").textContent;
+  try{navigator.clipboard.writeText(pw).then(()=>authMsg("Clave copiada 👍",true),()=>{});}catch(e){}
+}
+async function emailAuth(){
+  const name=document.getElementById("inpName").value.trim(),email=document.getElementById("inpEmail").value.trim(),pass=document.getElementById("inpPass").value;
+  if(!CLOUD){
+    if(!name||!email){authMsg("Escribe tu apodo y tu correo.");return;}
+    const cur={lvl,coins,hints,wands,wisdom,chestProg};
+    user={id:"mail_"+email.toLowerCase(),name,email,provider:"
