@@ -15,7 +15,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 .row{display:flex;align-items:center;gap:5px}
 .cbtn{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:rgba(15,23,42,.45);color:#fff;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .cbtn.off{opacity:.5;background:rgba(15,23,42,.8)}
-.ubtn{background:rgba(15,23,42,.45);border:1.5px solid rgba(255,255,255,.6);color:#fff;padding:5px 9px;border-radius:15px;font-size:11px;font-weight:800;cursor:pointer;max-width:86px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ubtn{background:rgba(15,23,42,.45);border:1.5px solid rgba(255,255,255,.6);color:#fff;padding:5px 9px;border-radius:15px;font-size:11px;font-weight:800;cursor:pointer;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lvl{text-align:center}
 .lvl b{display:block;font-size:16px;font-weight:900;text-shadow:0 2px 4px rgba(0,0,0,.4)}
 .lvl small{display:block;font-size:9.5px;font-weight:700;color:#e2e8f0;opacity:.9}
@@ -29,7 +29,6 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 .cat{background:linear-gradient(90deg,#10b981,#059669);padding:6px 14px;font-weight:900;font-size:12.5px;letter-spacing:.8px;display:flex;justify-content:space-between;align-items:center;color:#fff}
 .wlist{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 11px;padding:9px 12px;background:#fff;min-height:36px}
 .wi{font-size:13px;font-weight:900;color:#1e293b;letter-spacing:.6px;transition:.2s}
-.wi.hid{color:#7c3aed;background:#f3e8ff;padding:1px 7px;border-radius:8px;border:1px dashed #c084fc}
 .wi.ok{color:#94a3b8;text-decoration:line-through;background:transparent;border:none}
 
 .bw{position:relative;z-index:2;width:min(91vw,48dvh,395px);height:min(91vw,48dvh,395px);background:#fff;border-radius:22px;padding:8px;box-shadow:0 10px 28px rgba(0,0,0,.35)}
@@ -49,11 +48,18 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 
 .mod{position:fixed;inset:0;background:rgba(15,23,42,.88);display:none;align-items:center;justify-content:center;z-index:45;padding:16px}
 .mod.on{display:flex}
-.mbox{background:#fff;border:3px solid #10b981;color:#0f172a;width:100%;max-width:360px;border-radius:24px;padding:18px 16px;text-align:center}
+.mbox{background:#fff;border:3px solid #10b981;color:#0f172a;width:100%;max-width:360px;border-radius:24px;padding:18px 16px;text-align:center;max-height:90dvh;overflow-y:auto}
 .mbox h2{margin:0 0 6px;color:#059669;font-size:20px;font-weight:900}
 .mbox p{margin:0 0 12px;color:#475569;font-size:13px;font-weight:600}
+.flbl{display:block;text-align:left;font-size:11.5px;font-weight:800;color:#334155;margin-bottom:4px}
+.inp{width:100%;padding:10px 12px;border-radius:12px;border:2px solid #cbd5e1;font-size:14px;font-weight:700;color:#0f172a;margin-bottom:9px;outline:none;user-select:text;-webkit-user-select:text;touch-action:auto}
+.gen-row{display:flex;gap:6px;margin-bottom:10px}
+.gen-btn{flex:1;padding:8px;border-radius:12px;border:2px solid #cbd5e1;background:#f8fafc;color:#1e293b;font-size:12px;font-weight:800;cursor:pointer}
+.gen-btn.on{border-color:#0284c7;background:#e0f2fe;color:#0369a1}
 .pbtn{background:linear-gradient(#22c55e,#16a34a);color:#fff;border:none;padding:11px;font-size:14px;font-weight:900;border-radius:14px;width:100%;margin-bottom:8px;cursor:pointer}
+.gbtn{background:#f1f5f9;color:#1e293b;border:2px solid #cbd5e1;padding:10px;font-size:13px;font-weight:800;border-radius:14px;width:100%;margin-bottom:8px;cursor:pointer}
 .sbtn{background:transparent;color:#64748b;border:none;padding:8px;font-size:13px;font-weight:800;width:100%;cursor:pointer}
+.amsg{min-height:16px;font-size:12px;font-weight:800;margin-bottom:6px;color:#059669}
 </style>
 </head>
 <body>
@@ -90,6 +96,33 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
   </div>
 </div>
 
+<!-- Modal Entrar / Perfil -->
+<div class="mod" id="authMod">
+  <div class="mbox">
+    <h2>👤 Perfil y Cuenta</h2>
+    <p>Configura tu apodo, ubicación y género para guardar tu progreso.</p>
+
+    <label class="flbl" for="profNick">Tu apodo</label>
+    <input class="inp" id="profNick" type="text" placeholder="Ej. Jimmy" maxlength="18">
+
+    <label class="flbl" for="profSite">País • Ciudad</label>
+    <input class="inp" id="profSite" type="text" placeholder="Ej. Perú • Lima" maxlength="36">
+
+    <label class="flbl">Género</label>
+    <div class="gen-row">
+      <button type="button" class="gen-btn on" id="gNone">Sin indicar</button>
+      <button type="button" class="gen-btn" id="gMale">♂️ Hombre</button>
+      <button type="button" class="gen-btn" id="gFem">♀️ Mujer</button>
+    </div>
+
+    <div class="amsg" id="profMsg"></div>
+    <button class="pbtn" id="saveProfBtn" type="button">💾 Guardar perfil</button>
+    <button class="gbtn" id="autoLocBtn" type="button">📍 Detectar ubicación automática</button>
+    <button class="sbtn" id="closeAuthBtn" type="button">Cerrar</button>
+  </div>
+</div>
+
+<!-- Modal Victoria -->
 <div class="mod" id="winMod">
   <div class="mbox">
     <h2>¡Nivel completado!</h2>
@@ -118,6 +151,8 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
   ];
 
   let lvl=0, coins=225, hints=2, wands=1, sfx=true, mus=false;
+  let profile=JSON.parse(localStorage.getItem("jl_prof_simple")||"null")||{nick:"",site:"",gender:""};
+  let tempGender=profile.gender||"";
   let G=6, grid=[], placed=[], found=[];
   let drag=false, startCell=null, path=[], activeCol=COLS[0];
 
@@ -125,6 +160,38 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
   const wl=document.getElementById("wl");
   const cv=document.getElementById("cv");
   const ctx=cv.getContext("2d");
+
+  function autoSite(){
+    try{
+      const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";
+      if(tz.includes("Lima"))return "Perú • Lima";
+      if(tz.includes("Bogota"))return "Colombia • Bogotá";
+      if(tz.includes("Mexico"))return "México • CDMX";
+      if(tz.includes("Buenos_Aires"))return "Argentina • Buenos Aires";
+      if(tz.includes("Santiago"))return "Chile • Santiago";
+      return "Perú • Lima";
+    }catch(e){return "Perú • Lima";}
+  }
+
+  function refreshUserBtn(){
+    const ub=document.getElementById("ub");
+    ub.textContent=profile.nick?("👤 "+profile.nick):"👤 Entrar";
+  }
+
+  function setTempGender(val){
+    tempGender=val||"";
+    document.getElementById("gNone").classList.toggle("on",tempGender==="");
+    document.getElementById("gMale").classList.toggle("on",tempGender==="Hombre");
+    document.getElementById("gFem").classList.toggle("on",tempGender==="Mujer");
+  }
+
+  function openAuthModal(){
+    document.getElementById("profMsg").textContent="";
+    document.getElementById("profNick").value=profile.nick||"";
+    document.getElementById("profSite").value=profile.site||autoSite();
+    setTempGender(profile.gender||"");
+    document.getElementById("authMod").classList.add("on");
+  }
 
   function cleanWord(s){
     return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase();
@@ -136,6 +203,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
     document.getElementById("wb").textContent=wands;
     document.getElementById("lt").textContent="Nivel "+(lvl+1);
     document.getElementById("subInfo").textContent="Resuelto por "+(92.4 - lvl*2.1).toFixed(2)+"% jugadores";
+    refreshUserBtn();
   }
 
   function buildLevel(idx){
@@ -352,6 +420,31 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
   window.addEventListener("mousemove",e=>onMove(e.clientX,e.clientY));
   window.addEventListener("mouseup",onUp);
   window.addEventListener("resize",resizeCanvas);
+
+  document.getElementById("ub").onclick=openAuthModal;
+  document.getElementById("gNone").onclick=()=>setTempGender("");
+  document.getElementById("gMale").onclick=()=>setTempGender("Hombre");
+  document.getElementById("gFem").onclick=()=>setTempGender("Mujer");
+  document.getElementById("autoLocBtn").onclick=function(){
+    document.getElementById("profSite").value=autoSite();
+    document.getElementById("profMsg").textContent="Ubicación detectada: "+autoSite();
+  };
+  document.getElementById("saveProfBtn").onclick=function(){
+    const nickVal=document.getElementById("profNick").value.trim();
+    const siteVal=document.getElementById("profSite").value.trim()||autoSite();
+    if(!nickVal){
+      document.getElementById("profMsg").textContent="Escribe un apodo antes de guardar.";
+      return;
+    }
+    profile={nick:nickVal,site:siteVal,gender:tempGender};
+    localStorage.setItem("jl_prof_simple",JSON.stringify(profile));
+    refreshUserBtn();
+    document.getElementById("profMsg").textContent="Perfil guardado.";
+    setTimeout(()=>{document.getElementById("authMod").classList.remove("on");},350);
+  };
+  document.getElementById("closeAuthBtn").onclick=function(){
+    document.getElementById("authMod").classList.remove("on");
+  };
 
   document.getElementById("sb").onclick=function(){
     sfx=!sfx;
