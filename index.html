@@ -1585,9 +1585,10 @@ hideSplashNow();
   window.setGenderPref=function(g){
     myGender=g||"";
     localStorage.setItem("jl_gender",myGender);
-    document.getElementById("genNone").classList.toggle("on",myGender==="");
-    document.getElementById("genM").classList.toggle("on",myGender==="Hombre");
-    document.getElementById("genF").classList.toggle("on",myGender==="Mujer");
+    const n=document.getElementById("genNone"),m=document.getElementById("genM"),f=document.getElementById("genF");
+    if(n)n.classList.toggle("on",myGender==="");
+    if(m)m.classList.toggle("on",myGender==="Hombre");
+    if(f)f.classList.toggle("on",myGender==="Mujer");
     heartbeat();
   };
   window.setGenderPref(myGender);
@@ -1765,4 +1766,380 @@ hideSplashNow();
 
     listEl.innerHTML="";
     if(!top5.length){
-      const emptyCard=document
+      const emptyCard=document.createElement("div");
+      emptyCard.className="sitem";
+      emptyCard.innerHTML='<div><b>Tú estás en línea ('+mySite+' • Nivel '+(lvl+1)+')</b><br><small>Aún no hay otros jugadores conectados</small></div><button class="btag" style="background:#25d366" onclick="openInviteModal()">Invitar</button>';
+      listEl.appendChild(emptyCard);
+    }else{
+      top5.forEach(p=>listEl.appendChild(buildPlayerCard(p)));
+    }
+
+    const folder=document.createElement("div");
+    folder.className="world-folder";
+
+    const headBtn=document.createElement("button");
+    headBtn.type="button";
+    headBtn.className="world-head";
+    headBtn.onclick=window.toggleWorldFolder;
+    headBtn.innerHTML='<span>📁 Conectados en el mundo (<b>'+active.length+'</b> reales)</span><span id="worldFolderArrow">'+(worldOpen?"▲":"▼")+'</span>';
+
+    const body=document.createElement("div");
+    body.id="worldFolderBody";
+    body.className="world-body"+(worldOpen?" open":"");
+
+    if(!others.length){
+      const onlyMe=document.createElement("div");
+      onlyMe.style.fontSize="11.5px";
+      onlyMe.style.color="#475569";
+      onlyMe.style.fontWeight="700";
+      onlyMe.textContent="Solo tú estás conectado ahora mismo ("+myName()+").";
+      body.appendChild(onlyMe);
+    }else{
+      others.forEach(p=>body.appendChild(buildPlayerCard(p)));
+    }
+
+    folder.appendChild(headBtn);
+    folder.appendChild(body);
+    listEl.appendChild(folder);
+  }
+
+  function renderSharedBoard(bState, targetLvl){
+    G=bState.gSize;
+    placed=bState.placed;
+    grid=bState.grid;
+    hiddenWords=new Set();
+
+    const pct=(94 - Math.min(22, targetLvl*1.85)).toFixed(2);
+    document.getElementById("lt").textContent="⚔️ En línea • Nivel "+(targetLvl+1);
+    document.getElementById("subInfo").textContent="Mismo orden en ambos equipos • "+pct+"% resuelto";
+    document.getElementById("cn").textContent=bState.cat;
+    document.getElementById("df").textContent=bState.lbl;
+
+    const wl=document.getElementById("wl");wl.innerHTML="";
+    bState.sortedWords.forEach(w=>{
+      const s=document.createElement("span");
+      s.className="wi";
+      s.id="w-"+w;
+      s.textContent=w;
+      wl.appendChild(s);
+    });
+    drawGrid();setTimeout(rsz,50);
+  }
+
+  function subscribeLudoRoom(code){
+    if(ludoUnsub){ludoUnsub();ludoUnsub=null;}
+    if(!CLOUD||!db||!code)return;
+    activeLudoCode=code;
+    window.__ludoRoomCode=code;
+    appliedWords=new Set();
+    lastChatId="";
+
+    ludoUnsub=db.collection(LUDO_COL).doc(code).onSnapshot(snap=>{
+      if(!snap.exists)return;
+      const data=snap.data();
+      if(data.guestId&&data.guestId!==myId&&data.hostId===myId&&gameMode!=="online"){
+        startSyncedMatch(data, data.guestName||"Rival");
+        return;
+      }
+
+      if(data.lastChat&&data.lastChat.id&&data.lastChat.id!==lastChatId){
+        lastChatId=data.lastChat.id;
+        const cEl=document.getElementById("chatLast");
+        const senderIni=initLetter(data.lastChat.fromName||"Rival");
+        if(cEl)cEl.textContent="💬 "+senderIni+" ("+(data.lastChat.fromName||"Jugador")+"): "+data.lastChat.text;
+        if(data.lastChat.fromId!==myId)play("c");
+      }
+
+      if(gameMode!=="online")return;
+
+      const rivalName=(data.hostId===myId)?(data.guestName||"Rival"):(data.hostName||"Rival");
+      const list=Array.isArray(data.encontradas)?data.encontradas:[];
+      list.forEach(item=>{
+        if(!item||!item.palabra||appliedWords.has(item.palabra))return;
+        appliedWords.add(item.palabra);
+        if(item.porId===myId)return;
+
+        const m=placed.find(p=>p.w===item.palabra);
+        if(m&&!cpuFound.some(f=>f.w===m.w)){
+          cpuFound.push(m);
+          const we=document.getElementById("w-"+m.w);
+          if(we){
+            we.textContent=m.w+" • "+initLetter(item.porNombre||rivalName);
+            we.classList.remove("hid");
+            we.classList.add("cpu-ok");
+          }
+          hl();
+          refreshScoreAndAdvantage(rivalName);
+          play("cpu");
+          showPraise("⚡ "+initLetter(item.porNombre||rivalName)+" halló "+m.w,900);
+          checkAllDone();
+        }
+      });
+    },e=>ludoErr(explainErr(e)));
+  }
+
+  function startSyncedMatch(roomData, rivalName){
+    clearInterval(vi);clearInterval(ri);
+    gameMode="online";
+    const matchLvl=typeof roomData.lvl==="number"?roomData.lvl:lvl;
+    lvl=matchLvl;
+    vt=roomData.timeLeft||75;
+    document.getElementById("modeBtn").textContent="⚔️ Online";
+    document.getElementById("vt").textContent="⏱️ "+vt+"s";
+    document.getElementById("vsb").classList.add("on");
+
+    found=[];cpuFound=[];hint=null;streak=0;
+    const bState=buildBoardForLevel(matchLvl,false);
+    renderSharedBoard(bState,matchLvl);
+    refreshScoreAndAdvantage(rivalName);
+    closeM("modeMod");
+    closeM("inviteReqMod");
+    showPraise("⚔️ ¡Conectados en partida!",1300);
+
+    const existing=Array.isArray(roomData.encontradas)?roomData.encontradas:[];
+    existing.forEach(item=>{
+      if(!item||!item.palabra||appliedWords.has(item.palabra))return;
+      appliedWords.add(item.palabra);
+      const m=placed.find(p=>p.w===item.palabra);
+      if(m){
+        if(item.porId===myId)found.push(m);
+        else cpuFound.push(m);
+        const we=document.getElementById("w-"+m.w);
+        if(we){
+          we.textContent=item.porId===myId?m.w:(m.w+" • "+initLetter(item.porNombre||rivalName));
+          we.classList.remove("hid");
+          we.classList.add(item.porId===myId?"ok":"cpu-ok");
+        }
+      }
+    });
+    hl();refreshScoreAndAdvantage(rivalName);
+
+    vi=setInterval(()=>{
+      if(document.querySelector(".mod.on"))return;
+      vt--;
+      document.getElementById("vt").textContent="⏱️ "+vt+"s";
+      if(vt<=0)endRound(found.length>cpuFound.length);
+    },1000);
+  }
+
+  window.sendQuickChat=function(txt){
+    if(!activeLudoCode||!CLOUD||!db||!txt)return;
+    const msgObj={
+      id:myId+"_"+Date.now()+"_"+Math.random().toString(36).slice(2,6),
+      fromId:myId,
+      fromName:myName(),
+      text:txt,
+      t:Date.now()
+    };
+    db.collection(LUDO_COL).doc(activeLudoCode).set({lastChat:msgObj},{merge:true}).catch(()=>{});
+  };
+
+  window.sendRoomChat=function(){
+    const inp=document.getElementById("chatInp");
+    if(!inp)return;
+    const val=inp.value.trim();
+    if(!val)return;
+    inp.value="";
+    window.sendQuickChat(val);
+  };
+
+  window.__publishLudoWord=function(wordTxt){
+    if(gameMode!=="online"||!activeLudoCode||!CLOUD||!db)return;
+    appliedWords.add(wordTxt);
+    const ref=db.collection(LUDO_COL).doc(activeLudoCode);
+    db.runTransaction(async tx=>{
+      const doc=await tx.get(ref);
+      if(!doc.exists)return;
+      const cur=Array.isArray(doc.data().encontradas)?doc.data().encontradas:[];
+      if(cur.some(x=>x.palabra===wordTxt))return;
+      cur.push({palabra:wordTxt,porId:myId,porNombre:myName(),t:Date.now()});
+      tx.update(ref,{encontradas:cur});
+    }).catch(()=>{});
+  };
+
+  window.__nextLudoMatch=function(){
+    if(!activeLudoCode||!CLOUD||!db)return;
+    const fresh={
+      code:activeLudoCode,
+      lvl:lvl,
+      timeLeft:75,
+      encontradas:[],
+      actualizado:Date.now()
+    };
+    const rivLabel=document.getElementById("rn").textContent||"Rival";
+    db.collection(LUDO_COL).doc(activeLudoCode).set(fresh,{merge:true}).then(()=>{
+      startSyncedMatch({
+        code:activeLudoCode,
+        lvl:lvl,
+        timeLeft:75,
+        hostId:myId,
+        hostName:myName(),
+        guestName:rivLabel,
+        encontradas:[]
+      },rivLabel);
+    }).catch(()=>{});
+  };
+
+  window.__leaveLudoRoom=function(){
+    if(ludoUnsub){ludoUnsub();ludoUnsub=null;}
+    activeLudoCode="";
+    window.__ludoRoomCode="";
+  };
+
+  window.createLudoRoom=async function(forcedCode, silent){
+    ludoErr("");
+    if(!navigator.onLine){ludoErr("Sin conexión a internet.");return null;}
+    if(!CLOUD||!db){ludoErr("Firebase no inicializó en esta página.");return null;}
+    const code=(forcedCode||genShortCode()).toUpperCase();
+    try{
+      const docData={
+        code:code,
+        hostId:myId,
+        hostName:myName(),
+        hostSite:detectSite(),
+        guestId:"",
+        guestName:"",
+        lvl:lvl,
+        timeLeft:75,
+        encontradas:[],
+        estado:"esperando",
+        creado:Date.now()
+      };
+      await db.collection(LUDO_COL).doc(code).set(docData);
+      subscribeLudoRoom(code);
+      if(!silent){play("c");showPraise("⚔️ Sala lista",1000);}
+      return code;
+    }catch(e){
+      ludoErr(explainErr(e));
+      return null;
+    }
+  };
+
+  window.joinLudoRoomByCode=async function(rawCode){
+    ludoErr("");
+    const code=(rawCode||"").trim().toUpperCase();
+    if(!code||code.length<3){ludoErr("Código inválido.");return;}
+    if(!navigator.onLine){ludoErr("Sin conexión a internet.");return;}
+    if(!CLOUD||!db){ludoErr("Firebase no inicializó en esta página.");return;}
+    try{
+      const ref=db.collection(LUDO_COL).doc(code);
+      const snap=await ref.get();
+      if(!snap.exists){ludoErr("La invitación expiró o no existe.");return;}
+      const data=snap.data();
+      await ref.update({
+        guestId:myId,
+        guestName:myName(),
+        estado:"jugando"
+      });
+      subscribeLudoRoom(code);
+      startSyncedMatch({...data,guestId:myId,guestName:myName()},data.hostName||"Rival");
+    }catch(e){
+      ludoErr(explainErr(e));
+    }
+  };
+
+  window.sendDirectInvite=async function(target){
+    if(!target||!target.id||!CLOUD||!db)return;
+    const code=await window.createLudoRoom(null,true);
+    if(!code)return;
+    try{
+      await db.collection(INV_COL).add({
+        fromId:myId,
+        fromName:myName(),
+        fromSite:detectSite(),
+        fromLevel:lvl+1,
+        toId:target.id,
+        roomCode:code,
+        estado:"pendiente",
+        creado:Date.now()
+      });
+      closeM("modeMod");
+      showPraise("📨 Invitación enviada a "+(target.nombre||"jugador"),1400);
+    }catch(e){
+      ludoErr(explainErr(e));
+    }
+  };
+
+  window.acceptOnlineInvite=async function(){
+    if(!pendingInvite)return;
+    const inv=pendingInvite;
+    pendingInvite=null;
+    closeM("inviteReqMod");
+    if(CLOUD&&db&&inv.id){
+      db.collection(INV_COL).doc(inv.id).update({estado:"aceptada"}).catch(()=>{});
+    }
+    if(inv.roomCode){
+      await window.joinLudoRoomByCode(inv.roomCode);
+    }
+  };
+
+  window.declineOnlineInvite=function(){
+    if(pendingInvite&&CLOUD&&db&&pendingInvite.id){
+      db.collection(INV_COL).doc(pendingInvite.id).update({estado:"rechazada"}).catch(()=>{});
+    }
+    pendingInvite=null;
+    closeM("inviteReqMod");
+  };
+
+  async function heartbeat(){
+    if(!navigator.onLine||!CLOUD||!db)return;
+    try{
+      await db.collection(ROOM_COL).doc(myId).set({
+        id:myId,
+        nombre:myName(),
+        sitio:detectSite(),
+        genero:myGender,
+        nivel:lvl+1,
+        visto:Date.now()
+      },{merge:true});
+    }catch(e){}
+  }
+
+  function startPresence(){
+    if(!CLOUD||!db){renderOnlineList();return;}
+    heartbeat();
+    clearInterval(beatTimer);
+    beatTimer=setInterval(heartbeat,10000);
+    if(!roomUnsub){
+      roomUnsub=db.collection(ROOM_COL).onSnapshot(qs=>{
+        const now=Date.now();
+        onlinePlayers=qs.docs.map(d=>d.data()).filter(p=>Math.abs(now-(p.visto||0))<120000);
+        renderOnlineList();
+      },e=>ludoErr(explainErr(e)));
+    }
+    if(!invUnsub){
+      invUnsub=db.collection(INV_COL).where("toId","==",myId).where("estado","==","pendiente").onSnapshot(qs=>{
+        qs.docChanges().forEach(ch=>{
+          if(ch.type==="added"){
+            const inv={id:ch.doc.id,...ch.doc.data()};
+            pendingInvite=inv;
+            document.getElementById("inviteReqText").innerHTML="<b>"+(inv.fromName||"Jugador")+"</b> ("+(inv.fromSite||"En línea")+" • Nivel "+(inv.fromLevel||1)+") te invita a jugar directo.";
+            openM("inviteReqMod");
+          }
+        });
+      },()=>{});
+    }
+  }
+
+  const prevOpenModes=window.openModes;
+  window.openModes=function(){
+    if(typeof prevOpenModes==="function")prevOpenModes();
+    ludoErr("");
+    startPresence();
+    renderOnlineList();
+  };
+
+  window.addEventListener("online",()=>{startPresence();renderOnlineList();});
+  window.addEventListener("offline",renderOnlineList);
+  window.addEventListener("beforeunload",()=>{
+    if(db&&myId)db.collection(ROOM_COL).doc(myId).delete().catch(()=>{});
+  });
+  document.addEventListener("visibilitychange",()=>{
+    if(!document.hidden){heartbeat();renderOnlineList();}
+  });
+  startPresence();
+  setTimeout(startPresence,1000);
+})();
+</script>
+</body>
+</html>
