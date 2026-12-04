@@ -43,8 +43,8 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 .modeb{background:linear-gradient(#10b981,#059669);border:2px solid #a7f3d0;color:#fff;padding:5px 9px;border-radius:15px;font-size:11px;font-weight:900;box-shadow:0 3px 0 #065f46;cursor:pointer}
 .shopb{background:rgba(15,23,42,.5);border:1.5px solid #fde047;color:#fff;padding:5px 9px;border-radius:16px;font-weight:900;font-size:12px;cursor:pointer}
 
-/* Marcador en tiempo real contra CPU / Sala Ludo */
-.vsbar{position:relative;z-index:2;display:none;width:92%;max-width:420px;background:rgba(15,23,42,.86);border-radius:14px;padding:6px 12px;border:1.5px solid #38bdf8;font-size:12px;font-weight:800}
+/* Marcador en tiempo real contra CPU / En línea */
+.vsbar{position:relative;z-index:2;display:none;width:92%;max-width:420px;background:rgba(15,23,42,.88);border-radius:14px;padding:6px 12px;border:1.5px solid #38bdf8;font-size:12px;font-weight:800}
 .vsbar.on{display:block}
 .vs-status{text-align:center;font-size:10.5px;margin-top:3px;font-weight:900}
 .vs-adv{text-align:center;font-size:10px;color:#bae6fd;margin-top:2px;font-weight:800}
@@ -135,15 +135,18 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 .amsg{min-height:16px;font-size:12.5px;font-weight:800;margin-bottom:6px}
 .pbtn:disabled{opacity:.6}
 
-/* Sala Ludo y jugadores en línea */
-.ludo-box{background:#f0f9ff;border:2px solid #7dd3fc;border-radius:16px;padding:10px;margin-bottom:10px;text-align:left}
-.ludo-code-big{background:#fff;border:2px dashed #0284c7;border-radius:12px;padding:8px 10px;margin:8px 0;text-align:center;font-size:20px;font-weight:900;letter-spacing:3px;color:#0369a1}
-.ludo-join-row{display:flex;gap:6px;align-items:center}
-.ludo-join-row .inp{margin-bottom:0;text-transform:uppercase;letter-spacing:2px;font-weight:900}
+/* Jugadores en línea, carpeta mundial y género */
 .online-card{background:#f0fdf4;border:1.5px solid #86efac;border-radius:12px;padding:8px 10px;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;text-align:left;gap:8px}
 .online-card b{display:block;font-size:12.5px;color:#0f172a}
 .online-card small{display:block;font-size:11px;color:#334155;font-weight:700}
 .inv-mini{background:#0284c7;color:#fff;border:none;padding:6px 10px;border-radius:10px;font-size:11.5px;font-weight:900;cursor:pointer;white-space:nowrap}
+.world-folder{margin-top:8px;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:14px;padding:8px 10px;text-align:left}
+.world-head{width:100%;background:transparent;border:none;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:900;color:#0f172a;cursor:pointer;padding:2px 0}
+.world-body{display:none;margin-top:8px;max-height:175px;overflow-y:auto}
+.world-body.open{display:block}
+.gen-row{display:flex;gap:6px;margin-bottom:9px}
+.gen-btn{flex:1;padding:8px;border-radius:12px;border:2px solid #cbd5e1;background:#f8fafc;color:#1e293b;font-size:12px;font-weight:800;cursor:pointer}
+.gen-btn.on{border-color:#0284c7;background:#e0f2fe;color:#0369a1}
 
 /* Aviso rojo flotante sin Internet */
 #offline-banner{display:none;position:fixed;bottom:68px;left:50%;transform:translateX(-50%);background:#d93025;color:#fff;padding:9px 16px;border-radius:22px;font-family:system-ui,-apple-system,sans-serif;font-size:12.5px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.4);border:1.5px solid #fecaca;z-index:95;text-align:center;max-width:92%;pointer-events:none}
@@ -175,7 +178,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
   </div>
 </div>
 
-<!-- Marcador en tiempo real contra CPU / Sala Ludo -->
+<!-- Marcador en tiempo real contra CPU / En línea -->
 <div class="vsbar" id="vsb">
   <div style="display:flex;justify-content:space-between;align-items:center">
     <span>🧑 <span id="yn">Tú</span>: <b id="ys" style="color:#34d399">0</b></span>
@@ -223,7 +226,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
   </div>
 </div>
 
-<!-- Modal Selector de Modo, Invitación Directa, Sala Ludo y CPU -->
+<!-- Modal Selector de Modo, Cercanos, Carpeta Mundial y CPU -->
 <div class="mod" id="modeMod"><div class="mbox">
   <h2>🎮 Modo de Juego</h2>
   <p id="onlineStatusTxt">Juega solo, invita directo o reta a la CPU:</p>
@@ -233,7 +236,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
     <button class="btag" onclick="setSoloMode()">Jugar</button>
   </div>
 
-  <!-- Jugadores activos en línea -->
+  <!-- Jugadores activos en línea (top 5 cercanos + carpeta mundial) -->
   <div style="text-align:left;font-size:12px;font-weight:900;color:#0f172a;margin:8px 0 6px">🌐 Jugadores en línea (<span id="realOnlineCount">0</span> conectados):</div>
   <div id="onlinePlayersList">
     <div class="sitem">
@@ -241,19 +244,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
       <button class="btag" style="background:#25d366" onclick="openInviteModal()">Invitar</button>
     </div>
   </div>
-
-  <!-- Sala tipo Ludo por código -->
-  <div class="ludo-box">
-    <div style="font-size:12.5px;font-weight:900;color:#0369a1">🎲 Sala con Código (Opcional tipo Ludo)</div>
-    <button class="gpbtn" style="margin-top:6px;margin-bottom:6px;padding:9px;font-size:13px" onclick="createLudoRoom()">✨ Crear Sala y Obtener Código</button>
-    <div class="ludo-code-big" id="ludoMyCode" style="display:none">----</div>
-    <div id="ludoWaitText" style="font-size:11px;font-weight:800;color:#0284c7;margin-bottom:6px;display:none">Esperando que el otro jugador ingrese este código...</div>
-    <div class="ludo-join-row">
-      <input class="inp" id="ludoJoinInput" type="text" placeholder="Código (ej. K7M4)" maxlength="6">
-      <button class="btag" onclick="joinLudoByInput()">Unirse</button>
-    </div>
-    <div id="ludoErrMsg" style="font-size:11.5px;font-weight:800;color:#dc2626;margin-top:4px;min-height:14px"></div>
-  </div>
+  <div id="ludoErrMsg" style="font-size:11.5px;font-weight:800;color:#dc2626;margin-top:4px;min-height:14px"></div>
 
   <!-- 5 Niveles de CPU -->
   <div style="text-align:left;font-size:12px;font-weight:900;color:#1e293b;margin:8px 0 6px">🤖 Retar a la CPU (se marca en vivo):</div>
@@ -339,6 +330,11 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
       <button class="tab" id="tabLog" onclick="setAuthTab('log')">Ya tengo cuenta</button>
     </div>
     <input class="inp" id="inpName" type="text" placeholder="Tu apodo (ej. Criskat_PE)" maxlength="16">
+    <div class="gen-row" id="genderBox">
+      <button type="button" class="gen-btn on" id="genNone" onclick="setGenderPref('')">Sin especificar</button>
+      <button type="button" class="gen-btn" id="genM" onclick="setGenderPref('Hombre')">♂️ Hombre</button>
+      <button type="button" class="gen-btn" id="genF" onclick="setGenderPref('Mujer')">♀️ Mujer</button>
+    </div>
     <input class="inp" id="inpEmail" type="email" placeholder="Tu correo (ej. jugador@gmail.com)">
     <div class="pwrow" id="passBox">
       <input class="inp" id="inpPass" type="password" placeholder="Tu clave (mínimo 6 caracteres)" maxlength="40">
@@ -1061,7 +1057,7 @@ function applyBoardState(bState, targetLvl){
 
   const pct=(94 - Math.min(22, targetLvl*1.85)).toFixed(2);
   if(gameMode==="cpu")document.getElementById("lt").textContent=CPU_LEVELS[cpuDiff].name;
-  else if(gameMode==="online")document.getElementById("lt").textContent="🎲 Sala "+(window.__ludoRoomCode||"Online");
+  else if(gameMode==="online")document.getElementById("lt").textContent="⚔️ En línea • Nivel "+(targetLvl+1);
   else document.getElementById("lt").textContent="Nivel "+(targetLvl+1);
 
   document.getElementById("subInfo").textContent="Resuelto por "+pct+"% jugadores";
@@ -1419,7 +1415,7 @@ function watchAd(){
 function openModes(){
   const onlineNow=navigator.onLine;
   document.getElementById("onlineStatusTxt").textContent=onlineNow
-    ?"Conectado • Invita directo o reta a la CPU:"
+    ?"Conectado • Elige jugar solo, invitar directo o retar a la CPU:"
     :"Sin conexión • Juega Solo o reta a la CPU:";
   openM("modeMod");
 }
@@ -1463,13 +1459,11 @@ function openInviteModal(){
   openM("invMod");
 }
 function sendWhatsAppPlayStore(){
-  const codeTxt=window.__ludoRoomCode?(" usando el código *"+window.__ludoRoomCode+"*"):"";
-  const msg="¡Hola! Descarga *Juego de Letras* (creado por Service Criskat S.A) desde Google Play Store y juguemos"+codeTxt+": "+PLAYSTORE_URL;
+  const msg="¡Hola! Descarga *Juego de Letras* (creado por Service Criskat S.A) desde Google Play Store y juguemos: "+PLAYSTORE_URL;
   window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank");
 }
 function sendWhatsAppDirectApk(){
-  const codeTxt=window.__ludoRoomCode?(" usando el código *"+window.__ludoRoomCode+"*"):"";
-  const msg="¡Hola! Descarga e instala *Juego de Letras* (creado por Service Criskat S.A) desde el enlace directo y juguemos"+codeTxt+": "+APK_DIRECT_URL;
+  const msg="¡Hola! Descarga e instala *Juego de Letras* (creado por Service Criskat S.A) desde el enlace directo y juguemos: "+APK_DIRECT_URL;
   window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank");
 }
 
@@ -1584,8 +1578,19 @@ hideSplashNow();
   const myId="jl_"+(user&&user.id?user.id:("dev_"+devId));
   window.__jlMyId=myId;
 
+  let myGender=localStorage.getItem("jl_gender")||"";
   let roomUnsub=null,invUnsub=null,ludoUnsub=null,beatTimer=null;
-  let onlinePlayers=[],pendingInvite=null,activeLudoCode="",appliedWords=new Set(),lastChatId="";
+  let onlinePlayers=[],pendingInvite=null,activeLudoCode="",appliedWords=new Set(),lastChatId="",worldOpen=false;
+
+  window.setGenderPref=function(g){
+    myGender=g||"";
+    localStorage.setItem("jl_gender",myGender);
+    document.getElementById("genNone").classList.toggle("on",myGender==="");
+    document.getElementById("genM").classList.toggle("on",myGender==="Hombre");
+    document.getElementById("genF").classList.toggle("on",myGender==="Mujer");
+    heartbeat();
+  };
+  window.setGenderPref(myGender);
 
   function detectSite(){
     try{
@@ -1628,10 +1633,9 @@ hideSplashNow();
     const yScore=found.length;
     const rScore=cpuFound.length;
     const myIni=initLetter(myName());
-    const rivName=rivalLabel||document.getElementById("rn").textContent||"Rival";
-    const rivIni=initLetter(rivName);
+    const rivIni=initLetter(rivalLabel||document.getElementById("rn").textContent||"Rival");
     document.getElementById("yn").textContent=myIni+" ("+myName()+")";
-    document.getElementById("rn").textContent=rivIni+" ("+rivName+")";
+    document.getElementById("rn").textContent=rivIni+" ("+(rivalLabel||document.getElementById("rn").textContent||"Rival")+")";
     document.getElementById("ys").textContent=yScore;
     document.getElementById("rs").textContent=rScore;
 
@@ -1692,6 +1696,34 @@ hideSplashNow();
     if(typeof prevEndRound==="function")prevEndRound(won);
   };
 
+  window.toggleWorldFolder=function(){
+    worldOpen=!worldOpen;
+    const body=document.getElementById("worldFolderBody");
+    const arr=document.getElementById("worldFolderArrow");
+    if(body)body.classList.toggle("open",worldOpen);
+    if(arr)arr.textContent=worldOpen?"▲":"▼";
+  };
+
+  function buildPlayerCard(p){
+    const card=document.createElement("div");
+    card.className="online-card";
+    const info=document.createElement("div");
+    const b=document.createElement("b");
+    b.textContent="🟢 "+(p.nombre||"Jugador");
+    const genLabel=p.genero?(p.genero==="Hombre"?"♂️ Hombre":(p.genero==="Mujer"?"♀️ Mujer":p.genero)):"Género no indicado";
+    const sm=document.createElement("small");
+    sm.textContent="📍 "+(p.sitio||"En línea")+" • "+genLabel+" • ⭐ Nv."+(p.nivel||1);
+    info.appendChild(b);info.appendChild(sm);
+
+    const btn=document.createElement("button");
+    btn.className="inv-mini";
+    btn.textContent="⚔️ Invitar";
+    btn.onclick=()=>sendDirectInvite(p);
+
+    card.appendChild(info);card.appendChild(btn);
+    return card;
+  }
+
   function renderOnlineList(){
     const cntEl=document.getElementById("realOnlineCount");
     const listEl=document.getElementById("onlinePlayersList");
@@ -1714,390 +1746,23 @@ hideSplashNow();
     const active=onlinePlayers.filter(p=>p&&p.id);
     cntEl.textContent=String(active.length);
     const others=active.filter(p=>p.id!==myId);
+    const mySite=detectSite();
+
+    const sortedOthers=[...others].sort((a,b)=>{
+      const aNear=(a.sitio||"")===mySite?0:1;
+      const bNear=(b.sitio||"")===mySite?0:1;
+      if(aNear!==bNear)return aNear-bNear;
+      return (b.visto||0)-(a.visto||0);
+    });
+
+    const top5=sortedOthers.slice(0,5);
 
     if(statusEl){
       statusEl.textContent=others.length>0
-        ?"🟢 ¡Hay "+active.length+" en línea! Toca Invitar para conectar directo:"
-        :"Conectado • Invita directo o usa código tipo Ludo:";
-    }
-
-    if(!others.length){
-      listEl.innerHTML='<div class="sitem"><div><b>Tú estás en línea ('+detectSite()+' • Nivel '+(lvl+1)+')</b><br><small>Abre el juego en el otro equipo para verlo aquí</small></div><button class="btag" style="background:#25d366" onclick="openInviteModal()">Invitar</button></div>';
-      return;
+        ?"🟢 "+active.length+" en línea (mostrando top 5 cerca de ti):"
+        :"🟢 "+active.length+" en línea • Toca Invitar para conectar:";
     }
 
     listEl.innerHTML="";
-    others.forEach(p=>{
-      const card=document.createElement("div");
-      card.className="online-card";
-      const info=document.createElement("div");
-      const b=document.createElement("b");
-      b.textContent="🟢 "+(p.nombre||"Jugador");
-      const sm=document.createElement("small");
-      sm.textContent="📍 "+(p.sitio||"En línea")+" • ⭐ Nivel "+(p.nivel||1);
-      info.appendChild(b);info.appendChild(sm);
-
-      const btn=document.createElement("button");
-      btn.className="inv-mini";
-      btn.textContent="⚔️ Invitar";
-      btn.onclick=()=>sendDirectInvite(p);
-
-      card.appendChild(info);card.appendChild(btn);
-      listEl.appendChild(card);
-    });
-  }
-
-  function renderSharedBoard(bState, targetLvl){
-    G=bState.gSize;
-    placed=bState.placed;
-    grid=bState.grid;
-    hiddenWords=new Set();
-
-    const pct=(94 - Math.min(22, targetLvl*1.85)).toFixed(2);
-    document.getElementById("lt").textContent="🎲 Sala "+(window.__ludoRoomCode||"Online")+" • Nv."+(targetLvl+1);
-    document.getElementById("subInfo").textContent="Mismo orden en ambos equipos • "+pct+"% resuelto";
-    document.getElementById("cn").textContent=bState.cat;
-    document.getElementById("df").textContent=bState.lbl;
-
-    const wl=document.getElementById("wl");wl.innerHTML="";
-    bState.sortedWords.forEach(w=>{
-      const s=document.createElement("span");
-      s.className="wi";
-      s.id="w-"+w;
-      s.textContent=w;
-      wl.appendChild(s);
-    });
-    drawGrid();setTimeout(rsz,50);
-  }
-
-  function subscribeLudoRoom(code){
-    if(ludoUnsub){ludoUnsub();ludoUnsub=null;}
-    if(!CLOUD||!db||!code)return;
-    activeLudoCode=code;
-    window.__ludoRoomCode=code;
-    appliedWords=new Set();
-    lastChatId="";
-
-    ludoUnsub=db.collection(LUDO_COL).doc(code).onSnapshot(snap=>{
-      if(!snap.exists)return;
-      const data=snap.data();
-      if(data.guestId&&data.guestId!==myId&&data.hostId===myId&&gameMode!=="online"){
-        startSyncedMatch(data, data.guestName||"Rival");
-        return;
-      }
-
-      if(data.lastChat&&data.lastChat.id&&data.lastChat.id!==lastChatId){
-        lastChatId=data.lastChat.id;
-        const cEl=document.getElementById("chatLast");
-        const senderIni=initLetter(data.lastChat.fromName||"Rival");
-        if(cEl)cEl.textContent="💬 "+senderIni+" ("+(data.lastChat.fromName||"Jugador")+"): "+data.lastChat.text;
-        if(data.lastChat.fromId!==myId)play("c");
-      }
-
-      if(gameMode!=="online")return;
-
-      const rivalName=(data.hostId===myId)?(data.guestName||"Rival"):(data.hostName||"Rival");
-      const list=Array.isArray(data.encontradas)?data.encontradas:[];
-      list.forEach(item=>{
-        if(!item||!item.palabra||appliedWords.has(item.palabra))return;
-        appliedWords.add(item.palabra);
-        if(item.porId===myId)return;
-
-        const m=placed.find(p=>p.w===item.palabra);
-        if(m&&!cpuFound.some(f=>f.w===m.w)){
-          cpuFound.push(m);
-          const we=document.getElementById("w-"+m.w);
-          if(we){
-            we.textContent=m.w+" • "+initLetter(item.porNombre||rivalName);
-            we.classList.remove("hid");
-            we.classList.add("cpu-ok");
-          }
-          hl();
-          refreshScoreAndAdvantage(rivalName);
-          play("cpu");
-          showPraise("⚡ "+initLetter(item.porNombre||rivalName)+" halló "+m.w,900);
-          checkAllDone();
-        }
-      });
-    },e=>ludoErr(explainErr(e)));
-  }
-
-  function startSyncedMatch(roomData, rivalName){
-    clearInterval(vi);clearInterval(ri);
-    gameMode="online";
-    const matchLvl=typeof roomData.lvl==="number"?roomData.lvl:lvl;
-    lvl=matchLvl;
-    vt=roomData.timeLeft||75;
-    document.getElementById("modeBtn").textContent="🎲 "+roomData.code;
-    document.getElementById("vt").textContent="⏱️ "+vt+"s";
-    document.getElementById("vsb").classList.add("on");
-
-    found=[];cpuFound=[];hint=null;streak=0;
-    const bState=buildBoardForLevel(matchLvl,false);
-    renderSharedBoard(bState,matchLvl);
-    refreshScoreAndAdvantage(rivalName);
-    closeM("modeMod");
-    closeM("inviteReqMod");
-    showPraise("🎲 ¡Conectados en sala "+roomData.code+"!",1300);
-
-    const existing=Array.isArray(roomData.encontradas)?roomData.encontradas:[];
-    existing.forEach(item=>{
-      if(!item||!item.palabra||appliedWords.has(item.palabra))return;
-      appliedWords.add(item.palabra);
-      const m=placed.find(p=>p.w===item.palabra);
-      if(m){
-        if(item.porId===myId)found.push(m);
-        else cpuFound.push(m);
-        const we=document.getElementById("w-"+m.w);
-        if(we){
-          we.textContent=item.porId===myId?m.w:(m.w+" • "+initLetter(item.porNombre||rivalName));
-          we.classList.remove("hid");
-          we.classList.add(item.porId===myId?"ok":"cpu-ok");
-        }
-      }
-    });
-    hl();refreshScoreAndAdvantage(rivalName);
-
-    vi=setInterval(()=>{
-      if(document.querySelector(".mod.on"))return;
-      vt--;
-      document.getElementById("vt").textContent="⏱️ "+vt+"s";
-      if(vt<=0)endRound(found.length>cpuFound.length);
-    },1000);
-  }
-
-  window.sendQuickChat=function(txt){
-    if(!activeLudoCode||!CLOUD||!db||!txt)return;
-    const msgObj={
-      id:myId+"_"+Date.now()+"_"+Math.random().toString(36).slice(2,6),
-      fromId:myId,
-      fromName:myName(),
-      text:txt,
-      t:Date.now()
-    };
-    db.collection(LUDO_COL).doc(activeLudoCode).set({lastChat:msgObj},{merge:true}).catch(()=>{});
-  };
-
-  window.sendRoomChat=function(){
-    const inp=document.getElementById("chatInp");
-    if(!inp)return;
-    const val=inp.value.trim();
-    if(!val)return;
-    inp.value="";
-    window.sendQuickChat(val);
-  };
-
-  window.__publishLudoWord=function(wordTxt){
-    if(gameMode!=="online"||!activeLudoCode||!CLOUD||!db)return;
-    appliedWords.add(wordTxt);
-    const ref=db.collection(LUDO_COL).doc(activeLudoCode);
-    db.runTransaction(async tx=>{
-      const doc=await tx.get(ref);
-      if(!doc.exists)return;
-      const cur=Array.isArray(doc.data().encontradas)?doc.data().encontradas:[];
-      if(cur.some(x=>x.palabra===wordTxt))return;
-      cur.push({palabra:wordTxt,porId:myId,porNombre:myName(),t:Date.now()});
-      tx.update(ref,{encontradas:cur});
-    }).catch(()=>{});
-  };
-
-  window.__nextLudoMatch=function(){
-    if(!activeLudoCode||!CLOUD||!db)return;
-    const fresh={
-      code:activeLudoCode,
-      lvl:lvl,
-      timeLeft:75,
-      encontradas:[],
-      actualizado:Date.now()
-    };
-    const rivLabel=document.getElementById("rn").textContent||"Rival";
-    db.collection(LUDO_COL).doc(activeLudoCode).set(fresh,{merge:true}).then(()=>{
-      startSyncedMatch({
-        code:activeLudoCode,
-        lvl:lvl,
-        timeLeft:75,
-        hostId:myId,
-        hostName:myName(),
-        guestName:rivLabel,
-        encontradas:[]
-      },rivLabel);
-    }).catch(()=>{});
-  };
-
-  window.__leaveLudoRoom=function(){
-    if(ludoUnsub){ludoUnsub();ludoUnsub=null;}
-    activeLudoCode="";
-    window.__ludoRoomCode="";
-    const codeBox=document.getElementById("ludoMyCode");
-    const waitTxt=document.getElementById("ludoWaitText");
-    if(codeBox)codeBox.style.display="none";
-    if(waitTxt)waitTxt.style.display="none";
-  };
-
-  window.createLudoRoom=async function(forcedCode, silent){
-    ludoErr("");
-    if(!navigator.onLine){ludoErr("Sin conexión a internet.");return null;}
-    if(!CLOUD||!db){ludoErr("Firebase no inicializó en esta página.");return null;}
-    const code=(forcedCode||genShortCode()).toUpperCase();
-    try{
-      const docData={
-        code:code,
-        hostId:myId,
-        hostName:myName(),
-        hostSite:detectSite(),
-        guestId:"",
-        guestName:"",
-        lvl:lvl,
-        timeLeft:75,
-        encontradas:[],
-        estado:"esperando",
-        creado:Date.now()
-      };
-      await db.collection(LUDO_COL).doc(code).set(docData);
-      if(!silent){
-        const codeBox=document.getElementById("ludoMyCode");
-        const waitTxt=document.getElementById("ludoWaitText");
-        if(codeBox){codeBox.textContent=code;codeBox.style.display="block";}
-        if(waitTxt)waitTxt.style.display="block";
-        play("c");
-        showPraise("🎲 Código "+code+" creado",1200);
-      }
-      subscribeLudoRoom(code);
-      return code;
-    }catch(e){
-      ludoErr(explainErr(e));
-      return null;
-    }
-  };
-
-  window.joinLudoRoomByCode=async function(rawCode){
-    ludoErr("");
-    const code=(rawCode||"").trim().toUpperCase();
-    if(!code||code.length<3){ludoErr("Escribe el código de sala.");return;}
-    if(!navigator.onLine){ludoErr("Sin conexión a internet.");return;}
-    if(!CLOUD||!db){ludoErr("Firebase no inicializó en esta página.");return;}
-    try{
-      const ref=db.collection(LUDO_COL).doc(code);
-      const snap=await ref.get();
-      if(!snap.exists){ludoErr("No existe una sala con el código "+code+".");return;}
-      const data=snap.data();
-      await ref.update({
-        guestId:myId,
-        guestName:myName(),
-        estado:"jugando"
-      });
-      subscribeLudoRoom(code);
-      startSyncedMatch({...data,guestId:myId,guestName:myName()},data.hostName||"Rival");
-    }catch(e){
-      ludoErr(explainErr(e));
-    }
-  };
-
-  window.joinLudoByInput=function(){
-    const inp=document.getElementById("ludoJoinInput");
-    joinLudoRoomByCode(inp?inp.value:"");
-  };
-
-  window.sendDirectInvite=async function(target){
-    if(!target||!target.id||!CLOUD||!db)return;
-    const code=await window.createLudoRoom(null,true);
-    if(!code)return;
-    try{
-      await db.collection(INV_COL).add({
-        fromId:myId,
-        fromName:myName(),
-        fromSite:detectSite(),
-        fromLevel:lvl+1,
-        toId:target.id,
-        roomCode:code,
-        estado:"pendiente",
-        creado:Date.now()
-      });
-      closeM("modeMod");
-      showPraise("📨 Invitación enviada a "+(target.nombre||"jugador"),1400);
-    }catch(e){
-      ludoErr(explainErr(e));
-    }
-  };
-
-  window.acceptOnlineInvite=async function(){
-    if(!pendingInvite)return;
-    const inv=pendingInvite;
-    pendingInvite=null;
-    closeM("inviteReqMod");
-    if(CLOUD&&db&&inv.id){
-      db.collection(INV_COL).doc(inv.id).update({estado:"aceptada"}).catch(()=>{});
-    }
-    if(inv.roomCode){
-      await window.joinLudoRoomByCode(inv.roomCode);
-    }
-  };
-
-  window.declineOnlineInvite=function(){
-    if(pendingInvite&&CLOUD&&db&&pendingInvite.id){
-      db.collection(INV_COL).doc(pendingInvite.id).update({estado:"rechazada"}).catch(()=>{});
-    }
-    pendingInvite=null;
-    closeM("inviteReqMod");
-  };
-
-  async function heartbeat(){
-    if(!navigator.onLine||!CLOUD||!db)return;
-    try{
-      await db.collection(ROOM_COL).doc(myId).set({
-        id:myId,
-        nombre:myName(),
-        sitio:detectSite(),
-        nivel:lvl+1,
-        visto:Date.now()
-      },{merge:true});
-    }catch(e){}
-  }
-
-  function startPresence(){
-    if(!CLOUD||!db)return;
-    heartbeat();
-    clearInterval(beatTimer);
-    beatTimer=setInterval(heartbeat,10000);
-    if(!roomUnsub){
-      roomUnsub=db.collection(ROOM_COL).onSnapshot(qs=>{
-        const now=Date.now();
-        onlinePlayers=qs.docs.map(d=>d.data()).filter(p=>Math.abs(now-(p.visto||0))<120000);
-        renderOnlineList();
-      },e=>ludoErr(explainErr(e)));
-    }
-    if(!invUnsub){
-      invUnsub=db.collection(INV_COL).where("toId","==",myId).where("estado","==","pendiente").onSnapshot(qs=>{
-        qs.docChanges().forEach(ch=>{
-          if(ch.type==="added"){
-            const inv={id:ch.doc.id,...ch.doc.data()};
-            pendingInvite=inv;
-            document.getElementById("inviteReqText").innerHTML="<b>"+(inv.fromName||"Jugador")+"</b> ("+(inv.fromSite||"En línea")+" • Nivel "+(inv.fromLevel||1)+") te invita a jugar directo.";
-            openM("inviteReqMod");
-          }
-        });
-      },()=>{});
-    }
-  }
-
-  const prevOpenModes=window.openModes;
-  window.openModes=function(){
-    if(typeof prevOpenModes==="function")prevOpenModes();
-    ludoErr("");
-    startPresence();
-    renderOnlineList();
-  };
-
-  window.addEventListener("online",()=>{startPresence();renderOnlineList();});
-  window.addEventListener("offline",renderOnlineList);
-  window.addEventListener("beforeunload",()=>{
-    if(db&&myId)db.collection(ROOM_COL).doc(myId).delete().catch(()=>{});
-  });
-  document.addEventListener("visibilitychange",()=>{
-    if(!document.hidden){heartbeat();renderOnlineList();}
-  });
-  setTimeout(startPresence,1000);
-})();
-</script>
-</body>
-</html>
+    if(!top5.length){
+      const emptyCard=document
