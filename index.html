@@ -44,10 +44,18 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 .shopb{background:rgba(15,23,42,.5);border:1.5px solid #fde047;color:#fff;padding:5px 9px;border-radius:16px;font-weight:900;font-size:12px;cursor:pointer}
 
 /* Marcador en tiempo real contra CPU / Sala Ludo */
-.vsbar{position:relative;z-index:2;display:none;width:92%;max-width:420px;background:rgba(15,23,42,.84);border-radius:14px;padding:6px 12px;border:1.5px solid #38bdf8;font-size:12px;font-weight:800}
+.vsbar{position:relative;z-index:2;display:none;width:92%;max-width:420px;background:rgba(15,23,42,.86);border-radius:14px;padding:6px 12px;border:1.5px solid #38bdf8;font-size:12px;font-weight:800}
 .vsbar.on{display:block}
 .vs-status{text-align:center;font-size:10.5px;margin-top:3px;font-weight:900}
+.vs-adv{text-align:center;font-size:10px;color:#bae6fd;margin-top:2px;font-weight:800}
 .vstrack{height:8px;background:rgba(255,255,255,.18);border-radius:6px;overflow:hidden;display:flex;justify-content:space-between;margin-top:4px;gap:2px}
+.chat-box{margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.16)}
+.chat-last{font-size:11px;color:#f8fafc;background:rgba(255,255,255,.08);padding:4px 8px;border-radius:8px;margin-bottom:5px;text-align:left;min-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-row{display:flex;gap:4px}
+.chat-inp{flex:1;padding:4px 8px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:rgba(15,23,42,.7);color:#fff;font-size:11px;outline:none;user-select:text;-webkit-user-select:text;touch-action:auto}
+.chat-snd{background:#10b981;color:#fff;border:none;border-radius:8px;padding:4px 8px;font-size:11px;font-weight:800;cursor:pointer}
+.q-chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.q-chip{background:rgba(56,189,248,.22);color:#e0f2fe;border:1px solid rgba(125,211,252,.4);border-radius:8px;padding:2px 6px;font-size:10px;font-weight:800;cursor:pointer}
 
 /* Píldora flotante de letra actual al deslizar */
 .sel-pill{position:relative;z-index:2;min-height:22px;display:flex;align-items:center;justify-content:center}
@@ -167,7 +175,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
   </div>
 </div>
 
-<!-- Marcador en tiempo real contra CPU o Sala Ludo -->
+<!-- Marcador en tiempo real contra CPU / Sala Ludo -->
 <div class="vsbar" id="vsb">
   <div style="display:flex;justify-content:space-between;align-items:center">
     <span>🧑 <span id="yn">Tú</span>: <b id="ys" style="color:#34d399">0</b></span>
@@ -179,6 +187,20 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
     <div id="rb" style="background:#fb7185;width:0%;transition:width .3s"></div>
   </div>
   <div class="vs-status" id="vsStatus">¡Empate! Encuentra más palabras en el tablero</div>
+  <div class="vs-adv" id="vsAdv">Ventaja: 0 palabras</div>
+  <div class="chat-box">
+    <div class="chat-last" id="chatLast">💬 Chat listo para hablar en la partida</div>
+    <div class="chat-row">
+      <input class="chat-inp" id="chatInp" type="text" placeholder="Escribe un mensaje..." maxlength="60">
+      <button class="chat-snd" onclick="sendRoomChat()">Enviar</button>
+    </div>
+    <div class="q-chips">
+      <button class="q-chip" onclick="sendQuickChat('¡Vamos!')">¡Vamos!</button>
+      <button class="q-chip" onclick="sendQuickChat('Buena jugada')">Buena jugada</button>
+      <button class="q-chip" onclick="sendQuickChat('Te alcancé')">Te alcancé</button>
+      <button class="q-chip" onclick="sendQuickChat('¡Casi!')">¡Casi!</button>
+    </div>
+  </div>
 </div>
 
 <div class="sel-pill"><span id="selWord" style="display:none"></span></div>
@@ -201,27 +223,14 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
   </div>
 </div>
 
-<!-- Modal Selector de Modo, Sala tipo Ludo, En Línea y CPU -->
+<!-- Modal Selector de Modo, Invitación Directa, Sala Ludo y CPU -->
 <div class="mod" id="modeMod"><div class="mbox">
   <h2>🎮 Modo de Juego</h2>
-  <p id="onlineStatusTxt">Juega solo, crea/únete con código tipo Ludo o reta a la CPU:</p>
+  <p id="onlineStatusTxt">Juega solo, invita directo o reta a la CPU:</p>
 
   <div class="sitem" style="border-color:#10b981;background:#ecfdf5">
     <div><b>🧘 Jugar Solo</b><br><small>Sube niveles y gana Sabiduría</small></div>
     <button class="btag" onclick="setSoloMode()">Jugar</button>
-  </div>
-
-  <!-- Sala tipo Ludo por código -->
-  <div class="ludo-box">
-    <div style="font-size:12.5px;font-weight:900;color:#0369a1">🎲 Sala en Línea (Código tipo Ludo)</div>
-    <button class="gpbtn" style="margin-top:6px;margin-bottom:6px;padding:9px;font-size:13px" onclick="createLudoRoom()">✨ Crear Sala y Obtener Código</button>
-    <div class="ludo-code-big" id="ludoMyCode" style="display:none">----</div>
-    <div id="ludoWaitText" style="font-size:11px;font-weight:800;color:#0284c7;margin-bottom:6px;display:none">Esperando que el otro jugador ingrese este código...</div>
-    <div class="ludo-join-row">
-      <input class="inp" id="ludoJoinInput" type="text" placeholder="Código (ej. K7M4)" maxlength="6">
-      <button class="btag" onclick="joinLudoByInput()">Unirse</button>
-    </div>
-    <div id="ludoErrMsg" style="font-size:11.5px;font-weight:800;color:#dc2626;margin-top:4px;min-height:14px"></div>
   </div>
 
   <!-- Jugadores activos en línea -->
@@ -231,6 +240,19 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
       <div><b>Buscando jugadores...</b><br><small id="onlineRoomSub">Conectando a la sala</small></div>
       <button class="btag" style="background:#25d366" onclick="openInviteModal()">Invitar</button>
     </div>
+  </div>
+
+  <!-- Sala tipo Ludo por código -->
+  <div class="ludo-box">
+    <div style="font-size:12.5px;font-weight:900;color:#0369a1">🎲 Sala con Código (Opcional tipo Ludo)</div>
+    <button class="gpbtn" style="margin-top:6px;margin-bottom:6px;padding:9px;font-size:13px" onclick="createLudoRoom()">✨ Crear Sala y Obtener Código</button>
+    <div class="ludo-code-big" id="ludoMyCode" style="display:none">----</div>
+    <div id="ludoWaitText" style="font-size:11px;font-weight:800;color:#0284c7;margin-bottom:6px;display:none">Esperando que el otro jugador ingrese este código...</div>
+    <div class="ludo-join-row">
+      <input class="inp" id="ludoJoinInput" type="text" placeholder="Código (ej. K7M4)" maxlength="6">
+      <button class="btag" onclick="joinLudoByInput()">Unirse</button>
+    </div>
+    <div id="ludoErrMsg" style="font-size:11.5px;font-weight:800;color:#dc2626;margin-top:4px;min-height:14px"></div>
   </div>
 
   <!-- 5 Niveles de CPU -->
@@ -1397,7 +1419,7 @@ function watchAd(){
 function openModes(){
   const onlineNow=navigator.onLine;
   document.getElementById("onlineStatusTxt").textContent=onlineNow
-    ?"Conectado • Elige jugar solo, usar código tipo Ludo o retar a la CPU:"
+    ?"Conectado • Invita directo o reta a la CPU:"
     :"Sin conexión • Juega Solo o reta a la CPU:";
   openM("modeMod");
 }
@@ -1563,7 +1585,7 @@ hideSplashNow();
   window.__jlMyId=myId;
 
   let roomUnsub=null,invUnsub=null,ludoUnsub=null,beatTimer=null;
-  let onlinePlayers=[],pendingInvite=null,activeLudoCode="",appliedWords=new Set();
+  let onlinePlayers=[],pendingInvite=null,activeLudoCode="",appliedWords=new Set(),lastChatId="";
 
   function detectSite(){
     try{
@@ -1577,6 +1599,11 @@ hideSplashNow();
     return (user&&user.name)?user.name:("Jugador_"+myId.slice(-4));
   }
 
+  function initLetter(nameTxt){
+    const clean=(nameTxt||"J").trim();
+    return (clean[0]||"J").toUpperCase();
+  }
+
   function genShortCode(){
     const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
     let out="";
@@ -1588,6 +1615,82 @@ hideSplashNow();
     const el=document.getElementById("ludoErrMsg");
     if(el)el.textContent=t||"";
   }
+
+  function explainErr(e){
+    const code=(e&&e.code)||"";
+    if(code==="permission-denied")return "Permiso denegado en Firestore. Revisa las Reglas y toca Publicar.";
+    if(code==="unavailable")return "Sin conexión con Firestore. Revisa tu internet o VPN/DNS.";
+    if(code==="not-found")return "Base de datos no encontrada en Firebase.";
+    return "Error al conectar ("+(code||"red")+").";
+  }
+
+  function refreshScoreAndAdvantage(rivalLabel){
+    const yScore=found.length;
+    const rScore=cpuFound.length;
+    const myIni=initLetter(myName());
+    const rivName=rivalLabel||document.getElementById("rn").textContent||"Rival";
+    const rivIni=initLetter(rivName);
+    document.getElementById("yn").textContent=myIni+" ("+myName()+")";
+    document.getElementById("rn").textContent=rivIni+" ("+rivName+")";
+    document.getElementById("ys").textContent=yScore;
+    document.getElementById("rs").textContent=rScore;
+
+    const t=placed.length||6;
+    document.getElementById("yb").style.width=(yScore/t*50)+"%";
+    document.getElementById("rb").style.width=(rScore/t*50)+"%";
+
+    const diff=yScore-rScore;
+    const stEl=document.getElementById("vsStatus");
+    const advEl=document.getElementById("vsAdv");
+    if(diff>0){
+      stEl.textContent="🟢 "+myIni+" gana "+yScore+" a "+rScore;
+      stEl.style.color="#34d399";
+      if(advEl)advEl.textContent="Ventaja de "+myIni+": +"+diff+" palabra"+(diff===1?"":"s");
+    }else if(diff<0){
+      const absD=Math.abs(diff);
+      stEl.textContent="🔴 "+rivIni+" gana "+rScore+" a "+yScore;
+      stEl.style.color="#fb7185";
+      if(advEl)advEl.textContent="Ventaja de "+rivIni+": +"+absD+" palabra"+(absD===1?"":"s");
+    }else{
+      stEl.textContent="⚖️ Empate "+yScore+" - "+rScore;
+      stEl.style.color="#fde047";
+      if(advEl)advEl.textContent="Sin ventaja (empate)";
+    }
+  }
+
+  const prevUpdVS=window.updVS;
+  window.updVS=function(){
+    if(typeof prevUpdVS==="function")prevUpdVS();
+    refreshScoreAndAdvantage();
+  };
+
+  const prevEndRound=window.endRound;
+  window.endRound=function(won){
+    if(gameMode==="online"){
+      clearInterval(vi);clearInterval(ri);
+      const didWin=found.length>cpuFound.length;
+      const isTie=found.length===cpuFound.length;
+      setTimeout(()=>{
+        play("w");confetti(65);
+        const rewardCoins=didWin?50:(isTie?20:15);
+        coins+=rewardCoins;
+        wisdom+=didWin?5:2;
+        if(didWin)lvl++;
+        hud();
+
+        document.getElementById("winBanner").textContent=didWin?"¡GANASTE LA PARTIDA!":(isTie?"¡EMPATE!":"¡PARTIDA TERMINADA!");
+        document.getElementById("winSub").textContent="Tú: "+found.length+"  vs  Rival: "+cpuFound.length+" • +"+rewardCoins+" 🪙"+(didWin?" • Subiste a Nivel "+(lvl+1):"");
+        document.getElementById("wisScore").textContent=wisdom;
+        document.getElementById("wisTree").textContent=wisdom<25?"🌱":(wisdom<45?"🌿":(wisdom<70?"🌳":"🌸"));
+        const progDisp=chestProg===0?6:chestProg;
+        document.getElementById("giftFill").style.width=(progDisp/6*100)+"%";
+        document.getElementById("giftTxt").textContent="Nivel actual: "+(lvl+1)+" • Monedas ganadas: +"+rewardCoins+" 🪙";
+        openM("winMod");
+      },350);
+      return;
+    }
+    if(typeof prevEndRound==="function")prevEndRound(won);
+  };
 
   function renderOnlineList(){
     const cntEl=document.getElementById("realOnlineCount");
@@ -1614,12 +1717,12 @@ hideSplashNow();
 
     if(statusEl){
       statusEl.textContent=others.length>0
-        ?"🟢 ¡Hay "+active.length+" en línea! Invita directo o usa código Ludo:"
-        :"Conectado • Crea un código tipo Ludo o invita:";
+        ?"🟢 ¡Hay "+active.length+" en línea! Toca Invitar para conectar directo:"
+        :"Conectado • Invita directo o usa código tipo Ludo:";
     }
 
     if(!others.length){
-      listEl.innerHTML='<div class="sitem"><div><b>Tú estás en línea ('+detectSite()+' • Nivel '+(lvl+1)+')</b><br><small>Aún no aparece otro jugador en sala</small></div><button class="btag" style="background:#25d366" onclick="openInviteModal()">Invitar</button></div>';
+      listEl.innerHTML='<div class="sitem"><div><b>Tú estás en línea ('+detectSite()+' • Nivel '+(lvl+1)+')</b><br><small>Abre el juego en el otro equipo para verlo aquí</small></div><button class="btag" style="background:#25d366" onclick="openInviteModal()">Invitar</button></div>';
       return;
     }
 
@@ -1644,12 +1747,36 @@ hideSplashNow();
     });
   }
 
+  function renderSharedBoard(bState, targetLvl){
+    G=bState.gSize;
+    placed=bState.placed;
+    grid=bState.grid;
+    hiddenWords=new Set();
+
+    const pct=(94 - Math.min(22, targetLvl*1.85)).toFixed(2);
+    document.getElementById("lt").textContent="🎲 Sala "+(window.__ludoRoomCode||"Online")+" • Nv."+(targetLvl+1);
+    document.getElementById("subInfo").textContent="Mismo orden en ambos equipos • "+pct+"% resuelto";
+    document.getElementById("cn").textContent=bState.cat;
+    document.getElementById("df").textContent=bState.lbl;
+
+    const wl=document.getElementById("wl");wl.innerHTML="";
+    bState.sortedWords.forEach(w=>{
+      const s=document.createElement("span");
+      s.className="wi";
+      s.id="w-"+w;
+      s.textContent=w;
+      wl.appendChild(s);
+    });
+    drawGrid();setTimeout(rsz,50);
+  }
+
   function subscribeLudoRoom(code){
     if(ludoUnsub){ludoUnsub();ludoUnsub=null;}
     if(!CLOUD||!db||!code)return;
     activeLudoCode=code;
     window.__ludoRoomCode=code;
     appliedWords=new Set();
+    lastChatId="";
 
     ludoUnsub=db.collection(LUDO_COL).doc(code).onSnapshot(snap=>{
       if(!snap.exists)return;
@@ -1658,11 +1785,18 @@ hideSplashNow();
         startSyncedMatch(data, data.guestName||"Rival");
         return;
       }
+
+      if(data.lastChat&&data.lastChat.id&&data.lastChat.id!==lastChatId){
+        lastChatId=data.lastChat.id;
+        const cEl=document.getElementById("chatLast");
+        const senderIni=initLetter(data.lastChat.fromName||"Rival");
+        if(cEl)cEl.textContent="💬 "+senderIni+" ("+(data.lastChat.fromName||"Jugador")+"): "+data.lastChat.text;
+        if(data.lastChat.fromId!==myId)play("c");
+      }
+
       if(gameMode!=="online")return;
 
       const rivalName=(data.hostId===myId)?(data.guestName||"Rival"):(data.hostName||"Rival");
-      document.getElementById("rn").textContent=rivalName;
-
       const list=Array.isArray(data.encontradas)?data.encontradas:[];
       list.forEach(item=>{
         if(!item||!item.palabra||appliedWords.has(item.palabra))return;
@@ -1674,18 +1808,18 @@ hideSplashNow();
           cpuFound.push(m);
           const we=document.getElementById("w-"+m.w);
           if(we){
-            we.textContent=m.w+" • "+(item.porNombre||rivalName);
+            we.textContent=m.w+" • "+initLetter(item.porNombre||rivalName);
             we.classList.remove("hid");
             we.classList.add("cpu-ok");
           }
           hl();
-          updVS();
+          refreshScoreAndAdvantage(rivalName);
           play("cpu");
-          showPraise("⚡ "+(item.porNombre||rivalName)+" halló "+m.w,950);
+          showPraise("⚡ "+initLetter(item.porNombre||rivalName)+" halló "+m.w,900);
           checkAllDone();
         }
       });
-    },()=>{});
+    },e=>ludoErr(explainErr(e)));
   }
 
   function startSyncedMatch(roomData, rivalName){
@@ -1695,17 +1829,16 @@ hideSplashNow();
     lvl=matchLvl;
     vt=roomData.timeLeft||75;
     document.getElementById("modeBtn").textContent="🎲 "+roomData.code;
-    document.getElementById("rn").textContent=rivalName;
     document.getElementById("vt").textContent="⏱️ "+vt+"s";
     document.getElementById("vsb").classList.add("on");
 
     found=[];cpuFound=[];hint=null;streak=0;
     const bState=buildBoardForLevel(matchLvl,false);
-    applyBoardState(bState,matchLvl);
-    updVS();
+    renderSharedBoard(bState,matchLvl);
+    refreshScoreAndAdvantage(rivalName);
     closeM("modeMod");
     closeM("inviteReqMod");
-    showPraise("🎲 ¡Sala "+roomData.code+" conectada!",1300);
+    showPraise("🎲 ¡Conectados en sala "+roomData.code+"!",1300);
 
     const existing=Array.isArray(roomData.encontradas)?roomData.encontradas:[];
     existing.forEach(item=>{
@@ -1717,21 +1850,42 @@ hideSplashNow();
         else cpuFound.push(m);
         const we=document.getElementById("w-"+m.w);
         if(we){
-          we.textContent=item.porId===myId?m.w:(m.w+" • "+(item.porNombre||rivalName));
+          we.textContent=item.porId===myId?m.w:(m.w+" • "+initLetter(item.porNombre||rivalName));
           we.classList.remove("hid");
           we.classList.add(item.porId===myId?"ok":"cpu-ok");
         }
       }
     });
-    hl();updVS();
+    hl();refreshScoreAndAdvantage(rivalName);
 
     vi=setInterval(()=>{
       if(document.querySelector(".mod.on"))return;
       vt--;
       document.getElementById("vt").textContent="⏱️ "+vt+"s";
-      if(vt<=0)endRound(found.length>=cpuFound.length);
+      if(vt<=0)endRound(found.length>cpuFound.length);
     },1000);
   }
+
+  window.sendQuickChat=function(txt){
+    if(!activeLudoCode||!CLOUD||!db||!txt)return;
+    const msgObj={
+      id:myId+"_"+Date.now()+"_"+Math.random().toString(36).slice(2,6),
+      fromId:myId,
+      fromName:myName(),
+      text:txt,
+      t:Date.now()
+    };
+    db.collection(LUDO_COL).doc(activeLudoCode).set({lastChat:msgObj},{merge:true}).catch(()=>{});
+  };
+
+  window.sendRoomChat=function(){
+    const inp=document.getElementById("chatInp");
+    if(!inp)return;
+    const val=inp.value.trim();
+    if(!val)return;
+    inp.value="";
+    window.sendQuickChat(val);
+  };
 
   window.__publishLudoWord=function(wordTxt){
     if(gameMode!=="online"||!activeLudoCode||!CLOUD||!db)return;
@@ -1749,24 +1903,24 @@ hideSplashNow();
 
   window.__nextLudoMatch=function(){
     if(!activeLudoCode||!CLOUD||!db)return;
-    const nextL=lvl+1;
     const fresh={
       code:activeLudoCode,
-      lvl:nextL,
+      lvl:lvl,
       timeLeft:75,
       encontradas:[],
       actualizado:Date.now()
     };
+    const rivLabel=document.getElementById("rn").textContent||"Rival";
     db.collection(LUDO_COL).doc(activeLudoCode).set(fresh,{merge:true}).then(()=>{
       startSyncedMatch({
         code:activeLudoCode,
-        lvl:nextL,
+        lvl:lvl,
         timeLeft:75,
         hostId:myId,
         hostName:myName(),
-        guestName:document.getElementById("rn").textContent||"Rival",
+        guestName:rivLabel,
         encontradas:[]
-      },document.getElementById("rn").textContent||"Rival");
+      },rivLabel);
     }).catch(()=>{});
   };
 
@@ -1780,10 +1934,10 @@ hideSplashNow();
     if(waitTxt)waitTxt.style.display="none";
   };
 
-  window.createLudoRoom=async function(forcedCode){
+  window.createLudoRoom=async function(forcedCode, silent){
     ludoErr("");
-    if(!navigator.onLine){ludoErr("Sin conexión a internet.");return;}
-    if(!CLOUD||!db){ludoErr("Conecta Firebase para crear salas.");return;}
+    if(!navigator.onLine){ludoErr("Sin conexión a internet.");return null;}
+    if(!CLOUD||!db){ludoErr("Firebase no inicializó en esta página.");return null;}
     const code=(forcedCode||genShortCode()).toUpperCase();
     try{
       const docData={
@@ -1800,17 +1954,20 @@ hideSplashNow();
         creado:Date.now()
       };
       await db.collection(LUDO_COL).doc(code).set(docData);
-      const codeBox=document.getElementById("ludoMyCode");
-      const waitTxt=document.getElementById("ludoWaitText");
-      if(codeBox){codeBox.textContent=code;codeBox.style.display="block";}
-      if(waitTxt)waitTxt.style.display="block";
+      if(!silent){
+        const codeBox=document.getElementById("ludoMyCode");
+        const waitTxt=document.getElementById("ludoWaitText");
+        if(codeBox){codeBox.textContent=code;codeBox.style.display="block";}
+        if(waitTxt)waitTxt.style.display="block";
+        play("c");
+        showPraise("🎲 Código "+code+" creado",1200);
+      }
       subscribeLudoRoom(code);
-      play("c");
-      showPraise("🎲 Código "+code+" creado",1200);
+      return code;
     }catch(e){
-      ludoErr("No se pudo crear la sala.");
+      ludoErr(explainErr(e));
+      return null;
     }
-    return code;
   };
 
   window.joinLudoRoomByCode=async function(rawCode){
@@ -1818,7 +1975,7 @@ hideSplashNow();
     const code=(rawCode||"").trim().toUpperCase();
     if(!code||code.length<3){ludoErr("Escribe el código de sala.");return;}
     if(!navigator.onLine){ludoErr("Sin conexión a internet.");return;}
-    if(!CLOUD||!db){ludoErr("Conecta Firebase para unirte.");return;}
+    if(!CLOUD||!db){ludoErr("Firebase no inicializó en esta página.");return;}
     try{
       const ref=db.collection(LUDO_COL).doc(code);
       const snap=await ref.get();
@@ -1832,7 +1989,7 @@ hideSplashNow();
       subscribeLudoRoom(code);
       startSyncedMatch({...data,guestId:myId,guestName:myName()},data.hostName||"Rival");
     }catch(e){
-      ludoErr("No se pudo unir a la sala.");
+      ludoErr(explainErr(e));
     }
   };
 
@@ -1843,7 +2000,7 @@ hideSplashNow();
 
   window.sendDirectInvite=async function(target){
     if(!target||!target.id||!CLOUD||!db)return;
-    const code=await window.createLudoRoom();
+    const code=await window.createLudoRoom(null,true);
     if(!code)return;
     try{
       await db.collection(INV_COL).add({
@@ -1857,9 +2014,9 @@ hideSplashNow();
         creado:Date.now()
       });
       closeM("modeMod");
-      showPraise("📨 Invitación enviada con código "+code,1400);
+      showPraise("📨 Invitación enviada a "+(target.nombre||"jugador"),1400);
     }catch(e){
-      showPraise("⚠️ No se pudo enviar invitación",1200);
+      ludoErr(explainErr(e));
     }
   };
 
@@ -1907,7 +2064,7 @@ hideSplashNow();
         const now=Date.now();
         onlinePlayers=qs.docs.map(d=>d.data()).filter(p=>Math.abs(now-(p.visto||0))<120000);
         renderOnlineList();
-      },()=>{});
+      },e=>ludoErr(explainErr(e)));
     }
     if(!invUnsub){
       invUnsub=db.collection(INV_COL).where("toId","==",myId).where("estado","==","pendiente").onSnapshot(qs=>{
@@ -1915,7 +2072,7 @@ hideSplashNow();
           if(ch.type==="added"){
             const inv={id:ch.doc.id,...ch.doc.data()};
             pendingInvite=inv;
-            document.getElementById("inviteReqText").innerHTML="<b>"+(inv.fromName||"Jugador")+"</b> ("+(inv.fromSite||"En línea")+" • Nivel "+(inv.fromLevel||1)+") te invita a jugar en la sala <b>"+(inv.roomCode||"")+"</b>.";
+            document.getElementById("inviteReqText").innerHTML="<b>"+(inv.fromName||"Jugador")+"</b> ("+(inv.fromSite||"En línea")+" • Nivel "+(inv.fromLevel||1)+") te invita a jugar directo.";
             openM("inviteReqMod");
           }
         });
