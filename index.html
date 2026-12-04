@@ -136,7 +136,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 .amsg{min-height:16px;font-size:12.5px;font-weight:800;margin-bottom:6px}
 .pbtn:disabled{opacity:.6}
 
-/* Jugadores en línea, subcarpeta mundial y género */
+/* Jugadores en línea, subcarpeta mundial, apuestas y género */
 .online-card{background:#f8fafc;border:1.5px solid #bbf7d0;border-radius:14px;padding:9px 11px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;text-align:left;gap:8px}
 .online-card b{display:flex;align-items:center;gap:6px;font-size:13.5px;color:#0f172a}
 .online-card small{display:block;font-size:11.5px;color:#475569;font-weight:600;margin-top:2px}
@@ -149,6 +149,9 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 .gen-row{display:flex;gap:6px;margin-bottom:9px}
 .gen-btn{flex:1;padding:8px;border-radius:12px;border:2px solid #cbd5e1;background:#f8fafc;color:#1e293b;font-size:12px;font-weight:800;cursor:pointer}
 .gen-btn.on{border-color:#0284c7;background:#e0f2fe;color:#0369a1}
+.bet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
+.bet-chip{padding:8px 6px;border-radius:12px;border:2px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:12px;font-weight:900;cursor:pointer}
+.bet-chip.on{border-color:#f59e0b;background:#fef3c7;color:#92400e}
 
 /* Aviso rojo flotante sin Internet */
 #offline-banner{display:none;position:fixed;bottom:68px;left:50%;transform:translateX(-50%);background:#d93025;color:#fff;padding:9px 16px;border-radius:22px;font-family:system-ui,-apple-system,sans-serif;font-size:12.5px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.4);border:1.5px solid #fecaca;z-index:95;text-align:center;max-width:92%;pointer-events:none}
@@ -259,12 +262,40 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
   <button class="sbtn" onclick="closeM('modeMod')">Cerrar</button>
 </div></div>
 
-<!-- Modal Invitación Directa Recibida -->
+<!-- Modal Selector de Apuesta Online (mínimo 5 monedas) -->
+<div class="mod" id="betMod"><div class="mbox" style="border-color:#f59e0b">
+  <h2 style="color:#d97706">🪙 Apuesta de Monedas</h2>
+  <p id="betTargetTxt">Mínimo 5 🪙 • Quien gana se lleva el bote y quien pierde o abandona pierde su apuesta.</p>
+
+  <div class="bet-grid">
+    <button type="button" class="bet-chip on" data-bet="5" onclick="selectBetPreset(5)">5 🪙 (Mín)</button>
+    <button type="button" class="bet-chip" data-bet="15" onclick="selectBetPreset(15)">15 🪙</button>
+    <button type="button" class="bet-chip" data-bet="30" onclick="selectBetPreset(30)">30 🪙</button>
+    <button type="button" class="bet-chip" data-bet="60" onclick="selectBetPreset(60)">60 🪙</button>
+    <button type="button" class="bet-chip" data-bet="100" onclick="selectBetPreset(100)">100 🪙</button>
+    <button type="button" class="bet-chip" data-bet="150" onclick="selectBetPreset(150)">150 🪙</button>
+  </div>
+
+  <label class="flbl" for="customBetInp">O escribe tu apuesta (mínimo 5 🪙):</label>
+  <input class="inp" id="customBetInp" type="number" min="5" step="1" value="5" oninput="syncCustomBetInput()">
+
+  <div id="betPoolSummary" style="background:#fffbeb;border:1.5px solid #fde68a;border-radius:12px;padding:8px;font-size:12px;font-weight:800;color:#92400e;margin-bottom:8px">
+    Tu apuesta: 5 🪙 • Bote total a ganar: 10 🪙
+  </div>
+  <div class="amsg" id="betErrMsg"></div>
+
+  <button class="pbtn" id="confirmBetBtn" onclick="confirmBetAndInvite()">⚔️ Apostar y enviar invitación</button>
+  <button class="sbtn" onclick="cancelBetModal()">Cancelar</button>
+</div></div>
+
+<!-- Modal Invitación Directa Recibida con Apuesta -->
 <div class="mod" id="inviteReqMod"><div class="mbox" style="border-color:#0284c7">
   <h2 style="color:#0284c7">⚔️ ¡Invitación a Jugar!</h2>
   <p id="inviteReqText">Un jugador en línea te invita a una partida.</p>
-  <button class="pbtn" onclick="acceptOnlineInvite()">✅ Unirme al juego en línea</button>
-  <button class="gbtn" onclick="declineOnlineInvite()">❌ Ahora no</button>
+  <p id="inviteBetInfo" style="background:#fef3c7;border:1.5px solid #f59e0b;border-radius:12px;padding:8px;color:#92400e;font-weight:900"></p>
+  <div class="amsg" id="inviteReqErr"></div>
+  <button class="pbtn" onclick="acceptOnlineInvite()">✅ Aceptar apuesta y jugar</button>
+  <button class="gbtn" onclick="declineOnlineInvite()">❌ Rechazar</button>
 </div></div>
 
 <!-- Modal Invitar por WhatsApp: Play Store o Descarga Directa APK -->
@@ -523,25 +554,22 @@ const CPU_LEVELS={
   5:{name:"CPU Súper Difícil",interval:3400,acc:.96,time:55}
 };
 
+/* Bandas sonoras modernas (pulsos synth, arpegios cristalinos y grooves actuales) */
 const SONGS=[
-  {name:"Campanitas Navideñas",bpm:92,root:7,scale:[0,2,4,7,9],prog:[[0,4,7,12],[5,9,12,17],[-3,0,4,9],[2,7,11,14]],arp:"marimba",mel:"kalimba",bright:1900,perc:1,swing:.1},
-  {name:"Arpa Serena",bpm:72,root:0,scale:[0,2,4,7,9],prog:[[0,4,7,11],[-3,0,4,7],[-7,-3,0,4],[-5,-1,2,7]],arp:"pluck",mel:"bell",bright:1500,perc:0,swing:0},
-  {name:"Brisa del Valle",bpm:80,root:2,scale:[0,2,4,7,9],prog:[[0,4,7,11],[4,7,11,14],[-3,0,4,7],[-7,-3,0,4]],arp:"kalimba",mel:"flute",bright:1300,perc:1,swing:.08},
-  {name:"Jardín Soleado",bpm:82,root:9,scale:[0,2,4,7,9],prog:[[0,4,7,12],[-5,-1,2,7],[-7,-3,0,5],[-5,-1,2,7]],arp:"kalimba",mel:"marimba",bright:1700,perc:1,swing:.08},
-  {name:"Atardecer Cálido",bpm:84,root:7,scale:[0,2,4,7,9],prog:[[0,4,7,11],[4,7,11,14],[5,9,12,16],[7,11,14,17]],arp:"marimba",mel:"flute",bright:1400,perc:1,swing:.1},
-  {name:"Nube de Cristal",bpm:70,root:4,scale:[0,2,4,7,9],prog:[[0,4,7,11],[-5,-1,2,7],[-3,0,4,7],[-7,-3,0,4]],arp:"bell",mel:"pluck",bright:1700,perc:0,swing:0},
-  {name:"Manantial Suave",bpm:74,root:5,scale:[0,2,4,7,9],prog:[[0,4,7,11],[2,6,9,16],[-1,2,6,9],[4,7,11,14]],arp:"kalimba",mel:"bell",bright:1250,perc:0,swing:.05},
-  {name:"Dulce Caramelo",bpm:100,root:0,scale:[0,2,4,7,9],prog:[[0,4,7,12],[-5,-1,2,7],[-3,0,4,9],[-7,-3,0,5]],arp:"marimba",mel:"kalimba",bright:1800,perc:1,swing:.12},
-  {name:"Lluvia de Estrellas",bpm:68,root:10,scale:[0,2,4,7,9],prog:[[0,4,7,11],[5,9,12,16],[4,7,11,14],[-3,0,4,7]],arp:"kalimba",mel:"flute",bright:1200,perc:0,swing:0},
-  {name:"Paseo Feliz",bpm:88,root:2,scale:[0,2,4,7,9],prog:[[0,4,7,12],[5,9,12,16],[7,11,14,19],[5,9,12,16]],arp:"pluck",mel:"kalimba",bright:1800,perc:1,swing:.1}
+  {name:"Neon Pulse",bpm:106,root:9,scale:[0,2,3,7,10],prog:[[0,3,7,10],[5,8,12,15],[3,7,10,14],[7,10,14,17]],arp:"pluck",mel:"kalimba",bright:2500,perc:1,swing:.04},
+  {name:"Midnight Synth",bpm:102,root:2,scale:[0,2,4,7,9],prog:[[0,4,7,11],[-3,0,4,7],[-5,-1,2,7],[2,6,9,14]],arp:"bell",mel:"flute",bright:2200,perc:1,swing:.05},
+  {name:"Lo-Fi Horizon",bpm:92,root:5,scale:[0,2,4,7,9],prog:[[0,4,7,11],[4,7,11,14],[2,5,9,12],[7,11,14,17]],arp:"kalimba",mel:"marimba",bright:1950,perc:1,swing:.09},
+  {name:"Tropical Groove",bpm:112,root:7,scale:[0,2,4,7,9],prog:[[0,4,7,12],[5,9,12,16],[0,4,7,12],[7,11,14,19]],arp:"marimba",mel:"kalimba",bright:2600,perc:1,swing:.07},
+  {name:"Aurora Beat",bpm:98,root:4,scale:[0,2,3,7,10],prog:[[0,3,7,10],[-5,-2,2,5],[3,7,10,14],[5,8,12,15]],arp:"pluck",mel:"bell",bright:2300,perc:1,swing:.03},
+  {name:"Velvet Wave",bpm:96,root:0,scale:[0,2,4,7,9],prog:[[0,4,7,11],[5,9,12,16],[2,6,9,13],[7,11,14,18]],arp:"bell",mel:"flute",bright:2150,perc:1,swing:.06}
 ];
 const SECTIONS=[
-  {pad:1,bass:1,arp:1,arpVol:.8},
+  {pad:1,bass:1,arp:1,arpVol:.85},
   {pad:1,bass:1,arp:1,mel:1,perc:1},
   {pad:1,mel:1,spark:1},
   {pad:1,bass:1,arp:1,mel:1,perc:1,spark:1}
 ];
-const ARP_PATS=[[0,1,2,3,4,3,2,1],[0,2,1,3,2,4,3,5],[0,3,1,4,2,5,3,6],[0,4,2,5,1,6,3,7],[0,null,2,null,4,null,3,null],[0,2,4,6,7,6,4,2]];
+const ARP_PATS=[[0,2,4,6,5,3,2,4],[0,1,4,2,5,3,6,4],[0,3,5,7,5,3,2,0],[0,2,5,7,4,2,5,3]];
 
 const PILL_COLS=[
   {bg:"rgba(244,63,94,.78)",solid:"#f43f5e"},
@@ -566,7 +594,7 @@ let ac=null,mt=null,step=0,songIdx=-1,grid=[],placed=[],found=[],cpuFound=[],hid
 let gameMode="solo",cpuDiff=1,vt=60,vi=null,ri=null,activeColor=PILL_COLS[0],pendingCoins=500,pendingPrice="S/ 1.95";
 const gr=document.getElementById("gr"),cv=document.getElementById("cv"),ctx=cv.getContext("2d");
 
-/* ================= MOTOR DE AUDIO v2 ================= */
+/* ================= MOTOR DE AUDIO MODERNO ================= */
 const MUSIC_VOL=.55;
 const mtof=m=>440*Math.pow(2,(m-69)/12);
 let A=null,NB=null,curSong=null,nextT=0,mStep=0,cycle=0,melody=[],arpPat=ARP_PATS[0];
@@ -589,17 +617,17 @@ function buildGraph(){
   const master=ac.createGain();master.gain.value=.9;
   const comp=ac.createDynamicsCompressor();comp.threshold.value=-18;comp.knee.value=20;comp.ratio.value=3;comp.attack.value=.01;comp.release.value=.25;
   master.connect(comp);comp.connect(ac.destination);
-  const rev=ac.createConvolver();rev.buffer=makeIR(3,2.6);
-  const revOut=ac.createGain();revOut.gain.value=.5;rev.connect(revOut);revOut.connect(master);
+  const rev=ac.createConvolver();rev.buffer=makeIR(2.4,2.8);
+  const revOut=ac.createGain();revOut.gain.value=.42;rev.connect(revOut);revOut.connect(master);
   const dly=ac.createDelay(2),fb=ac.createGain(),dlf=ac.createBiquadFilter(),dOut=ac.createGain();
-  fb.gain.value=.3;dlf.type="lowpass";dlf.frequency.value=2200;dOut.gain.value=.3;
+  fb.gain.value=.28;dlf.type="lowpass";dlf.frequency.value=2600;dOut.gain.value=.28;
   dly.connect(dlf);dlf.connect(fb);fb.connect(dly);dlf.connect(dOut);dOut.connect(master);dOut.connect(rev);
   const music=ac.createGain();music.gain.value=0;music.connect(master);
-  const mRev=ac.createGain();mRev.gain.value=.6;music.connect(mRev);mRev.connect(rev);
+  const mRev=ac.createGain();mRev.gain.value=.55;music.connect(mRev);mRev.connect(rev);
   const lead=ac.createGain();lead.gain.value=1;lead.connect(music);
-  const lSend=ac.createGain();lSend.gain.value=.35;lead.connect(lSend);lSend.connect(dly);
+  const lSend=ac.createGain();lSend.gain.value=.32;lead.connect(lSend);lSend.connect(dly);
   const sfxB=ac.createGain();sfxB.gain.value=.9;sfxB.connect(master);
-  const sRev=ac.createGain();sRev.gain.value=.35;sfxB.connect(sRev);sRev.connect(rev);
+  const sRev=ac.createGain();sRev.gain.value=.32;sfxB.connect(sRev);sRev.connect(rev);
   A={master,rev,dly,music,lead,sfx:sfxB};
 }
 
@@ -610,50 +638,50 @@ function tone(dest,type,f,t,a,dur,peak,detune=0){
   o.connect(g);g.connect(dest);o.start(t);o.stop(t+a+dur+.05);
 }
 const INST={
-  pluck(d,f,t,v){tone(d,"triangle",f,t,.005,.9,v);tone(d,"sine",f*2,t,.003,.35,v*.35);},
-  marimba(d,f,t,v){tone(d,"sine",f,t,.004,.7,v);tone(d,"sine",f*4,t,.002,.12,v*.25);},
-  kalimba(d,f,t,v){tone(d,"sine",f,t,.003,1.1,v);tone(d,"sine",f*5.4,t,.001,.08,v*.18);tone(d,"triangle",f*2,t,.002,.25,v*.15);},
+  pluck(d,f,t,v){tone(d,"sawtooth",f,t,.004,.45,v*.65);tone(d,"triangle",f*2,t,.003,.28,v*.45);},
+  marimba(d,f,t,v){tone(d,"sine",f,t,.003,.55,v);tone(d,"triangle",f*2,t,.002,.18,v*.28);},
+  kalimba(d,f,t,v){tone(d,"sine",f,t,.003,.85,v);tone(d,"sine",f*3,t,.001,.12,v*.2);tone(d,"triangle",f*2,t,.002,.25,v*.18);},
   bell(d,f,t,v){
     const c=ac.createOscillator(),m=ac.createOscillator(),mg=ac.createGain(),g=ac.createGain();
     c.type="sine";m.type="sine";c.frequency.value=f;m.frequency.value=f*2;
-    mg.gain.setValueAtTime(f*.9,t);mg.gain.exponentialRampToValueAtTime(f*.02,t+1.2);
+    mg.gain.setValueAtTime(f*.75,t);mg.gain.exponentialRampToValueAtTime(f*.02,t+.9);
     m.connect(mg);mg.connect(c.frequency);
-    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+2.2);
-    c.connect(g);g.connect(d);c.start(t);m.start(t);c.stop(t+2.3);m.stop(t+2.3);
+    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+1.6);
+    c.connect(g);g.connect(d);c.start(t);m.start(t);c.stop(t+1.7);m.stop(t+1.7);
   },
   flute(d,f,t,v,dur=1){
     const o=ac.createOscillator(),g=ac.createGain(),lfo=ac.createOscillator(),lg=ac.createGain();
-    o.type="sine";o.frequency.value=f;lfo.frequency.value=5;lg.gain.value=f*.006;lfo.connect(lg);lg.connect(o.frequency);
-    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.12);g.gain.setValueAtTime(v,t+dur*.6);g.gain.exponentialRampToValueAtTime(.0001,t+dur+.4);
-    o.connect(g);g.connect(d);o.start(t);lfo.start(t);o.stop(t+dur+.5);lfo.stop(t+dur+.5);
+    o.type="triangle";o.frequency.value=f;lfo.frequency.value=5.5;lg.gain.value=f*.005;lfo.connect(lg);lg.connect(o.frequency);
+    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.08);g.gain.setValueAtTime(v,t+dur*.6);g.gain.exponentialRampToValueAtTime(.0001,t+dur+.35);
+    o.connect(g);g.connect(d);o.start(t);lfo.start(t);o.stop(t+dur+.45);lfo.stop(t+dur+.45);
   }
 };
 function pad(dest,freqs,t,dur,v,bright){
   const f=ac.createBiquadFilter(),g=ac.createGain();
-  f.type="lowpass";f.Q.value=.5;
-  f.frequency.setValueAtTime(bright*.6,t);f.frequency.linearRampToValueAtTime(bright,t+dur*.5);f.frequency.linearRampToValueAtTime(bright*.6,t+dur);
-  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+dur*.35);g.gain.setValueAtTime(v,t+dur*.7);g.gain.exponentialRampToValueAtTime(.0001,t+dur+.8);
+  f.type="lowpass";f.Q.value=.6;
+  f.frequency.setValueAtTime(bright*.65,t);f.frequency.linearRampToValueAtTime(bright,t+dur*.5);f.frequency.linearRampToValueAtTime(bright*.65,t+dur);
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+dur*.3);g.gain.setValueAtTime(v,t+dur*.7);g.gain.exponentialRampToValueAtTime(.0001,t+dur+.7);
   f.connect(g);g.connect(dest);
-  freqs.forEach(fr=>[-7,7].forEach(dt=>{const o=ac.createOscillator();o.type="triangle";o.frequency.value=fr;o.detune.value=dt;o.connect(f);o.start(t);o.stop(t+dur+.9);}));
+  freqs.forEach(fr=>[-6,6].forEach(dt=>{const o=ac.createOscillator();o.type="triangle";o.frequency.value=fr;o.detune.value=dt;o.connect(f);o.start(t);o.stop(t+dur+.8);}));
 }
 function bassNote(dest,f,t,dur,v){
   const o=ac.createOscillator(),g=ac.createGain(),lp=ac.createBiquadFilter();
-  lp.type="lowpass";lp.frequency.value=400;o.type="triangle";o.frequency.value=f;
-  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.08);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  lp.type="lowpass";lp.frequency.value=550;o.type="sawtooth";o.frequency.value=f;
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
   o.connect(lp);lp.connect(g);g.connect(dest);o.start(t);o.stop(t+dur+.05);
 }
 function shaker(dest,t,v){
   const s=ac.createBufferSource(),hp=ac.createBiquadFilter(),g=ac.createGain();
-  s.buffer=noiseBuf();hp.type="highpass";hp.frequency.value=7000;
-  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+.07);
-  s.connect(hp);hp.connect(g);g.connect(dest);s.start(t,Math.random()*.5,.1);
+  s.buffer=noiseBuf();hp.type="highpass";hp.frequency.value=7500;
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.06);
+  s.connect(hp);hp.connect(g);g.connect(dest);s.start(t,Math.random()*.5,.08);
 }
 function whoosh(t,v){
   const s=ac.createBufferSource(),bp=ac.createBiquadFilter(),g=ac.createGain();
   s.buffer=noiseBuf();bp.type="bandpass";bp.Q.value=1.5;
-  bp.frequency.setValueAtTime(400,t);bp.frequency.exponentialRampToValueAtTime(5000,t+.35);
-  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.08);g.gain.exponentialRampToValueAtTime(.0001,t+.4);
-  s.connect(bp);bp.connect(g);g.connect(A.sfx);s.start(t,0,.45);
+  bp.frequency.setValueAtTime(450,t);bp.frequency.exponentialRampToValueAtTime(5200,t+.32);
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.07);g.gain.exponentialRampToValueAtTime(.0001,t+.36);
+  s.connect(bp);bp.connect(g);g.connect(A.sfx);s.start(t,0,.42);
 }
 
 function keyOff(s){return s.root-(s.root>7?12:0);}
@@ -663,7 +691,7 @@ function genMelody(s){
   notes.sort((a,b)=>a-b);
   let idx=Math.floor(notes.length/2);const out=new Array(64).fill(null);
   for(let i=0;i<64;i++){
-    const pos=i%16;let p=pos%4===0?.62:(pos%2===0?.3:.08);if(pos>=13)p*=.3;
+    const pos=i%16;let p=pos%4===0?.65:(pos%2===0?.34:.1);if(pos>=13)p*=.3;
     if(Math.random()<p){
       idx=Math.max(0,Math.min(notes.length-1,idx+[-2,-1,-1,0,1,1,2][Math.floor(Math.random()*7)]));
       let n=notes[idx];
@@ -679,15 +707,15 @@ function genMelody(s){
 }
 function playStep(i,t){
   const s=curSong,L=SECTIONS[cycle%SECTIONS.length],pos=i%64,ch=s.prog[Math.floor(pos/16)],off=keyOff(s),spb=60/s.bpm/2;
-  if(pos%16===0&&L.pad)pad(A.music,ch.map(c=>mtof(60+off+c)),t,spb*16,.022,s.bright);
-  if(L.bass&&pos%8===0){const b=((ch[0]%12)+12)%12;bassNote(A.music,mtof(36+off+(b>7?b-12:b)),t,spb*7,pos%16===0?.11:.07);}
+  if(pos%16===0&&L.pad)pad(A.music,ch.map(c=>mtof(60+off+c)),t,spb*16,.02,s.bright);
+  if(L.bass&&(pos%4===0||pos===10)){const b=((ch[0]%12)+12)%12;bassNote(A.music,mtof(36+off+(b>7?b-12:b)),t,spb*2.5,pos%8===0?.09:.055);}
   if(L.arp){
     const tones=[...ch.map(c=>60+off+c),...ch.map(c=>72+off+c)].sort((a,b)=>a-b),pi=arpPat[i%8];
-    if(pi!==null&&pi!==undefined)INST[s.arp](A.lead,mtof(tones[pi%tones.length]),t,(i%8===0?.07:.05)*(L.arpVol||1));
+    if(pi!==null&&pi!==undefined)INST[s.arp](A.lead,mtof(tones[pi%tones.length]),t,(i%8===0?.065:.045)*(L.arpVol||1));
   }
-  if(L.mel){const m=melody[pos];if(m)INST[s.mel](A.lead,mtof(m.n),t,s.mel==="flute"?.06:.075,spb*m.len*1.5);}
-  if(L.perc&&s.perc&&i%2===1)shaker(A.music,t,i%4===3?.045:.022);
-  if(L.spark&&Math.random()<.08)INST.bell(A.music,mtof(84+off+s.scale[Math.floor(Math.random()*s.scale.length)]),t,.025);
+  if(L.mel){const m=melody[pos];if(m)INST[s.mel](A.lead,mtof(m.n),t,s.mel==="flute"?.055:.07,spb*m.len*1.4);}
+  if(L.perc&&s.perc&&i%2===1)shaker(A.music,t,i%4===3?.04:.02);
+  if(L.spark&&Math.random()<.09)INST.bell(A.music,mtof(84+off+s.scale[Math.floor(Math.random()*s.scale.length)]),t,.024);
 }
 function scheduler(){
   if(!ac||ac.state!=="running"||!curSong)return;
@@ -720,6 +748,7 @@ function stopMusicLoop(){if(mt){clearInterval(mt);mt=null;}if(A&&ac)fadeMusic(0,
 function startMusicLoop(){
   if(mt){clearInterval(mt);mt=null;}
   if(!mus||!ac||!A)return;
+  if(songIdx<0)songIdx=Math.floor(Math.random()*SONGS.length);
   curSong=SONGS[songIdx%SONGS.length];mStep=0;cycle=0;melody=genMelody(curSong);
   arpPat=ARP_PATS[Math.floor(Math.random()*ARP_PATS.length)];
   nextT=ac.currentTime+.12;fadeMusic(MUSIC_VOL,2);
@@ -747,15 +776,15 @@ function pent(i,base){return base+PENTA[((i%5)+5)%5]+12*Math.floor(i/5);}
 function sparkle(t,n,base,v){for(let i=0;i<n;i++)tone(A.sfx,"sine",mtof(pent(5+Math.floor(Math.random()*7),base)),t+i*.045+Math.random()*.02,.002,.18,v);}
 function play(k,arg){
   if(!sfx)return;audio();if(!ac||!A)return;
-  const t=ac.currentTime+.01,off=keyOff(SONGS[songIdx%SONGS.length]);
+  const t=ac.currentTime+.01,off=keyOff(SONGS[Math.max(0,songIdx)%SONGS.length]);
   switch(k){
     case"s":{
       const n=pent(Math.max(0,plen-1),72+off);
-      INST.kalimba(A.sfx,mtof(n),t,.16);tone(A.sfx,"sine",mtof(n+12),t,.002,.12,.04);break;}
+      INST.kalimba(A.sfx,mtof(n),t,.15);tone(A.sfx,"sine",mtof(n+12),t,.002,.12,.04);break;}
     case"f":{
       const c=Math.min(arg||1,6)-1,b=72+off+c*2;
-      [0,4,7,12,16].forEach((iv,i)=>{INST.marimba(A.sfx,mtof(b+iv),t+i*.055,.17);INST.bell(A.sfx,mtof(b+iv+12),t+i*.055,.035);});
-      sparkle(t+.28,4+c,b,.05);whoosh(t,.06);duck(.45,1.1);
+      [0,4,7,12,16].forEach((iv,i)=>{INST.marimba(A.sfx,mtof(b+iv),t+i*.05,.16);INST.bell(A.sfx,mtof(b+iv+12),t+i*.05,.035);});
+      sparkle(t+.25,4+c,b,.05);whoosh(t,.06);duck(.45,1.1);
       if(navigator.vibrate)navigator.vibrate(30);break;}
     case"e":{
       const o=ac.createOscillator(),g=ac.createGain();o.type="sine";
@@ -775,8 +804,8 @@ function play(k,arg){
       [0,7,12].forEach((iv,i)=>INST.kalimba(A.sfx,mtof(72+off+iv),t+i*.09,.12));break;}
     case"w":{
       duck(.15,4);const b=72+off;
-      [0,4,7,12,16,19,24].forEach((iv,i)=>INST.marimba(A.sfx,mtof(b+iv),t+i*.075,.16));
-      const tt=t+.6;
+      [0,4,7,12,16,19,24].forEach((iv,i)=>INST.marimba(A.sfx,mtof(b+iv),t+i*.07,.16));
+      const tt=t+.55;
       pad(A.sfx,[0,4,7,11,14].map(iv=>mtof(b-12+iv)),tt,1.6,.03,2600);
       [0,4,7,12].forEach(iv=>INST.bell(A.sfx,mtof(b+iv+12),tt,.05));
       sparkle(tt+.2,10,b,.045);break;}
@@ -1026,7 +1055,7 @@ function maskWord(w){
   return w.split("").map((ch,i)=>hide.has(i)?"_":ch).join(" ");
 }
 
-function buildBoardForLevel(targetLvl, allowHide){
+function buildBoardForLevel(targetLvl, allowHide, seedNum){
   let gSize=6,maxW=6,lbl="6x6 • FÁCIL",hideCount=0;
   if(targetLvl===0){gSize=6;maxW=6;lbl="6x6 • INICIAL";hideCount=0;}
   else if(targetLvl===1){gSize=7;maxW=7;lbl="7x7 • RETO";hideCount=1;}
@@ -1034,20 +1063,30 @@ function buildBoardForLevel(targetLvl, allowHide){
   else if(targetLvl<5){gSize=9;maxW=9;lbl="9x9 • DIFÍCIL";hideCount=3;}
   else{gSize=10;maxW=10;lbl="10x10 • MAESTRO";hideCount=4;}
 
-  const L=LVLS[targetLvl%LVLS.length];
-  const rawWords=L.w.map(cleanTxt).filter(w=>w.length<=gSize);
-  const ordered=targetLvl>=1?[...rawWords].reverse():rawWords;
-  const pool=ordered.slice(0,maxW);
+  let rng=Math.random;
+  if(typeof seedNum==="number"&&!isNaN(seedNum)){
+    let s=(Math.abs(Math.floor(seedNum))%2147483646)+1;
+    rng=()=>{s=(s*16807)%2147483647;return(s-1)/2147483646;};
+  }
 
+  const catIdx=typeof seedNum==="number"
+    ?(Math.abs(Math.floor(seedNum/7))+targetLvl)%LVLS.length
+    :(targetLvl+Math.floor(rng()*LVLS.length))%LVLS.length;
+  const L=LVLS[catIdx];
+  const rawWords=L.w.map(cleanTxt).filter(w=>w.length<=gSize);
+  const shuffled=[...rawWords].sort(()=>rng()-.5);
+  const pool=shuffled.slice(0,maxW);
+
+  const allDirs=[[-1,-1],[1,-1],[-1,1],[1,1],[0,-1],[-1,0],[0,1],[1,0]];
   const dirs=targetLvl===0
-    ?[[0,1],[1,0],[1,1],[-1,1],[0,-1],[-1,0]]
-    :[[-1,-1],[1,-1],[-1,1],[1,1],[0,-1],[-1,0],[0,1],[1,0]];
+    ?allDirs.slice().sort(()=>rng()-.5).slice(0,6)
+    :allDirs.slice().sort(()=>rng()-.5);
 
   function tryPut(bGrid,bPlaced,w,colObj){
     if(targetLvl>=1&&bPlaced.length>0){
       for(let a=0;a<90;a++){
-        const d=dirs[Math.floor(Math.random()*dirs.length)];
-        const r0=Math.floor(Math.random()*gSize),c0=Math.floor(Math.random()*gSize);
+        const d=dirs[Math.floor(rng()*dirs.length)];
+        const r0=Math.floor(rng()*gSize),c0=Math.floor(rng()*gSize);
         const r1=r0+d[0]*(w.length-1),c1=c0+d[1]*(w.length-1);
         if(r1<0||r1>=gSize||c1<0||c1>=gSize)continue;
         let ok=1,cross=0,cs=[];
@@ -1060,7 +1099,7 @@ function buildBoardForLevel(targetLvl, allowHide){
       }
     }
     for(let a=0;a<160;a++){
-      const d=dirs[Math.floor(Math.random()*dirs.length)],r0=Math.floor(Math.random()*gSize),c0=Math.floor(Math.random()*gSize),r1=r0+d[0]*(w.length-1),c1=c0+d[1]*(w.length-1);
+      const d=dirs[Math.floor(rng()*dirs.length)],r0=Math.floor(rng()*gSize),c0=Math.floor(rng()*gSize),r1=r0+d[0]*(w.length-1),c1=c0+d[1]*(w.length-1);
       if(r1<0||r1>=gSize||c1<0||c1>=gSize)continue;
       let ok=1,cs=[];
       for(let i=0;i<w.length;i++){const r=r0+d[0]*i,c=c0+d[1]*i;if(bGrid[r][c]&&bGrid[r][c]!==w[i]){ok=0;break;}cs.push({r,c});}
@@ -1078,8 +1117,9 @@ function buildBoardForLevel(targetLvl, allowHide){
   }
 
   const wChars=bestP.map(p=>p.w).join("");
-  const decoyPool=(wChars+wChars+"ABCDEFGHIJKLMNÑOPQRSTUVWXYZ").split("");
-  for(let r=0;r<gSize;r++)for(let c=0;c<gSize;c++)if(!bestG[r][c])bestG[r][c]=decoyPool[Math.floor(Math.random()*decoyPool.length)];
+  const alpha="ABCDEFGHIJKLMNÑOPQRSTUVWXYZ".split("");
+  const decoyPool=(wChars+alpha.join("")+alpha.slice().sort(()=>rng()-.5).join("")).split("");
+  for(let r=0;r<gSize;r++)for(let c=0;c<gSize;c++)if(!bestG[r][c])bestG[r][c]=decoyPool[Math.floor(rng()*decoyPool.length)];
 
   const sortedWords=bestP.map(p=>p.w).sort();
   const hSet=new Set();
@@ -1459,6 +1499,9 @@ function openModes(){
   openM("modeMod");
 }
 function setSoloMode(){
+  if(gameMode==="online"&&typeof window.__forfeitOnlineMatch==="function"){
+    window.__forfeitOnlineMatch("Saliste al modo Solo");
+  }
   if(typeof window.__leaveLudoRoom==="function")window.__leaveLudoRoom();
   closeM("modeMod");clearInterval(vi);clearInterval(ri);
   gameMode="solo";
@@ -1467,6 +1510,9 @@ function setSoloMode(){
   init(true);
 }
 function startBotMatch(diffLevel){
+  if(gameMode==="online"&&typeof window.__forfeitOnlineMatch==="function"){
+    window.__forfeitOnlineMatch("Saliste a jugar contra la CPU");
+  }
   if(typeof window.__leaveLudoRoom==="function")window.__leaveLudoRoom();
   closeM("modeMod");closeM("winMod");clearInterval(vi);clearInterval(ri);
   gameMode="cpu";
@@ -1575,6 +1621,9 @@ hideSplashNow();
   window.confirmExitApp=function(){
     if(exitMod)exitMod.classList.remove("on");
     try{
+      if(gameMode==="online"&&typeof window.__forfeitOnlineMatch==="function"){
+        window.__forfeitOnlineMatch("Abandonó la partida");
+      }
       if(typeof window.__leaveLudoRoom==="function")window.__leaveLudoRoom();
       if(db&&window.__jlMyId){
         db.collection("sala_online").doc(window.__jlMyId).delete().catch(()=>{});
@@ -1613,6 +1662,10 @@ hideSplashNow();
   const ROOM_COL="sala_online";
   const INV_COL="invitaciones_online";
   const LUDO_COL="partidas_ludo";
+  const MIN_BET=5;
+  const STALE_RIVAL_MS=9000;
+  const FORFEIT_TIMEOUT_MS=18000;
+
   const devId=localStorage.getItem("jl_dev_id")||(function(){const id=Math.random().toString(36).slice(2,10);localStorage.setItem("jl_dev_id",id);return id;})();
   const myId="jl_"+(user&&user.id?user.id:("dev_"+devId));
   window.__jlMyId=myId;
@@ -1620,8 +1673,10 @@ hideSplashNow();
   let myGender=localStorage.getItem("jl_gender")||"";
   let editGenderVal=myGender;
   let customSite=localStorage.getItem("jl_custom_site")||"";
-  let roomUnsub=null,invUnsub=null,ludoUnsub=null,beatTimer=null;
-  let onlinePlayers=[],pendingInvite=null,activeLudoCode="",appliedWords=new Set(),lastChatId="",worldOpen=false;
+  let roomUnsub=null,invUnsub=null,ludoUnsub=null,beatTimer=null,connWatchTimer=null;
+  let onlinePlayers=[],pendingInvite=null,activeLudoCode="",activeRoomData=null;
+  let appliedWords=new Set(),lastChatId="",worldOpen=false;
+  let selectedBet=MIN_BET,pendingInviteTarget=null,wagerLocked=false,payoutSettled=false,disconnectedSince=0;
 
   const COUNTRY_FLAGS={
     "peru":"🇵🇪","perú":"🇵🇪","mexico":"🇲🇽","méxico":"🇲🇽","colombia":"🇨🇴",
@@ -1807,13 +1862,105 @@ hideSplashNow();
     return "Error al conectar ("+(code||"red")+").";
   }
 
+  function updateBetSummaryUI(){
+    const amt=Math.max(MIN_BET,parseInt(selectedBet,10)||MIN_BET);
+    const sumEl=document.getElementById("betPoolSummary");
+    if(sumEl){
+      sumEl.textContent="Tu apuesta: "+amt+" 🪙 • Bote total a ganar: "+(amt*2)+" 🪙 (Saldo: "+coins+" 🪙)";
+    }
+    document.querySelectorAll(".bet-chip").forEach(ch=>{
+      ch.classList.toggle("on",parseInt(ch.dataset.bet,10)===amt);
+    });
+  }
+
+  window.selectBetPreset=function(val){
+    selectedBet=Math.max(MIN_BET,parseInt(val,10)||MIN_BET);
+    const inp=document.getElementById("customBetInp");
+    if(inp)inp.value=String(selectedBet);
+    const errEl=document.getElementById("betErrMsg");
+    if(errEl)errEl.textContent="";
+    updateBetSummaryUI();
+  };
+
+  window.syncCustomBetInput=function(){
+    const inp=document.getElementById("customBetInp");
+    const errEl=document.getElementById("betErrMsg");
+    const raw=parseInt(inp&&inp.value,10);
+    if(isNaN(raw)||raw<MIN_BET){
+      selectedBet=MIN_BET;
+      if(errEl)errEl.textContent="La apuesta mínima es de "+MIN_BET+" monedas.";
+    }else{
+      selectedBet=raw;
+      if(errEl)errEl.textContent="";
+    }
+    updateBetSummaryUI();
+  };
+
+  window.openBetForPlayer=function(target){
+    pendingInviteTarget=target;
+    const errEl=document.getElementById("betErrMsg");
+    if(errEl)errEl.textContent="";
+    if(coins<MIN_BET){
+      ludoErr("Necesitas al menos "+MIN_BET+" monedas para apostar en línea.");
+      return;
+    }
+    const defaultAmt=Math.min(coins,Math.max(MIN_BET,selectedBet));
+    selectedBet=defaultAmt;
+    const inp=document.getElementById("customBetInp");
+    if(inp)inp.value=String(defaultAmt);
+    const txt=document.getElementById("betTargetTxt");
+    if(txt){
+      txt.innerHTML="Retar a <b>"+(target.nombre||"Jugador")+"</b> • Mínimo <b>5 🪙</b>. Si ganas ganas el bote; si pierdes o abandonas pierdes tu apuesta.";
+    }
+    updateBetSummaryUI();
+    closeM("modeMod");
+    openM("betMod");
+  };
+
+  window.cancelBetModal=function(){
+    pendingInviteTarget=null;
+    closeM("betMod");
+  };
+
+  window.confirmBetAndInvite=async function(){
+    const inp=document.getElementById("customBetInp");
+    const errEl=document.getElementById("betErrMsg");
+    const amt=parseInt(inp&&inp.value,10);
+    if(isNaN(amt)||amt<MIN_BET){
+      if(errEl)errEl.textContent="La apuesta mínima es de "+MIN_BET+" monedas.";
+      return;
+    }
+    if(amt>coins){
+      if(errEl)errEl.textContent="No tienes suficientes monedas (tienes "+coins+" 🪙).";
+      return;
+    }
+    if(!pendingInviteTarget||!pendingInviteTarget.id){
+      if(errEl)errEl.textContent="Selecciona un jugador válido.";
+      return;
+    }
+    selectedBet=amt;
+    closeM("betMod");
+    await sendDirectInvite(pendingInviteTarget, amt);
+    pendingInviteTarget=null;
+  };
+
+  function getRivalLiveStatus(rivalId){
+    const now=Date.now();
+    const p=onlinePlayers.find(x=>x&&x.id===rivalId);
+    if(!p)return {online:false,lastSeen:0};
+    return {online:(now-(p.visto||0))<=STALE_RIVAL_MS,lastSeen:p.visto||0};
+  }
+
   function refreshScoreAndAdvantage(rivalLabel){
     const yScore=found.length;
     const rScore=cpuFound.length;
     const myIni=initLetter(myName());
-    const rivIni=initLetter(rivalLabel||document.getElementById("rn").textContent||"Rival");
+    const rivName=rivalLabel||document.getElementById("rn").textContent||"Rival";
+    const rivIni=initLetter(rivName);
+    const wager=activeRoomData&&activeRoomData.wager?activeRoomData.wager:0;
+
     document.getElementById("yn").textContent=myIni+" ("+myName()+")";
-    document.getElementById("rn").textContent=rivIni+" ("+(rivalLabel||document.getElementById("rn").textContent||"Rival")+")";
+    document.getElementById("rn").textContent=rivIni+" ("+rivName+")";
     document.getElementById("ys").textContent=yScore;
     document.getElementById("rs").textContent=rScore;
 
@@ -1821,9 +1968,34 @@ hideSplashNow();
     document.getElementById("yb").style.width=(yScore/t*50)+"%";
     document.getElementById("rb").style.width=(rScore/t*50)+"%";
 
-    const diff=yScore-rScore;
     const stEl=document.getElementById("vsStatus");
     const advEl=document.getElementById("vsAdv");
+
+    if(gameMode==="online"&&activeRoomData){
+      const rivalId=(activeRoomData.hostId===myId)?activeRoomData.guestId:activeRoomData.hostId;
+      const live=getRivalLiveStatus(rivalId);
+      if(!navigator.onLine){
+        stEl.textContent="⚠️ Sin conexión • Reconectando partida...";
+        stEl.style.color="#fbbf24";
+      }else if(!live.online){
+        const secLeft=disconnectedSince?Math.max(0,Math.ceil((FORFEIT_TIMEOUT_MS-(Date.now()-disconnectedSince))/1000)):Math.ceil(FORFEIT_TIMEOUT_MS/1000);
+        stEl.textContent="⚠️ Rival desconectado • Esperando reconexión ("+secLeft+"s)";
+        stEl.style.color="#fbbf24";
+      }else{
+        const diff=yScore-rScore;
+        if(diff>0){stEl.textContent="🟢 "+myIni+" gana "+yScore+" a "+rScore;stEl.style.color="#34d399";}
+        else if(diff<0){stEl.textContent="🔴 "+rivIni+" gana "+rScore+" a "+yScore;stEl.style.color="#fb7185";}
+        else{stEl.textContent="⚖️ Empate "+yScore+" - "+rScore;stEl.style.color="#fde047";}
+      }
+      if(advEl){
+        const diff=yScore-rScore;
+        const advTxt=diff>0?("Ventaja "+myIni+": +"+diff):(diff<0?("Ventaja "+rivIni+": +"+Math.abs(diff)):"Empate en palabras");
+        advEl.textContent=advTxt+(wager>0?(" • Apuesta: "+wager+" 🪙 (Bote "+(wager*2)+" 🪙)"):"");
+      }
+      return;
+    }
+
+    const diff=yScore-rScore;
     if(diff>0){
       stEl.textContent="🟢 "+myIni+" gana "+yScore+" a "+rScore;
       stEl.style.color="#34d399";
@@ -1846,496 +2018,52 @@ hideSplashNow();
     refreshScoreAndAdvantage();
   };
 
-  const prevEndRound=window.endRound;
-  window.endRound=function(won){
-    if(gameMode==="online"){
-      clearInterval(vi);clearInterval(ri);
-      const didWin=found.length>cpuFound.length;
-      const isTie=found.length===cpuFound.length;
-      setTimeout(()=>{
-        play("w");confetti(65);
-        const rewardCoins=didWin?50:(isTie?20:15);
-        coins+=rewardCoins;
-        wisdom+=didWin?5:2;
-        if(didWin)lvl++;
-        hud();
-
-        document.getElementById("winBanner").textContent=didWin?"¡GANASTE LA PARTIDA!":(isTie?"¡EMPATE!":"¡PARTIDA TERMINADA!");
-        document.getElementById("winSub").textContent="Tú: "+found.length+"  vs  Rival: "+cpuFound.length+" • +"+rewardCoins+" 🪙"+(didWin?" • Subiste a Nivel "+(lvl+1):"");
-        document.getElementById("wisScore").textContent=wisdom;
-        document.getElementById("wisTree").textContent=wisdom<25?"🌱":(wisdom<45?"🌿":(wisdom<70?"🌳":"🌸"));
-        const progDisp=chestProg===0?6:chestProg;
-        document.getElementById("giftFill").style.width=(progDisp/6*100)+"%";
-        document.getElementById("giftTxt").textContent="Nivel actual: "+(lvl+1)+" • Monedas ganadas: +"+rewardCoins+" 🪙";
-        openM("winMod");
-      },350);
-      return;
-    }
-    if(typeof prevEndRound==="function")prevEndRound(won);
-  };
-
-  window.toggleWorldFolder=function(){
-    worldOpen=!worldOpen;
-    const body=document.getElementById("worldFolderBody");
-    const arr=document.getElementById("worldFolderArrow");
-    if(body)body.classList.toggle("open",worldOpen);
-    if(arr)arr.textContent=worldOpen?"▲":"▼";
-  };
-
-  function buildPlayerCard(p, mySite, showProx){
-    const card=document.createElement("div");
-    card.className="online-card";
-
-    const flag=getCountryFlag(p.sitio);
-    const rank=proximityRank(p, mySite);
-    const genLabel=p.genero?(p.genero==="Hombre"?"♂️ Hombre":(p.genero==="Mujer"?"♀️ Mujer":p.genero)):"Género no indicado";
-    const proxTxt=showProx?proximityBadge(rank):"";
-
-    const info=document.createElement("div");
-    const b=document.createElement("b");
-    b.innerHTML='<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#22c55e;flex:0 0 auto"></span><span>'+(p.nombre||"Jugador")+'</span><span style="font-size:15px">'+flag+'</span>';
-
-    const sm=document.createElement("small");
-    sm.textContent=flag+" "+(p.sitio||"En línea")+" • "+genLabel+" • ⭐ Nv."+(p.nivel||1)+proxTxt;
-
-    info.appendChild(b);
-    info.appendChild(sm);
-
-    const btn=document.createElement("button");
-    btn.className="inv-mini";
-    btn.textContent="⚔️ Invitar";
-    btn.onclick=()=>sendDirectInvite(p);
-
-    card.appendChild(info);
-    card.appendChild(btn);
-    return card;
-  }
-
-  function renderOnlineList(){
-    const cntEl=document.getElementById("realOnlineCount");
-    const listEl=document.getElementById("onlinePlayersList");
-    const statusEl=document.getElementById("onlineStatusTxt");
-    if(!cntEl||!listEl)return;
-
-    if(!navigator.onLine){
-      cntEl.textContent="0";
-      if(statusEl)statusEl.textContent="Sin conexión • Juega Solo o reta a la CPU:";
-      listEl.innerHTML='<div class="sitem"><div><b>Sin conexión a internet</b><br><small>Conéctate para ver quién está en línea</small></div></div>';
-      return;
-    }
-
-    if(!CLOUD||!db){
-      cntEl.textContent="1";
-      const f=getCountryFlag(detectSite());
-      listEl.innerHTML='<div class="sitem"><div><b>'+myName()+' '+f+'</b><br><small>'+f+' '+detectSite()+' • Nivel '+(lvl+1)+'</small></div></div>';
-      return;
-    }
-
-    const active=onlinePlayers.filter(p=>p&&p.id);
-    cntEl.textContent=String(active.length);
-    const others=active.filter(p=>p.id!==myId);
-    const mySite=detectSite();
-
-    const sortedOthers=[...others].sort((a,b)=>{
-      const rA=proximityRank(a,mySite);
-      const rB=proximityRank(b,mySite);
-      if(rA!==rB)return rA-rB;
-      return (b.visto||0)-(a.visto||0);
-    });
-
-    const top5=sortedOthers.slice(0,5);
-
-    if(statusEl){
-      statusEl.textContent=others.length>0
-        ?"🟢 "+active.length+" en línea (mostrando top 5 cerca de ti):"
-        :"🟢 "+active.length+" en línea • Toca Invitar para conectar:";
-    }
-
-    listEl.innerHTML="";
-    if(!top5.length){
-      const myFlag=getCountryFlag(mySite);
-      const emptyCard=document.createElement("div");
-      emptyCard.className="sitem";
-      emptyCard.innerHTML='<div><b>'+myName()+' '+myFlag+'</b><br><small>'+myFlag+' '+mySite+' • Nivel '+(lvl+1)+'</small></div><button class="btag" style="background:#25d366" onclick="openInviteModal()">Invitar</button>';
-      listEl.appendChild(emptyCard);
-    }else{
-      top5.forEach(p=>listEl.appendChild(buildPlayerCard(p,mySite,false)));
-    }
-
-    const folder=document.createElement("div");
-    folder.className="world-folder";
-
-    const headBtn=document.createElement("button");
-    headBtn.type="button";
-    headBtn.className="world-head";
-    headBtn.onclick=window.toggleWorldFolder;
-    headBtn.innerHTML='<span>🌍 Conectados en el mundo ('+active.length+')</span><span id="worldFolderArrow">'+(worldOpen?"▲":"▼")+'</span>';
-
-    const subInfo=document.createElement("div");
-    subInfo.className="world-sub";
-    subInfo.textContent="Ordenados del más cercano al más lejano";
-
-    const body=document.createElement("div");
-    body.id="worldFolderBody";
-    body.className="world-body"+(worldOpen?" open":"");
-
-    if(!sortedOthers.length){
-      const onlyMe=document.createElement("div");
-      onlyMe.style.fontSize="11.5px";
-      onlyMe.style.color="#475569";
-      onlyMe.style.fontWeight="700";
-      onlyMe.textContent="Solo tú estás conectado ahora mismo ("+myName()+").";
-      body.appendChild(onlyMe);
-    }else{
-      sortedOthers.forEach(p=>body.appendChild(buildPlayerCard(p,mySite,true)));
-    }
-
-    folder.appendChild(headBtn);
-    folder.appendChild(subInfo);
-    folder.appendChild(body);
-    listEl.appendChild(folder);
-  }
-
-  function renderSharedBoard(bState, targetLvl){
-    G=bState.gSize;
-    placed=bState.placed;
-    grid=bState.grid;
-    hiddenWords=new Set();
-
-    const pct=(94 - Math.min(22, targetLvl*1.85)).toFixed(2);
-    document.getElementById("lt").textContent="⚔️ En línea • Nivel "+(targetLvl+1);
-    document.getElementById("subInfo").textContent="Mismo orden en ambos equipos • "+pct+"% resuelto";
-    document.getElementById("cn").textContent=bState.cat;
-    document.getElementById("df").textContent=bState.lbl;
-
-    const wl=document.getElementById("wl");wl.innerHTML="";
-    bState.sortedWords.forEach(w=>{
-      const s=document.createElement("span");
-      s.className="wi";
-      s.id="w-"+w;
-      s.textContent=w;
-      wl.appendChild(s);
-    });
-    drawGrid();setTimeout(rsz,50);
-  }
-
-  function subscribeLudoRoom(code){
-    if(ludoUnsub){ludoUnsub();ludoUnsub=null;}
-    if(!CLOUD||!db||!code)return;
-    activeLudoCode=code;
-    window.__ludoRoomCode=code;
-    appliedWords=new Set();
-    lastChatId="";
-
-    ludoUnsub=db.collection(LUDO_COL).doc(code).onSnapshot(snap=>{
-      if(!snap.exists)return;
-      const data=snap.data();
-      if(data.guestId&&data.guestId!==myId&&data.hostId===myId&&gameMode!=="online"){
-        startSyncedMatch(data, data.guestName||"Rival");
-        return;
-      }
-
-      if(data.lastChat&&data.lastChat.id&&data.lastChat.id!==lastChatId){
-        lastChatId=data.lastChat.id;
-        const cEl=document.getElementById("chatLast");
-        const senderIni=initLetter(data.lastChat.fromName||"Rival");
-        if(cEl)cEl.textContent="💬 "+senderIni+" ("+(data.lastChat.fromName||"Jugador")+"): "+data.lastChat.text;
-        if(data.lastChat.fromId!==myId)play("c");
-      }
-
-      if(gameMode!=="online")return;
-
-      const rivalName=(data.hostId===myId)?(data.guestName||"Rival"):(data.hostName||"Rival");
-      const list=Array.isArray(data.encontradas)?data.encontradas:[];
-      list.forEach(item=>{
-        if(!item||!item.palabra||appliedWords.has(item.palabra))return;
-        appliedWords.add(item.palabra);
-        if(item.porId===myId)return;
-
-        const m=placed.find(p=>p.w===item.palabra);
-        if(m&&!cpuFound.some(f=>f.w===m.w)){
-          cpuFound.push(m);
-          const we=document.getElementById("w-"+m.w);
-          if(we){
-            we.textContent=m.w+" • "+initLetter(item.porNombre||rivalName);
-            we.classList.remove("hid");
-            we.classList.add("cpu-ok");
-          }
-          hl();
-          refreshScoreAndAdvantage(rivalName);
-          play("cpu");
-          showPraise("⚡ "+initLetter(item.porNombre||rivalName)+" halló "+m.w,900);
-          checkAllDone();
-        }
-      });
-    },e=>ludoErr(explainErr(e)));
-  }
-
-  function startSyncedMatch(roomData, rivalName){
+  function settleOnlineOutcome(outcomeType, reasonText){
+    if(payoutSettled)return;
+    payoutSettled=true;
     clearInterval(vi);clearInterval(ri);
-    gameMode="online";
-    const matchLvl=typeof roomData.lvl==="number"?roomData.lvl:lvl;
-    lvl=matchLvl;
-    vt=roomData.timeLeft||75;
-    document.getElementById("modeBtn").textContent="⚔️ Online";
-    document.getElementById("vt").textContent="⏱️ "+vt+"s";
-    document.getElementById("vsb").classList.add("on");
 
-    found=[];cpuFound=[];hint=null;streak=0;
-    const bState=buildBoardForLevel(matchLvl,false);
-    renderSharedBoard(bState,matchLvl);
-    refreshScoreAndAdvantage(rivalName);
-    closeM("modeMod");
-    closeM("inviteReqMod");
-    showPraise("⚔️ ¡Conectados en partida!",1300);
+    const wager=(activeRoomData&&activeRoomData.wager)?activeRoomData.wager:0;
+    let deltaCoins=0;
+    let bannerTxt="¡PARTIDA TERMINADA!";
+    let subTxt="";
 
-    const existing=Array.isArray(roomData.encontradas)?roomData.encontradas:[];
-    existing.forEach(item=>{
-      if(!item||!item.palabra||appliedWords.has(item.palabra))return;
-      appliedWords.add(item.palabra);
-      const m=placed.find(p=>p.w===item.palabra);
-      if(m){
-        if(item.porId===myId)found.push(m);
-        else cpuFound.push(m);
-        const we=document.getElementById("w-"+m.w);
-        if(we){
-          we.textContent=item.porId===myId?m.w:(m.w+" • "+initLetter(item.porNombre||rivalName));
-          we.classList.remove("hid");
-          we.classList.add(item.porId===myId?"ok":"cpu-ok");
-        }
-      }
-    });
-    hl();refreshScoreAndAdvantage(rivalName);
-
-    vi=setInterval(()=>{
-      if(document.querySelector(".mod.on"))return;
-      vt--;
-      document.getElementById("vt").textContent="⏱️ "+vt+"s";
-      if(vt<=0)endRound(found.length>cpuFound.length);
-    },1000);
-  }
-
-  window.sendQuickChat=function(txt){
-    if(!activeLudoCode||!CLOUD||!db||!txt)return;
-    const msgObj={
-      id:myId+"_"+Date.now()+"_"+Math.random().toString(36).slice(2,6),
-      fromId:myId,
-      fromName:myName(),
-      text:txt,
-      t:Date.now()
-    };
-    db.collection(LUDO_COL).doc(activeLudoCode).set({lastChat:msgObj},{merge:true}).catch(()=>{});
-  };
-
-  window.sendRoomChat=function(){
-    const inp=document.getElementById("chatInp");
-    if(!inp)return;
-    const val=inp.value.trim();
-    if(!val)return;
-    inp.value="";
-    window.sendQuickChat(val);
-  };
-
-  window.__publishLudoWord=function(wordTxt){
-    if(gameMode!=="online"||!activeLudoCode||!CLOUD||!db)return;
-    appliedWords.add(wordTxt);
-    const ref=db.collection(LUDO_COL).doc(activeLudoCode);
-    db.runTransaction(async tx=>{
-      const doc=await tx.get(ref);
-      if(!doc.exists)return;
-      const cur=Array.isArray(doc.data().encontradas)?doc.data().encontradas:[];
-      if(cur.some(x=>x.palabra===wordTxt))return;
-      cur.push({palabra:wordTxt,porId:myId,porNombre:myName(),t:Date.now()});
-      tx.update(ref,{encontradas:cur});
-    }).catch(()=>{});
-  };
-
-  window.__nextLudoMatch=function(){
-    if(!activeLudoCode||!CLOUD||!db)return;
-    const fresh={
-      code:activeLudoCode,
-      lvl:lvl,
-      timeLeft:75,
-      encontradas:[],
-      actualizado:Date.now()
-    };
-    const rivLabel=document.getElementById("rn").textContent||"Rival";
-    db.collection(LUDO_COL).doc(activeLudoCode).set(fresh,{merge:true}).then(()=>{
-      startSyncedMatch({
-        code:activeLudoCode,
-        lvl:lvl,
-        timeLeft:75,
-        hostId:myId,
-        hostName:myName(),
-        guestName:rivLabel,
-        encontradas:[]
-      },rivLabel);
-    }).catch(()=>{});
-  };
-
-  window.__leaveLudoRoom=function(){
-    if(ludoUnsub){ludoUnsub();ludoUnsub=null;}
-    activeLudoCode="";
-    window.__ludoRoomCode="";
-  };
-
-  window.createLudoRoom=async function(forcedCode, silent){
-    ludoErr("");
-    if(!navigator.onLine){ludoErr("Sin conexión a internet.");return null;}
-    if(!CLOUD||!db){ludoErr("Firebase no inicializó en esta página.");return null;}
-    const code=(forcedCode||genShortCode()).toUpperCase();
-    try{
-      const docData={
-        code:code,
-        hostId:myId,
-        hostName:myName(),
-        hostSite:detectSite(),
-        guestId:"",
-        guestName:"",
-        lvl:lvl,
-        timeLeft:75,
-        encontradas:[],
-        estado:"esperando",
-        creado:Date.now()
-      };
-      await db.collection(LUDO_COL).doc(code).set(docData);
-      subscribeLudoRoom(code);
-      if(!silent){play("c");showPraise("⚔️ Sala lista",1000);}
-      return code;
-    }catch(e){
-      ludoErr(explainErr(e));
-      return null;
+    if(outcomeType==="win_forfeit"){
+      deltaCoins=wagerLocked?(wager*2):wager;
+      bannerTxt="¡GANASTE POR ABANDONO!";
+      subTxt=(reasonText||"Tu rival abandonó")+" • Ganaste el bote de +"+(wager*2)+" 🪙";
+    }else if(outcomeType==="lost_forfeit"){
+      deltaCoins=wagerLocked?0:-wager;
+      bannerTxt="¡ABANDONASTE!";
+      subTxt=(reasonText||"Saliste de la partida")+" • Perdiste tu apuesta de "+wager+" 🪙";
+    }else if(outcomeType==="win"){
+      deltaCoins=wagerLocked?(wager*2):wager;
+      bannerTxt="¡GANASTE LA PARTIDA!";
+      subTxt="Tú: "+found.length+" vs Rival: "+cpuFound.length+" • Ganaste +"+(wager*2)+" 🪙";
+    }else if(outcomeType==="tie"){
+      deltaCoins=wagerLocked?wager:0;
+      bannerTxt="¡EMPATE!";
+      subTxt="Tú: "+found.length+" vs Rival: "+cpuFound.length+" • Recuperaste tu apuesta de "+wager+" 🪙";
+    }else{
+      deltaCoins=wagerLocked?0:-wager;
+      bannerTxt="¡PERDISTE LA PARTIDA!";
+      subTxt="Tú: "+found.length+" vs Rival: "+cpuFound.length+" • Perdiste tu apuesta de "+wager+" 🪙";
     }
-  };
 
-  window.joinLudoRoomByCode=async function(rawCode){
-    ludoErr("");
-    const code=(rawCode||"").trim().toUpperCase();
-    if(!code||code.length<3){ludoErr("Código inválido.");return;}
-    if(!navigator.onLine){ludoErr("Sin conexión a internet.");return;}
-    if(!CLOUD||!db){ludoErr("Firebase no inicializó en esta página.");return;}
-    try{
-      const ref=db.collection(LUDO_COL).doc(code);
-      const snap=await ref.get();
-      if(!snap.exists){ludoErr("La invitación expiró o no existe.");return;}
-      const data=snap.data();
-      await ref.update({
-        guestId:myId,
-        guestName:myName(),
-        estado:"jugando"
-      });
-      subscribeLudoRoom(code);
-      startSyncedMatch({...data,guestId:myId,guestName:myName()},data.hostName||"Rival");
-    }catch(e){
-      ludoErr(explainErr(e));
+    wagerLocked=false;
+    coins=Math.max(0,coins+deltaCoins);
+    if(outcomeType==="win"||outcomeType==="win_forfeit"){
+      wisdom+=5;
+      lvl++;
+    }else if(outcomeType==="tie"){
+      wisdom+=2;
+    }else{
+      wisdom=Math.max(0,wisdom-1);
     }
-  };
+    hud();
 
-  window.sendDirectInvite=async function(target){
-    if(!target||!target.id||!CLOUD||!db)return;
-    const code=await window.createLudoRoom(null,true);
-    if(!code)return;
-    try{
-      await db.collection(INV_COL).add({
-        fromId:myId,
-        fromName:myName(),
-        fromSite:detectSite(),
-        fromLevel:lvl+1,
-        toId:target.id,
-        roomCode:code,
-        estado:"pendiente",
-        creado:Date.now()
-      });
-      closeM("modeMod");
-      showPraise("📨 Invitación enviada a "+(target.nombre||"jugador"),1400);
-    }catch(e){
-      ludoErr(explainErr(e));
-    }
-  };
-
-  window.acceptOnlineInvite=async function(){
-    if(!pendingInvite)return;
-    const inv=pendingInvite;
-    pendingInvite=null;
-    closeM("inviteReqMod");
-    if(CLOUD&&db&&inv.id){
-      db.collection(INV_COL).doc(inv.id).update({estado:"aceptada"}).catch(()=>{});
-    }
-    if(inv.roomCode){
-      await window.joinLudoRoomByCode(inv.roomCode);
-    }
-  };
-
-  window.declineOnlineInvite=function(){
-    if(pendingInvite&&CLOUD&&db&&pendingInvite.id){
-      db.collection(INV_COL).doc(pendingInvite.id).update({estado:"rechazada"}).catch(()=>{});
-    }
-    pendingInvite=null;
-    closeM("inviteReqMod");
-  };
-
-  async function heartbeat(){
-    if(!navigator.onLine||!CLOUD||!db)return;
-    try{
-      await db.collection(ROOM_COL).doc(myId).set({
-        id:myId,
-        nombre:myName(),
-        sitio:detectSite(),
-        genero:myGender,
-        nivel:lvl+1,
-        visto:Date.now()
-      },{merge:true});
-    }catch(e){
-      ludoErr(explainErr(e));
-    }
-  }
-
-  function startPresence(){
-    if(!CLOUD||!db){renderOnlineList();return;}
-    heartbeat();
-    clearInterval(beatTimer);
-    beatTimer=setInterval(heartbeat,10000);
-    if(!roomUnsub){
-      roomUnsub=db.collection(ROOM_COL).onSnapshot(qs=>{
-        const now=Date.now();
-        onlinePlayers=qs.docs.map(d=>d.data()).filter(p=>Math.abs(now-(p.visto||0))<180000);
-        ludoErr("");
-        renderOnlineList();
-      },e=>ludoErr(explainErr(e)));
-    }
-    if(!invUnsub){
-      invUnsub=db.collection(INV_COL).where("toId","==",myId).where("estado","==","pendiente").onSnapshot(qs=>{
-        qs.docChanges().forEach(ch=>{
-          if(ch.type==="added"){
-            const inv={id:ch.doc.id,...ch.doc.data()};
-            pendingInvite=inv;
-            document.getElementById("inviteReqText").innerHTML="<b>"+(inv.fromName||"Jugador")+"</b> ("+(inv.fromSite||"En línea")+" • Nivel "+(inv.fromLevel||1)+") te invita a jugar directo.";
-            openM("inviteReqMod");
-          }
-        });
-      },()=>{});
-    }
-  }
-
-  const prevOpenModes=window.openModes;
-  window.openModes=function(){
-    if(typeof prevOpenModes==="function")prevOpenModes();
-    ludoErr("");
-    startPresence();
-    renderOnlineList();
-  };
-
-  window.addEventListener("online",()=>{startPresence();renderOnlineList();});
-  window.addEventListener("offline",renderOnlineList);
-  window.addEventListener("beforeunload",()=>{
-    if(db&&myId)db.collection(ROOM_COL).doc(myId).delete().catch(()=>{});
-  });
-  document.addEventListener("visibilitychange",()=>{
-    if(!document.hidden){heartbeat();renderOnlineList();}
-  });
-  startPresence();
-  setTimeout(startPresence,1000);
-})();
-</script>
-</body>
-</html>
+    play("w");confetti(outcomeType.startsWith("win")?65:20);
+    document.getElementById("winBanner").textContent=bannerTxt;
+    document.getElementById("winSub").textContent=subTxt;
+    document.getElementById("wisScore").textContent=wisdom;
+    document.getElementBy
