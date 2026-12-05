@@ -107,7 +107,6 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 .gift-fill{height:100%;background:linear-gradient(90deg,#10b981,#34d399);transition:width .4s}
 
 .inp{width:100%;padding:11px 14px;border-radius:14px;border:2px solid #cbd5e1;font-size:14.5px;font-weight:700;color:#0f172a;margin-bottom:9px;outline:none;user-select:text;-webkit-user-select:text;touch-action:auto}
-.flbl{display:block;text-align:left;font-size:11.5px;font-weight:800;color:#334155;margin-bottom:4px}
 .sitem{background:#f8fafc;border:2px solid #e2e8f0;border-radius:14px;padding:9px 11px;display:flex;justify-content:space-between;align-items:center;text-align:left;margin-bottom:8px;font-size:12.5px}
 .btag{background:linear-gradient(#10b981,#059669);color:#fff;border:none;padding:7px 11px;border-radius:10px;font-weight:900;font-size:12px;cursor:pointer;white-space:nowrap}
 .pbtn{background:linear-gradient(#22c55e,#16a34a);color:#fff;border:none;padding:12px;font-size:15px;font-weight:900;border-radius:16px;width:100%;margin-bottom:8px;box-shadow:0 4px 0 #15803d;cursor:pointer}
@@ -300,7 +299,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
   <button class="gbtn" onclick="closeM('winMod');watchAd();nextLvl()">🎬 Ver Anuncio y Duplicar (+50 🪙)</button>
 </div></div>
 
-<!-- Perfil y Cuenta (Firebase: correo + clave, Google, Facebook + Editar perfil) -->
+<!-- Perfil y Cuenta (Firebase: correo + clave, Google, Facebook) -->
 <div class="mod" id="authMod"><div class="mbox">
   <h2 id="authTitle">👤 Guarda tu Progreso</h2>
   <p id="authSub">Crea tu cuenta para no perder tus niveles, Sabiduría ni monedas, aunque cambies de celular.</p>
@@ -312,30 +311,8 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
       <div><b id="stCoins">225</b><span>Monedas</span></div>
     </div>
     <p id="providerBadge" style="font-size:12px;color:#1877f2;font-weight:800">✅ Conectado</p>
-    <p id="profileSummary" style="font-size:12px;color:#334155;font-weight:700;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:12px;padding:8px"></p>
-    <button class="pbtn" style="background:linear-gradient(#0284c7,#0369a1);box-shadow:0 4px 0 #075985" onclick="openEditProfile()">✏️ Editar perfil</button>
     <button class="pbtn" id="adminBtn" style="display:none;background:linear-gradient(#f59e0b,#d97706);box-shadow:0 4px 0 #92400e" onclick="openAdmin()">🛠️ Aprobar pagos <span id="adminCount"></span></button>
     <button class="gbtn" onclick="logoutUser()">Cerrar Sesión</button>
-  </div>
-
-  <div id="editProfilePanel" style="display:none">
-    <label class="flbl" for="editNick">Tu apodo</label>
-    <input class="inp" id="editNick" type="text" placeholder="Tu apodo" maxlength="16">
-
-    <label class="flbl" for="editSite">País • Ciudad (por defecto según tu ubicación)</label>
-    <input class="inp" id="editSite" type="text" placeholder="Ej. Perú • Lima" maxlength="36">
-
-    <label class="flbl">Género</label>
-    <div class="gen-row">
-      <button type="button" class="gen-btn on" id="editGenNone" onclick="setEditGender('')">Sin especificar</button>
-      <button type="button" class="gen-btn" id="editGenM" onclick="setEditGender('Hombre')">♂️ Hombre</button>
-      <button type="button" class="gen-btn" id="editGenF" onclick="setEditGender('Mujer')">♀️ Mujer</button>
-    </div>
-
-    <div class="amsg" id="editProfileMsg"></div>
-    <button class="pbtn" onclick="saveProfileChanges()">💾 Guardar cambios del perfil</button>
-    <button class="gbtn" onclick="useAutoLocationInEditor()">📍 Usar país actual automático</button>
-    <button class="sbtn" onclick="backToAccountPanel()">Volver</button>
   </div>
 
   <div id="loginPanel">
@@ -372,7 +349,6 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
     </div>
     <div class="amsg" id="authMsg"></div>
     <button class="pbtn" id="authGo" onclick="emailAuth()">💾 Crear cuenta y guardar</button>
-    <button class="gbtn" style="background:#e0f2fe;border-color:#7dd3fc;color:#0369a1" onclick="openEditProfile()">✏️ Editar apodo / ubicación / género</button>
     <button class="sbtn" id="forgotBtn" style="display:none" onclick="forgotPass()">¿Olvidaste tu clave?</button>
   </div>
 
@@ -888,28 +864,14 @@ function setAuthTab(t){
   document.getElementById("authGo").textContent=t==="reg"?"💾 Crear cuenta y guardar":"🔓 Entrar a mi cuenta";
   authMsg("");
 }
-function backToAccountPanel(){
-  document.getElementById("editProfilePanel").style.display="none";
-  if(user&&user.name){
-    document.getElementById("loggedPanel").style.display="block";
-    document.getElementById("loginPanel").style.display="none";
-  }else{
-    document.getElementById("loggedPanel").style.display="none";
-    document.getElementById("loginPanel").style.display="block";
-  }
-}
 function openAuth(){
   audio();authMsg("");
-  document.getElementById("editProfilePanel").style.display="none";
   if(user&&user.name){
     document.getElementById("authTitle").textContent=(user.provider==="Facebook"?"📘 ":user.provider==="Google"?"🟢 ":"👤 ")+user.name;
     document.getElementById("authSub").textContent=(navigator.onLine&&user.email)?user.email:(user.cloud?"Cuenta vinculada":"Progreso guardado en este equipo");
     document.getElementById("stLvl").textContent=lvl+1;
     document.getElementById("stWis").textContent=wisdom;
     document.getElementById("stCoins").textContent=coins;
-    const curSite=typeof window.getActiveSite==="function"?window.getActiveSite():"Perú • Lima";
-    const curGen=localStorage.getItem("jl_gender")||"Género no indicado";
-    document.getElementById("profileSummary").textContent="Apodo: "+user.name+" • Ubicación: "+curSite+" • "+curGen;
     document.getElementById("providerBadge").textContent=user.cloud
       ?(user.provider==="Correo"?"✅ Progreso guardado en la nube":"✅ Conectado con "+user.provider)
       :"📱 Progreso guardado solo en este celular";
@@ -1618,8 +1580,6 @@ hideSplashNow();
   window.__jlMyId=myId;
 
   let myGender=localStorage.getItem("jl_gender")||"";
-  let editGenderVal=myGender;
-  let customSite=localStorage.getItem("jl_custom_site")||"";
   let roomUnsub=null,invUnsub=null,ludoUnsub=null,beatTimer=null;
   let onlinePlayers=[],pendingInvite=null,activeLudoCode="",appliedWords=new Set(),lastChatId="",worldOpen=false;
 
@@ -1658,11 +1618,11 @@ hideSplashNow();
   function proximityRank(player, mySite){
     const pSite=normTxt(player.sitio);
     const mSite=normTxt(mySite);
-    if(mSite&&pSite===mSite)return 0;
+    if(mSite&&pSite===mSite)return 0; // Más cercano (misma ciudad/zona)
     const pCountry=normTxt((player.sitio||"").split("•")[0]);
     const mCountry=normTxt((mySite||"").split("•")[0]);
-    if(mCountry&&pCountry&&pCountry===mCountry)return 1;
-    return 2;
+    if(mCountry&&pCountry&&pCountry===mCountry)return 1; // Cercano (mismo país)
+    return 2; // Más lejano (otro país o ubicación distinta)
   }
 
   function proximityBadge(rank){
@@ -1670,26 +1630,6 @@ hideSplashNow();
     if(rank===1)return " • 🏠 Mismo país";
     return " • ✈️ Otro lugar";
   }
-
-  function autoDetectSite(){
-    try{
-      const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";
-      if(tz.includes("Lima"))return "Perú • Lima";
-      if(tz.includes("Bogota"))return "Colombia • Bogotá";
-      if(tz.includes("Mexico"))return "México • CDMX";
-      if(tz.includes("Buenos_Aires")||tz.includes("Argentina"))return "Argentina • Buenos Aires";
-      if(tz.includes("Santiago"))return "Chile • Santiago";
-      if(tz.includes("Madrid"))return "España • Madrid";
-      if(tz.includes("New_York"))return "Estados Unidos • Nueva York";
-      if(tz.includes("Los_Angeles"))return "Estados Unidos • Los Ángeles";
-      return tz.split("/").pop().replace(/_/g," ")||"Perú • Lima";
-    }catch(e){return "Perú • Lima";}
-  }
-
-  function detectSite(){
-    return (customSite&&customSite.trim())?customSite.trim():autoDetectSite();
-  }
-  window.getActiveSite=detectSite;
 
   window.setGenderPref=function(g){
     myGender=g||"";
@@ -1702,81 +1642,18 @@ hideSplashNow();
   };
   window.setGenderPref(myGender);
 
-  window.setEditGender=function(g){
-    editGenderVal=g||"";
-    const n=document.getElementById("editGenNone"),m=document.getElementById("editGenM"),f=document.getElementById("editGenF");
-    if(n)n.classList.toggle("on",editGenderVal==="");
-    if(m)m.classList.toggle("on",editGenderVal==="Hombre");
-    if(f)f.classList.toggle("on",editGenderVal==="Mujer");
-  };
-
-  window.openEditProfile=function(){
-    document.getElementById("loggedPanel").style.display="none";
-    document.getElementById("loginPanel").style.display="none";
-    document.getElementById("editProfilePanel").style.display="block";
-    document.getElementById("editProfileMsg").textContent="";
-    document.getElementById("editNick").value=(user&&user.name)?user.name:myName();
-    document.getElementById("editSite").value=detectSite();
-    window.setEditGender(localStorage.getItem("jl_gender")||"");
-    openM("authMod");
-  };
-
-  window.useAutoLocationInEditor=function(){
-    const autoS=autoDetectSite();
-    document.getElementById("editSite").value=autoS;
-    const msg=document.getElementById("editProfileMsg");
-    msg.style.color="#059669";
-    msg.textContent="Ubicación automática detectada: "+autoS;
-  };
-
-  window.saveProfileChanges=async function(){
-    const nick=document.getElementById("editNick").value.trim();
-    const siteVal=document.getElementById("editSite").value.trim()||autoDetectSite();
-    const msg=document.getElementById("editProfileMsg");
-    if(!nick){
-      msg.style.color="#dc2626";
-      msg.textContent="Escribe un apodo válido.";
-      return;
-    }
-
-    customSite=(siteVal===autoDetectSite())?"":siteVal;
-    if(customSite)localStorage.setItem("jl_custom_site",customSite);
-    else localStorage.removeItem("jl_custom_site");
-
-    window.setGenderPref(editGenderVal);
-
-    if(user){
-      user.name=nick;
-      localStorage.setItem("jl_user",JSON.stringify(user));
-    }else{
-      user={id:"dev_"+devId,name:nick,email:"",provider:"Local",cloud:0};
-      localStorage.setItem("jl_user",JSON.stringify(user));
-    }
-
-    if(typeof updateUserBtn==="function")updateUserBtn();
-    if(typeof saveProgress==="function")saveProgress();
-
-    if(CLOUD&&auth&&auth.currentUser){
-      try{await auth.currentUser.updateProfile({displayName:nick});}catch(e){}
-      try{
-        await db.collection("jugadores").doc(auth.currentUser.uid).set({
-          nombre:nick,
-          sitio:detectSite(),
-          genero:myGender,
-          actualizado:Date.now()
-        },{merge:true});
-      }catch(e){}
-    }
-
-    await heartbeat();
-    renderOnlineList();
-    msg.style.color="#059669";
-    msg.textContent="✅ Perfil guardado.";
-    setTimeout(()=>{
-      closeM("authMod");
-      showPraise("✅ PERFIL ACTUALIZADO",1200);
-    },350);
-  };
+  function detectSite(){
+    try{
+      const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";
+      if(tz.includes("Lima"))return "Perú • Lima";
+      if(tz.includes("Bogota"))return "Colombia • Bogotá";
+      if(tz.includes("Mexico"))return "México • CDMX";
+      if(tz.includes("Buenos_Aires")||tz.includes("Argentina"))return "Argentina • Buenos Aires";
+      if(tz.includes("Santiago"))return "Chile • Santiago";
+      if(tz.includes("Madrid"))return "España • Madrid";
+      return tz.split("/").pop().replace(/_/g," ")||"En línea";
+    }catch(e){return "Perú • Lima";}
+  }
 
   function myName(){
     return (user&&user.name)?user.name:("Jugador_"+myId.slice(-4));
@@ -1936,6 +1813,7 @@ hideSplashNow();
     const others=active.filter(p=>p.id!==myId);
     const mySite=detectSite();
 
+    // Ordenados estrictamente desde el más cercano al más lejano
     const sortedOthers=[...others].sort((a,b)=>{
       const rA=proximityRank(a,mySite);
       const rB=proximityRank(b,mySite);
@@ -1962,6 +1840,7 @@ hideSplashNow();
       top5.forEach(p=>listEl.appendChild(buildPlayerCard(p,mySite,false)));
     }
 
+    // Subcarpeta desplegable con TODOS los conectados de más cercano a más lejano
     const folder=document.createElement("div");
     folder.className="world-folder";
 
@@ -2285,9 +2164,7 @@ hideSplashNow();
         nivel:lvl+1,
         visto:Date.now()
       },{merge:true});
-    }catch(e){
-      ludoErr(explainErr(e));
-    }
+    }catch(e){}
   }
 
   function startPresence(){
@@ -2298,8 +2175,7 @@ hideSplashNow();
     if(!roomUnsub){
       roomUnsub=db.collection(ROOM_COL).onSnapshot(qs=>{
         const now=Date.now();
-        onlinePlayers=qs.docs.map(d=>d.data()).filter(p=>Math.abs(now-(p.visto||0))<180000);
-        ludoErr("");
+        onlinePlayers=qs.docs.map(d=>d.data()).filter(p=>Math.abs(now-(p.visto||0))<120000);
         renderOnlineList();
       },e=>ludoErr(explainErr(e)));
     }
