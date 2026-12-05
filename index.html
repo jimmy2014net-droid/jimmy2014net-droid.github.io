@@ -15,6 +15,7 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:space
 body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle at 20% 15%,rgba(255,255,255,.14),transparent 45%),radial-gradient(circle at 80% 85%,rgba(251,191,36,.14),transparent 50%);pointer-events:none;z-index:0}
 #cf{position:fixed;inset:0;pointer-events:none;z-index:55}
 
+/* Pantalla de bienvenida Service Criskat S.A */
 .splash{position:fixed;inset:0;z-index:99;background:radial-gradient(circle at top,#059669,#1e1b4b 70%,#0f172a);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .45s ease,visibility .45s ease}
 .splash.hide{opacity:0;visibility:hidden;pointer-events:none}
 .splash-icon{width:92px;height:92px;border-radius:24px;border:4px solid #fde047;box-shadow:0 10px 25px rgba(0,0,0,.4);margin-bottom:14px;animation:popIn .6s ease}
@@ -22,12 +23,14 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 .splash .brand{background:rgba(255,255,255,.14);border:2px solid #6ee7b7;padding:8px 18px;border-radius:20px;font-size:14px;font-weight:900;color:#fde047;letter-spacing:.5px;margin-top:8px}
 @keyframes popIn{0%{transform:scale(.5);opacity:0}80%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
 
+/* Cinta de elogio estilo Sopa de Letras */
 .praise-banner{position:fixed;top:43%;left:50%;transform:translate(-50%,-50%) scale(.4);z-index:50;pointer-events:none;opacity:0;transition:all .28s cubic-bezier(.17,.89,.32,1.28);width:92%;max-width:390px;text-align:center}
 .praise-banner.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .praise-ribbon{background:linear-gradient(90deg,transparent,#ec4899 15%,#f43f5e 50%,#ec4899 85%,transparent);padding:10px 24px;color:#fff;font-size:20px;font-weight:900;letter-spacing:1px;text-shadow:0 2px 4px rgba(0,0,0,.45);border-top:2px solid #fbcfe8;border-bottom:2px solid #fbcfe8;position:relative}
 .praise-ribbon::before{content:'🌸✨';position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:16px}
 .praise-ribbon::after{content:'✨🌺';position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:16px}
 
+/* Barra superior */
 .top{position:relative;z-index:2;width:94%;max-width:430px;display:flex;justify-content:space-between;align-items:center}
 .row{display:flex;align-items:center;gap:5px}
 .cbtn{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:rgba(15,23,42,.45);color:#fff;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
@@ -40,6 +43,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 .modeb{background:linear-gradient(#10b981,#059669);border:2px solid #a7f3d0;color:#fff;padding:5px 9px;border-radius:15px;font-size:11px;font-weight:900;box-shadow:0 3px 0 #065f46;cursor:pointer}
 .shopb{background:rgba(15,23,42,.5);border:1.5px solid #fde047;color:#fff;padding:5px 9px;border-radius:16px;font-weight:900;font-size:12px;cursor:pointer}
 
+/* Marcador en tiempo real contra CPU / En línea */
 .vsbar{position:relative;z-index:2;display:none;width:92%;max-width:420px;background:rgba(15,23,42,.88);border-radius:14px;padding:6px 12px;border:1.5px solid #38bdf8;font-size:12px;font-weight:800}
 .vsbar.on{display:block}
 .vs-status{text-align:center;font-size:10.5px;margin-top:3px;font-weight:900}
@@ -53,17 +57,20 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 .q-chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
 .q-chip{background:rgba(56,189,248,.22);color:#e0f2fe;border:1px solid rgba(125,211,252,.4);border-radius:8px;padding:2px 6px;font-size:10px;font-weight:800;cursor:pointer}
 
+/* Píldora flotante de letra actual al deslizar */
 .sel-pill{position:relative;z-index:2;min-height:22px;display:flex;align-items:center;justify-content:center}
 .sel-pill span{background:#0284c7;color:#fff;padding:2px 14px;border-radius:12px;font-size:13px;font-weight:900;letter-spacing:1.5px;box-shadow:0 3px 8px rgba(0,0,0,.3);border:1.5px solid #bae6fd}
 
+/* Tarjeta de categoría y palabras */
 .card{position:relative;z-index:2;width:92%;max-width:420px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.3)}
 .cat{background:linear-gradient(90deg,#10b981,#059669);padding:6px 14px;font-weight:900;font-size:12.5px;letter-spacing:.8px;display:flex;justify-content:space-between;align-items:center;color:#fff}
-.wlist{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 11px;padding:9px 12px;background:#fff;min-height:36px}
+.wlist{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 11px;padding:9px 12px;background:#fff}
 .wi{font-size:13px;font-weight:900;color:#1e293b;letter-spacing:.6px;transition:.25s}
 .wi.hid{color:#7c3aed;background:#f3e8ff;padding:1px 7px;border-radius:8px;border:1px dashed #c084fc}
 .wi.ok{color:#cbd5e1;text-decoration:line-through;background:transparent;border:none}
 .wi.cpu-ok{color:#f43f5e;background:#ffe4e6;padding:1px 7px;border-radius:8px;text-decoration:line-through;font-size:12px}
 
+/* Tablero blanco limpio */
 .bw{position:relative;z-index:2;width:min(91vw,48dvh,395px);height:min(91vw,48dvh,395px);background:#fff;border-radius:22px;padding:8px;box-shadow:0 10px 28px rgba(0,0,0,.35)}
 .bw.shk{animation:shk .3s}
 @keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
@@ -74,18 +81,21 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 .cell.hnt{background:#fde047;color:#713f12;animation:pls .8s infinite}
 @keyframes pls{50%{transform:scale(1.1)}}
 
+/* Botonera inferior */
 .bot{position:relative;z-index:2;width:92%;max-width:420px;display:flex;justify-content:space-between;align-items:center}
 .adb{background:linear-gradient(#9333ea,#7e22ce);border:1.5px solid #e9d5ff;color:#fff;padding:8px 13px;border-radius:16px;font-size:12px;font-weight:900;box-shadow:0 3px 0 #581c87;cursor:pointer}
 .bst{position:relative;width:46px;height:46px;border-radius:50%;border:2px solid #fff;background:linear-gradient(#10b981,#059669);color:#fff;font-size:19px;box-shadow:0 4px 10px rgba(0,0,0,.3);cursor:pointer}
 .bst.w{background:linear-gradient(#0ea5e9,#0284c7)}
 .bdg{position:absolute;top:-5px;right:-5px;background:#ef4444;color:#fff;font-size:10px;font-weight:900;padding:1px 6px;border-radius:10px;border:1.5px solid #fff}
 
+/* Modales */
 .mod{position:fixed;inset:0;background:rgba(15,23,42,.88);display:none;align-items:center;justify-content:center;z-index:45;padding:16px;backdrop-filter:blur(4px)}
 .mod.on{display:flex}
 .mbox{background:#fff;border:3px solid #10b981;color:#0f172a;width:100%;max-width:365px;border-radius:26px;padding:18px 16px;text-align:center;box-shadow:0 15px 35px rgba(0,0,0,.4);max-height:92dvh;overflow-y:auto}
 .mbox h2{margin:0 0 6px;color:#059669;font-size:21px;font-weight:900}
 .mbox p{margin:0 0 12px;color:#475569;font-size:13px;font-weight:600}
 
+/* Círculo de Sabiduría */
 .wisdom-wrap{margin:10px auto 14px;display:flex;flex-direction:column;align-items:center}
 .wisdom-circle{width:116px;height:116px;border-radius:50%;border:4px solid #fbbf24;background:linear-gradient(180deg,#bae6fd 0%,#fef08a 55%,#4ade80 56%,#15803d 100%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.25);position:relative}
 .wisdom-tree{font-size:44px;margin-bottom:26px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.2))}
@@ -126,6 +136,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 .amsg{min-height:16px;font-size:12.5px;font-weight:800;margin-bottom:6px}
 .pbtn:disabled{opacity:.6}
 
+/* Jugadores en línea, subcarpeta mundial y género */
 .online-card{background:#f8fafc;border:1.5px solid #bbf7d0;border-radius:14px;padding:9px 11px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;text-align:left;gap:8px}
 .online-card b{display:flex;align-items:center;gap:6px;font-size:13.5px;color:#0f172a}
 .online-card small{display:block;font-size:11.5px;color:#475569;font-weight:600;margin-top:2px}
@@ -138,10 +149,8 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 .gen-row{display:flex;gap:6px;margin-bottom:9px}
 .gen-btn{flex:1;padding:8px;border-radius:12px;border:2px solid #cbd5e1;background:#f8fafc;color:#1e293b;font-size:12px;font-weight:800;cursor:pointer}
 .gen-btn.on{border-color:#0284c7;background:#e0f2fe;color:#0369a1}
-.bet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
-.bet-chip{padding:8px 6px;border-radius:12px;border:2px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:12px;font-weight:900;cursor:pointer}
-.bet-chip.on{border-color:#f59e0b;background:#fef3c7;color:#92400e}
 
+/* Aviso rojo flotante sin Internet */
 #offline-banner{display:none;position:fixed;bottom:68px;left:50%;transform:translateX(-50%);background:#d93025;color:#fff;padding:9px 16px;border-radius:22px;font-family:system-ui,-apple-system,sans-serif;font-size:12.5px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.4);border:1.5px solid #fecaca;z-index:95;text-align:center;max-width:92%;pointer-events:none}
 </style>
 </head>
@@ -171,6 +180,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
   </div>
 </div>
 
+<!-- Marcador en tiempo real contra CPU / En línea -->
 <div class="vsbar" id="vsb">
   <div style="display:flex;justify-content:space-between;align-items:center">
     <span>🧑 <span id="yn">Tú</span>: <b id="ys" style="color:#34d399">0</b></span>
@@ -218,6 +228,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
   </div>
 </div>
 
+<!-- Modal Selector de Modo, Cercanos, Subcarpeta Mundial y CPU -->
 <div class="mod" id="modeMod"><div class="mbox">
   <h2>🎮 Modo de Juego</h2>
   <p id="onlineStatusTxt">Juega solo, invita directo o reta a la CPU:</p>
@@ -227,6 +238,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
     <button class="btag" onclick="setSoloMode()">Jugar</button>
   </div>
 
+  <!-- Jugadores activos en línea (top 5 cercanos + subcarpeta mundial) -->
   <div style="text-align:left;font-size:12px;font-weight:900;color:#0f172a;margin:8px 0 6px">🌐 Jugadores en línea (<span id="realOnlineCount">0</span> conectados):</div>
   <div id="onlinePlayersList">
     <div class="sitem">
@@ -236,6 +248,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
   </div>
   <div id="ludoErrMsg" style="font-size:11.5px;font-weight:800;color:#dc2626;margin-top:4px;min-height:14px"></div>
 
+  <!-- 5 Niveles de CPU -->
   <div style="text-align:left;font-size:12px;font-weight:900;color:#1e293b;margin:8px 0 6px">🤖 Retar a la CPU (se marca en vivo):</div>
   <div class="sitem"><div><b>🟢 CPU Fácil</b><br><small>Ritmo tranquilo • Ideal para empezar</small></div><button class="btag" style="background:#16a34a" onclick="startBotMatch(1)">Retar</button></div>
   <div class="sitem"><div><b>🔵 CPU Normal</b><br><small>Velocidad media • Reto equilibrado</small></div><button class="btag" style="background:#0284c7" onclick="startBotMatch(2)">Retar</button></div>
@@ -246,40 +259,15 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
   <button class="sbtn" onclick="closeM('modeMod')">Cerrar</button>
 </div></div>
 
-<div class="mod" id="betMod"><div class="mbox" style="border-color:#f59e0b">
-  <h2 style="color:#d97706">🪙 Apuesta de Monedas</h2>
-  <p id="betTargetTxt">Mínimo 5 🪙 • Quien gana se lleva el bote y quien pierde o abandona pierde su apuesta.</p>
-
-  <div class="bet-grid">
-    <button type="button" class="bet-chip on" data-bet="5" onclick="selectBetPreset(5)">5 🪙 (Mín)</button>
-    <button type="button" class="bet-chip" data-bet="15" onclick="selectBetPreset(15)">15 🪙</button>
-    <button type="button" class="bet-chip" data-bet="30" onclick="selectBetPreset(30)">30 🪙</button>
-    <button type="button" class="bet-chip" data-bet="60" onclick="selectBetPreset(60)">60 🪙</button>
-    <button type="button" class="bet-chip" data-bet="100" onclick="selectBetPreset(100)">100 🪙</button>
-    <button type="button" class="bet-chip" data-bet="150" onclick="selectBetPreset(150)">150 🪙</button>
-  </div>
-
-  <label class="flbl" for="customBetInp">O escribe tu apuesta (mínimo 5 🪙):</label>
-  <input class="inp" id="customBetInp" type="number" min="5" step="1" value="5" oninput="syncCustomBetInput()">
-
-  <div id="betPoolSummary" style="background:#fffbeb;border:1.5px solid #fde68a;border-radius:12px;padding:8px;font-size:12px;font-weight:800;color:#92400e;margin-bottom:8px">
-    Tu apuesta: 5 🪙 • Bote total a ganar: 10 🪙
-  </div>
-  <div class="amsg" id="betErrMsg"></div>
-
-  <button class="pbtn" id="confirmBetBtn" onclick="confirmBetAndInvite()">⚔️ Apostar y enviar invitación</button>
-  <button class="sbtn" onclick="cancelBetModal()">Cancelar</button>
-</div></div>
-
+<!-- Modal Invitación Directa Recibida -->
 <div class="mod" id="inviteReqMod"><div class="mbox" style="border-color:#0284c7">
   <h2 style="color:#0284c7">⚔️ ¡Invitación a Jugar!</h2>
   <p id="inviteReqText">Un jugador en línea te invita a una partida.</p>
-  <p id="inviteBetInfo" style="background:#fef3c7;border:1.5px solid #f59e0b;border-radius:12px;padding:8px;color:#92400e;font-weight:900"></p>
-  <div class="amsg" id="inviteReqErr"></div>
-  <button class="pbtn" onclick="acceptOnlineInvite()">✅ Aceptar apuesta y jugar</button>
-  <button class="gbtn" onclick="declineOnlineInvite()">❌ Rechazar</button>
+  <button class="pbtn" onclick="acceptOnlineInvite()">✅ Unirme al juego en línea</button>
+  <button class="gbtn" onclick="declineOnlineInvite()">❌ Ahora no</button>
 </div></div>
 
+<!-- Modal Invitar por WhatsApp: Play Store o Descarga Directa APK -->
 <div class="mod" id="invMod"><div class="mbox">
   <h2>📲 Invitar por WhatsApp</h2>
   <p>Elige cómo quieres invitar a tu amigo a descargar <b>Juego de Letras</b>:</p>
@@ -290,6 +278,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
   <button class="sbtn" onclick="closeM('invMod')">Volver</button>
 </div></div>
 
+<!-- Pantalla de Victoria / Resultado con Sabiduría -->
 <div class="mod" id="winMod"><div class="mbox" style="border-color:#fbbf24">
   <div class="praise-ribbon" style="margin:-10px -18px 10px;font-size:19px" id="winBanner">¡BRILLANTE!</div>
   <p id="winSub" style="margin-bottom:4px;font-weight:800;color:#059669">Resuelto por 88.09% jugadores</p>
@@ -311,6 +300,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
   <button class="gbtn" onclick="closeM('winMod');watchAd();nextLvl()">🎬 Ver Anuncio y Duplicar (+50 🪙)</button>
 </div></div>
 
+<!-- Perfil y Cuenta (Firebase: correo + clave, Google, Facebook + Editar perfil) -->
 <div class="mod" id="authMod"><div class="mbox">
   <h2 id="authTitle">👤 Guarda tu Progreso</h2>
   <p id="authSub">Crea tu cuenta para no perder tus niveles, Sabiduría ni monedas, aunque cambies de celular.</p>
@@ -389,6 +379,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
   <button class="sbtn" onclick="closeM('authMod')">Cerrar</button>
 </div></div>
 
+<!-- Tienda con Yape, Google Play Store y Anuncios Gratis -->
 <div class="mod" id="shMod"><div class="mbox">
   <h2>🛒 Tienda de Monedas</h2>
   <p>Mira anuncios gratis o recarga con Yape / Google Play Store.</p>
@@ -427,6 +418,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
   <button class="sbtn" onclick="closeM('shMod')">Cerrar</button>
 </div></div>
 
+<!-- Selector de Pago: Yape o Google Play Store -->
 <div class="mod" id="payMod"><div class="mbox">
   <h2 id="payTitle">💳 Comprar 500 Monedas</h2>
   <p id="paySub">Monto a pagar: <b>S/ 3.90</b></p>
@@ -453,6 +445,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
   <button class="sbtn" onclick="closeM('payMod')">Cancelar</button>
 </div></div>
 
+<!-- Pago en revisión / soporte por WhatsApp -->
 <div class="mod" id="pendMod"><div class="mbox" style="border-color:#f59e0b">
   <h2 id="pendTitle" style="color:#d97706">⏳ Pago en revisión</h2>
   <p id="pendInfo"></p>
@@ -466,6 +459,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
   <button class="sbtn" onclick="closeM('pendMod')">Seguir jugando</button>
 </div></div>
 
+<!-- Panel para aprobar pagos (solo administrador) -->
 <div class="mod" id="adminMod"><div class="mbox" style="border-color:#f59e0b">
   <h2 style="color:#d97706">🛠️ Pagos por aprobar</h2>
   <p>Revisa tu Yape y aprueba solo si el pago llegó.</p>
@@ -473,11 +467,13 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
   <button class="sbtn" onclick="closeM('adminMod')">Cerrar</button>
 </div></div>
 
+<!-- Anuncio -->
 <div class="mod" id="adMod"><div class="mbox">
   <h2>🎬 Anuncio Patrocinado</h2><p>Mira el anuncio completo para ganar +50 monedas...</p>
   <div class="pbar"><div class="pfill" id="pf"></div></div>
 </div></div>
 
+<!-- Confirmación al salir -->
 <div class="mod" id="exitMod"><div class="mbox" style="border-color:#f59e0b">
   <h2 style="color:#d97706">🚪 ¿Deseas salir?</h2>
   <p>¿Seguro que quieres salir de <b>Juego de Letras</b>?</p>
@@ -485,6 +481,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
   <button class="gbtn" style="background:#fee2e2;border-color:#fca5a5;color:#991b1b" onclick="confirmExitApp()">🚪 Sí, salir</button>
 </div></div>
 
+<!-- Aviso rojo flotante sin Internet -->
 <div id="offline-banner">⚠️ Sin Internet: cuando te conectes se guardarán tus avances</div>
 
 <script>
@@ -492,8 +489,8 @@ function hideSplashNow(){
   var sp=document.getElementById("splash");
   if(sp)sp.classList.add("hide");
 }
-setTimeout(hideSplashNow,1400);
-window.addEventListener("load",function(){setTimeout(hideSplashNow,1400);});
+setTimeout(hideSplashNow,1800);
+window.addEventListener("load",function(){setTimeout(hideSplashNow,1800);});
 </script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -527,20 +524,24 @@ const CPU_LEVELS={
 };
 
 const SONGS=[
-  {name:"Neon Pulse",bpm:106,root:9,scale:[0,2,3,7,10],prog:[[0,3,7,10],[5,8,12,15],[3,7,10,14],[7,10,14,17]],arp:"pluck",mel:"kalimba",bright:2500,perc:1,swing:.04},
-  {name:"Midnight Synth",bpm:102,root:2,scale:[0,2,4,7,9],prog:[[0,4,7,11],[-3,0,4,7],[-5,-1,2,7],[2,6,9,14]],arp:"bell",mel:"flute",bright:2200,perc:1,swing:.05},
-  {name:"Lo-Fi Horizon",bpm:92,root:5,scale:[0,2,4,7,9],prog:[[0,4,7,11],[4,7,11,14],[2,5,9,12],[7,11,14,17]],arp:"kalimba",mel:"marimba",bright:1950,perc:1,swing:.09},
-  {name:"Tropical Groove",bpm:112,root:7,scale:[0,2,4,7,9],prog:[[0,4,7,12],[5,9,12,16],[0,4,7,12],[7,11,14,19]],arp:"marimba",mel:"kalimba",bright:2600,perc:1,swing:.07},
-  {name:"Aurora Beat",bpm:98,root:4,scale:[0,2,3,7,10],prog:[[0,3,7,10],[-5,-2,2,5],[3,7,10,14],[5,8,12,15]],arp:"pluck",mel:"bell",bright:2300,perc:1,swing:.03},
-  {name:"Velvet Wave",bpm:96,root:0,scale:[0,2,4,7,9],prog:[[0,4,7,11],[5,9,12,16],[2,6,9,13],[7,11,14,18]],arp:"bell",mel:"flute",bright:2150,perc:1,swing:.06}
+  {name:"Campanitas Navideñas",bpm:92,root:7,scale:[0,2,4,7,9],prog:[[0,4,7,12],[5,9,12,17],[-3,0,4,9],[2,7,11,14]],arp:"marimba",mel:"kalimba",bright:1900,perc:1,swing:.1},
+  {name:"Arpa Serena",bpm:72,root:0,scale:[0,2,4,7,9],prog:[[0,4,7,11],[-3,0,4,7],[-7,-3,0,4],[-5,-1,2,7]],arp:"pluck",mel:"bell",bright:1500,perc:0,swing:0},
+  {name:"Brisa del Valle",bpm:80,root:2,scale:[0,2,4,7,9],prog:[[0,4,7,11],[4,7,11,14],[-3,0,4,7],[-7,-3,0,4]],arp:"kalimba",mel:"flute",bright:1300,perc:1,swing:.08},
+  {name:"Jardín Soleado",bpm:82,root:9,scale:[0,2,4,7,9],prog:[[0,4,7,12],[-5,-1,2,7],[-7,-3,0,5],[-5,-1,2,7]],arp:"kalimba",mel:"marimba",bright:1700,perc:1,swing:.08},
+  {name:"Atardecer Cálido",bpm:84,root:7,scale:[0,2,4,7,9],prog:[[0,4,7,11],[4,7,11,14],[5,9,12,16],[7,11,14,17]],arp:"marimba",mel:"flute",bright:1400,perc:1,swing:.1},
+  {name:"Nube de Cristal",bpm:70,root:4,scale:[0,2,4,7,9],prog:[[0,4,7,11],[-5,-1,2,7],[-3,0,4,7],[-7,-3,0,4]],arp:"bell",mel:"pluck",bright:1700,perc:0,swing:0},
+  {name:"Manantial Suave",bpm:74,root:5,scale:[0,2,4,7,9],prog:[[0,4,7,11],[2,6,9,16],[-1,2,6,9],[4,7,11,14]],arp:"kalimba",mel:"bell",bright:1250,perc:0,swing:.05},
+  {name:"Dulce Caramelo",bpm:100,root:0,scale:[0,2,4,7,9],prog:[[0,4,7,12],[-5,-1,2,7],[-3,0,4,9],[-7,-3,0,5]],arp:"marimba",mel:"kalimba",bright:1800,perc:1,swing:.12},
+  {name:"Lluvia de Estrellas",bpm:68,root:10,scale:[0,2,4,7,9],prog:[[0,4,7,11],[5,9,12,16],[4,7,11,14],[-3,0,4,7]],arp:"kalimba",mel:"flute",bright:1200,perc:0,swing:0},
+  {name:"Paseo Feliz",bpm:88,root:2,scale:[0,2,4,7,9],prog:[[0,4,7,12],[5,9,12,16],[7,11,14,19],[5,9,12,16]],arp:"pluck",mel:"kalimba",bright:1800,perc:1,swing:.1}
 ];
 const SECTIONS=[
-  {pad:1,bass:1,arp:1,arpVol:.85},
+  {pad:1,bass:1,arp:1,arpVol:.8},
   {pad:1,bass:1,arp:1,mel:1,perc:1},
   {pad:1,mel:1,spark:1},
   {pad:1,bass:1,arp:1,mel:1,perc:1,spark:1}
 ];
-const ARP_PATS=[[0,2,4,6,5,3,2,4],[0,1,4,2,5,3,6,4],[0,3,5,7,5,3,2,0],[0,2,5,7,4,2,5,3]];
+const ARP_PATS=[[0,1,2,3,4,3,2,1],[0,2,1,3,2,4,3,5],[0,3,1,4,2,5,3,6],[0,4,2,5,1,6,3,7],[0,null,2,null,4,null,3,null],[0,2,4,6,7,6,4,2]];
 
 const PILL_COLS=[
   {bg:"rgba(244,63,94,.78)",solid:"#f43f5e"},
@@ -553,26 +554,27 @@ const PILL_COLS=[
 
 const PRAISES=["¡GENIAL!","¡FANTÁSTICO!","¡EXTRAORDINARIO!","¡BRILLANTE!","¡INCREÍBLE!","¡MAGNÍFICO!"];
 
-var user=JSON.parse(localStorage.getItem("jl_user")||"null");
+let user=JSON.parse(localStorage.getItem("jl_user")||"null");
 if(user&&!user.cloud&&typeof firebase!=="undefined"){
   try{const old=localStorage.getItem("jl_save_"+user.id);if(old&&!localStorage.getItem("jl_save_guest"))localStorage.setItem("jl_save_guest",old);
   else if(old){const a=JSON.parse(old),b=JSON.parse(localStorage.getItem("jl_save_guest"));if((a.lvl||0)>(b.lvl||0))localStorage.setItem("jl_save_guest",old);}}catch(e){}
   localStorage.removeItem("jl_user");user=null;
 }
-var lvl=0,coins=225,hints=2,wands=1,wisdom=10,chestProg=0;
-var G=6,sfx=localStorage.getItem("jl_sfx")!=="0",mus=localStorage.getItem("jl_mus")!=="0";
-var ac=null,mt=null,step=0,songIdx=-1,grid=[],placed=[],found=[],cpuFound=[],hiddenWords=new Set(),drag=0,st=null,path=[],plen=0,hint=null,lastT=0,streak=0;
-var gameMode="solo",cpuDiff=1,vt=60,vi=null,ri=null,activeColor=PILL_COLS[0],pendingCoins=500,pendingPrice="S/ 1.95";
+let lvl=0,coins=225,hints=2,wands=1,wisdom=10,chestProg=0;
+let G=6,sfx=localStorage.getItem("jl_sfx")!=="0",mus=localStorage.getItem("jl_mus")!=="0";
+let ac=null,mt=null,step=0,songIdx=-1,grid=[],placed=[],found=[],cpuFound=[],hiddenWords=new Set(),drag=0,st=null,path=[],plen=0,hint=null,lastT=0,streak=0;
+let gameMode="solo",cpuDiff=1,vt=60,vi=null,ri=null,activeColor=PILL_COLS[0],pendingCoins=500,pendingPrice="S/ 1.95";
 const gr=document.getElementById("gr"),cv=document.getElementById("cv"),ctx=cv.getContext("2d");
 
+/* ================= MOTOR DE AUDIO v2 ================= */
 const MUSIC_VOL=.55;
 const mtof=m=>440*Math.pow(2,(m-69)/12);
-var A=null,NB=null,curSong=null,nextT=0,mStep=0,cycle=0,melody=[],arpPat=ARP_PATS[0];
+let A=null,NB=null,curSong=null,nextT=0,mStep=0,cycle=0,melody=[],arpPat=ARP_PATS[0];
 
 function syncAudioBtns(){
   const sb=document.getElementById("sb"),mb=document.getElementById("mb");
-  if(sb){sb.textContent=sfx?"🔊":"🔇";sb.classList.toggle("off",!sfx);}
-  if(mb){mb.textContent=mus?"🎵":"🔕";mb.classList.toggle("off",!mus);}
+  sb.textContent=sfx?"🔊":"🔇";sb.classList.toggle("off",!sfx);
+  mb.textContent=mus?"🎵":"🔕";mb.classList.toggle("off",!mus);
 }
 function makeIR(sec,decay){
   const r=ac.sampleRate,len=Math.floor(r*sec),b=ac.createBuffer(2,len,r);
@@ -587,17 +589,17 @@ function buildGraph(){
   const master=ac.createGain();master.gain.value=.9;
   const comp=ac.createDynamicsCompressor();comp.threshold.value=-18;comp.knee.value=20;comp.ratio.value=3;comp.attack.value=.01;comp.release.value=.25;
   master.connect(comp);comp.connect(ac.destination);
-  const rev=ac.createConvolver();rev.buffer=makeIR(2.4,2.8);
-  const revOut=ac.createGain();revOut.gain.value=.42;rev.connect(revOut);revOut.connect(master);
+  const rev=ac.createConvolver();rev.buffer=makeIR(3,2.6);
+  const revOut=ac.createGain();revOut.gain.value=.5;rev.connect(revOut);revOut.connect(master);
   const dly=ac.createDelay(2),fb=ac.createGain(),dlf=ac.createBiquadFilter(),dOut=ac.createGain();
-  fb.gain.value=.28;dlf.type="lowpass";dlf.frequency.value=2600;dOut.gain.value=.28;
+  fb.gain.value=.3;dlf.type="lowpass";dlf.frequency.value=2200;dOut.gain.value=.3;
   dly.connect(dlf);dlf.connect(fb);fb.connect(dly);dlf.connect(dOut);dOut.connect(master);dOut.connect(rev);
   const music=ac.createGain();music.gain.value=0;music.connect(master);
-  const mRev=ac.createGain();mRev.gain.value=.55;music.connect(mRev);mRev.connect(rev);
+  const mRev=ac.createGain();mRev.gain.value=.6;music.connect(mRev);mRev.connect(rev);
   const lead=ac.createGain();lead.gain.value=1;lead.connect(music);
-  const lSend=ac.createGain();lSend.gain.value=.32;lead.connect(lSend);lSend.connect(dly);
+  const lSend=ac.createGain();lSend.gain.value=.35;lead.connect(lSend);lSend.connect(dly);
   const sfxB=ac.createGain();sfxB.gain.value=.9;sfxB.connect(master);
-  const sRev=ac.createGain();sRev.gain.value=.32;sfxB.connect(sRev);sRev.connect(rev);
+  const sRev=ac.createGain();sRev.gain.value=.35;sfxB.connect(sRev);sRev.connect(rev);
   A={master,rev,dly,music,lead,sfx:sfxB};
 }
 
@@ -608,50 +610,50 @@ function tone(dest,type,f,t,a,dur,peak,detune=0){
   o.connect(g);g.connect(dest);o.start(t);o.stop(t+a+dur+.05);
 }
 const INST={
-  pluck(d,f,t,v){tone(d,"sawtooth",f,t,.004,.45,v*.65);tone(d,"triangle",f*2,t,.003,.28,v*.45);},
-  marimba(d,f,t,v){tone(d,"sine",f,t,.003,.55,v);tone(d,"triangle",f*2,t,.002,.18,v*.28);},
-  kalimba(d,f,t,v){tone(d,"sine",f,t,.003,.85,v);tone(d,"sine",f*3,t,.001,.12,v*.2);tone(d,"triangle",f*2,t,.002,.25,v*.18);},
+  pluck(d,f,t,v){tone(d,"triangle",f,t,.005,.9,v);tone(d,"sine",f*2,t,.003,.35,v*.35);},
+  marimba(d,f,t,v){tone(d,"sine",f,t,.004,.7,v);tone(d,"sine",f*4,t,.002,.12,v*.25);},
+  kalimba(d,f,t,v){tone(d,"sine",f,t,.003,1.1,v);tone(d,"sine",f*5.4,t,.001,.08,v*.18);tone(d,"triangle",f*2,t,.002,.25,v*.15);},
   bell(d,f,t,v){
     const c=ac.createOscillator(),m=ac.createOscillator(),mg=ac.createGain(),g=ac.createGain();
     c.type="sine";m.type="sine";c.frequency.value=f;m.frequency.value=f*2;
-    mg.gain.setValueAtTime(f*.75,t);mg.gain.exponentialRampToValueAtTime(f*.02,t+.9);
+    mg.gain.setValueAtTime(f*.9,t);mg.gain.exponentialRampToValueAtTime(f*.02,t+1.2);
     m.connect(mg);mg.connect(c.frequency);
-    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+1.6);
-    c.connect(g);g.connect(d);c.start(t);m.start(t);c.stop(t+1.7);m.stop(t+1.7);
+    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+2.2);
+    c.connect(g);g.connect(d);c.start(t);m.start(t);c.stop(t+2.3);m.stop(t+2.3);
   },
   flute(d,f,t,v,dur=1){
     const o=ac.createOscillator(),g=ac.createGain(),lfo=ac.createOscillator(),lg=ac.createGain();
-    o.type="triangle";o.frequency.value=f;lfo.frequency.value=5.5;lg.gain.value=f*.005;lfo.connect(lg);lg.connect(o.frequency);
-    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.08);g.gain.setValueAtTime(v,t+dur*.6);g.gain.exponentialRampToValueAtTime(.0001,t+dur+.35);
-    o.connect(g);g.connect(d);o.start(t);lfo.start(t);o.stop(t+dur+.45);lfo.stop(t+dur+.45);
+    o.type="sine";o.frequency.value=f;lfo.frequency.value=5;lg.gain.value=f*.006;lfo.connect(lg);lg.connect(o.frequency);
+    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.12);g.gain.setValueAtTime(v,t+dur*.6);g.gain.exponentialRampToValueAtTime(.0001,t+dur+.4);
+    o.connect(g);g.connect(d);o.start(t);lfo.start(t);o.stop(t+dur+.5);lfo.stop(t+dur+.5);
   }
 };
 function pad(dest,freqs,t,dur,v,bright){
   const f=ac.createBiquadFilter(),g=ac.createGain();
-  f.type="lowpass";f.Q.value=.6;
-  f.frequency.setValueAtTime(bright*.65,t);f.frequency.linearRampToValueAtTime(bright,t+dur*.5);f.frequency.linearRampToValueAtTime(bright*.65,t+dur);
-  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+dur*.3);g.gain.setValueAtTime(v,t+dur*.7);g.gain.exponentialRampToValueAtTime(.0001,t+dur+.7);
+  f.type="lowpass";f.Q.value=.5;
+  f.frequency.setValueAtTime(bright*.6,t);f.frequency.linearRampToValueAtTime(bright,t+dur*.5);f.frequency.linearRampToValueAtTime(bright*.6,t+dur);
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+dur*.35);g.gain.setValueAtTime(v,t+dur*.7);g.gain.exponentialRampToValueAtTime(.0001,t+dur+.8);
   f.connect(g);g.connect(dest);
-  freqs.forEach(fr=>[-6,6].forEach(dt=>{const o=ac.createOscillator();o.type="triangle";o.frequency.value=fr;o.detune.value=dt;o.connect(f);o.start(t);o.stop(t+dur+.8);}));
+  freqs.forEach(fr=>[-7,7].forEach(dt=>{const o=ac.createOscillator();o.type="triangle";o.frequency.value=fr;o.detune.value=dt;o.connect(f);o.start(t);o.stop(t+dur+.9);}));
 }
 function bassNote(dest,f,t,dur,v){
   const o=ac.createOscillator(),g=ac.createGain(),lp=ac.createBiquadFilter();
-  lp.type="lowpass";lp.frequency.value=550;o.type="sawtooth";o.frequency.value=f;
-  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  lp.type="lowpass";lp.frequency.value=400;o.type="triangle";o.frequency.value=f;
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.08);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
   o.connect(lp);lp.connect(g);g.connect(dest);o.start(t);o.stop(t+dur+.05);
 }
 function shaker(dest,t,v){
   const s=ac.createBufferSource(),hp=ac.createBiquadFilter(),g=ac.createGain();
-  s.buffer=noiseBuf();hp.type="highpass";hp.frequency.value=7500;
-  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.06);
-  s.connect(hp);hp.connect(g);g.connect(dest);s.start(t,Math.random()*.5,.08);
+  s.buffer=noiseBuf();hp.type="highpass";hp.frequency.value=7000;
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+.07);
+  s.connect(hp);hp.connect(g);g.connect(dest);s.start(t,Math.random()*.5,.1);
 }
 function whoosh(t,v){
   const s=ac.createBufferSource(),bp=ac.createBiquadFilter(),g=ac.createGain();
   s.buffer=noiseBuf();bp.type="bandpass";bp.Q.value=1.5;
-  bp.frequency.setValueAtTime(450,t);bp.frequency.exponentialRampToValueAtTime(5200,t+.32);
-  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.07);g.gain.exponentialRampToValueAtTime(.0001,t+.36);
-  s.connect(bp);bp.connect(g);g.connect(A.sfx);s.start(t,0,.42);
+  bp.frequency.setValueAtTime(400,t);bp.frequency.exponentialRampToValueAtTime(5000,t+.35);
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.08);g.gain.exponentialRampToValueAtTime(.0001,t+.4);
+  s.connect(bp);bp.connect(g);g.connect(A.sfx);s.start(t,0,.45);
 }
 
 function keyOff(s){return s.root-(s.root>7?12:0);}
@@ -661,7 +663,7 @@ function genMelody(s){
   notes.sort((a,b)=>a-b);
   let idx=Math.floor(notes.length/2);const out=new Array(64).fill(null);
   for(let i=0;i<64;i++){
-    const pos=i%16;let p=pos%4===0?.65:(pos%2===0?.34:.1);if(pos>=13)p*=.3;
+    const pos=i%16;let p=pos%4===0?.62:(pos%2===0?.3:.08);if(pos>=13)p*=.3;
     if(Math.random()<p){
       idx=Math.max(0,Math.min(notes.length-1,idx+[-2,-1,-1,0,1,1,2][Math.floor(Math.random()*7)]));
       let n=notes[idx];
@@ -677,15 +679,15 @@ function genMelody(s){
 }
 function playStep(i,t){
   const s=curSong,L=SECTIONS[cycle%SECTIONS.length],pos=i%64,ch=s.prog[Math.floor(pos/16)],off=keyOff(s),spb=60/s.bpm/2;
-  if(pos%16===0&&L.pad)pad(A.music,ch.map(c=>mtof(60+off+c)),t,spb*16,.02,s.bright);
-  if(L.bass&&(pos%4===0||pos===10)){const b=((ch[0]%12)+12)%12;bassNote(A.music,mtof(36+off+(b>7?b-12:b)),t,spb*2.5,pos%8===0?.09:.055);}
+  if(pos%16===0&&L.pad)pad(A.music,ch.map(c=>mtof(60+off+c)),t,spb*16,.022,s.bright);
+  if(L.bass&&pos%8===0){const b=((ch[0]%12)+12)%12;bassNote(A.music,mtof(36+off+(b>7?b-12:b)),t,spb*7,pos%16===0?.11:.07);}
   if(L.arp){
     const tones=[...ch.map(c=>60+off+c),...ch.map(c=>72+off+c)].sort((a,b)=>a-b),pi=arpPat[i%8];
-    if(pi!==null&&pi!==undefined)INST[s.arp](A.lead,mtof(tones[pi%tones.length]),t,(i%8===0?.065:.045)*(L.arpVol||1));
+    if(pi!==null&&pi!==undefined)INST[s.arp](A.lead,mtof(tones[pi%tones.length]),t,(i%8===0?.07:.05)*(L.arpVol||1));
   }
-  if(L.mel){const m=melody[pos];if(m)INST[s.mel](A.lead,mtof(m.n),t,s.mel==="flute"?.055:.07,spb*m.len*1.4);}
-  if(L.perc&&s.perc&&i%2===1)shaker(A.music,t,i%4===3?.04:.02);
-  if(L.spark&&Math.random()<.09)INST.bell(A.music,mtof(84+off+s.scale[Math.floor(Math.random()*s.scale.length)]),t,.024);
+  if(L.mel){const m=melody[pos];if(m)INST[s.mel](A.lead,mtof(m.n),t,s.mel==="flute"?.06:.075,spb*m.len*1.5);}
+  if(L.perc&&s.perc&&i%2===1)shaker(A.music,t,i%4===3?.045:.022);
+  if(L.spark&&Math.random()<.08)INST.bell(A.music,mtof(84+off+s.scale[Math.floor(Math.random()*s.scale.length)]),t,.025);
 }
 function scheduler(){
   if(!ac||ac.state!=="running"||!curSong)return;
@@ -706,11 +708,11 @@ function scheduler(){
   }
 }
 function fadeMusic(to,sec){
-  if(!A||!ac)return;const g=A.music.gain,n=ac.currentTime;
+  if(!A)return;const g=A.music.gain,n=ac.currentTime;
   g.cancelScheduledValues(n);g.setValueAtTime(g.value,n);g.linearRampToValueAtTime(to,n+sec);
 }
 function duck(amount,dur){
-  if(!mt||!A||!ac)return;const g=A.music.gain,n=ac.currentTime;
+  if(!mt||!A)return;const g=A.music.gain,n=ac.currentTime;
   g.cancelScheduledValues(n);g.setValueAtTime(g.value,n);
   g.linearRampToValueAtTime(MUSIC_VOL*amount,n+.06);g.linearRampToValueAtTime(MUSIC_VOL,n+dur);
 }
@@ -718,7 +720,6 @@ function stopMusicLoop(){if(mt){clearInterval(mt);mt=null;}if(A&&ac)fadeMusic(0,
 function startMusicLoop(){
   if(mt){clearInterval(mt);mt=null;}
   if(!mus||!ac||!A)return;
-  if(songIdx<0)songIdx=Math.floor(Math.random()*SONGS.length);
   curSong=SONGS[songIdx%SONGS.length];mStep=0;cycle=0;melody=genMelody(curSong);
   arpPat=ARP_PATS[Math.floor(Math.random()*ARP_PATS.length)];
   nextT=ac.currentTime+.12;fadeMusic(MUSIC_VOL,2);
@@ -737,7 +738,7 @@ function audio(){
   if(!ac){const AC=window.AudioContext||window.webkitAudioContext;if(AC)ac=new AC();}
   if(!ac)return;
   if(!A)buildGraph();
-  if(ac.state==="suspended")ac.resume().catch(()=>{});
+  if(ac.state==="suspended")ac.resume();
   if(mus&&!mt)startMusicLoop();
 }
 
@@ -746,15 +747,15 @@ function pent(i,base){return base+PENTA[((i%5)+5)%5]+12*Math.floor(i/5);}
 function sparkle(t,n,base,v){for(let i=0;i<n;i++)tone(A.sfx,"sine",mtof(pent(5+Math.floor(Math.random()*7),base)),t+i*.045+Math.random()*.02,.002,.18,v);}
 function play(k,arg){
   if(!sfx)return;audio();if(!ac||!A)return;
-  const t=ac.currentTime+.01,off=keyOff(SONGS[Math.max(0,songIdx)%SONGS.length]);
+  const t=ac.currentTime+.01,off=keyOff(SONGS[songIdx%SONGS.length]);
   switch(k){
     case"s":{
       const n=pent(Math.max(0,plen-1),72+off);
-      INST.kalimba(A.sfx,mtof(n),t,.15);tone(A.sfx,"sine",mtof(n+12),t,.002,.12,.04);break;}
+      INST.kalimba(A.sfx,mtof(n),t,.16);tone(A.sfx,"sine",mtof(n+12),t,.002,.12,.04);break;}
     case"f":{
       const c=Math.min(arg||1,6)-1,b=72+off+c*2;
-      [0,4,7,12,16].forEach((iv,i)=>{INST.marimba(A.sfx,mtof(b+iv),t+i*.05,.16);INST.bell(A.sfx,mtof(b+iv+12),t+i*.05,.035);});
-      sparkle(t+.25,4+c,b,.05);whoosh(t,.06);duck(.45,1.1);
+      [0,4,7,12,16].forEach((iv,i)=>{INST.marimba(A.sfx,mtof(b+iv),t+i*.055,.17);INST.bell(A.sfx,mtof(b+iv+12),t+i*.055,.035);});
+      sparkle(t+.28,4+c,b,.05);whoosh(t,.06);duck(.45,1.1);
       if(navigator.vibrate)navigator.vibrate(30);break;}
     case"e":{
       const o=ac.createOscillator(),g=ac.createGain();o.type="sine";
@@ -774,8 +775,8 @@ function play(k,arg){
       [0,7,12].forEach((iv,i)=>INST.kalimba(A.sfx,mtof(72+off+iv),t+i*.09,.12));break;}
     case"w":{
       duck(.15,4);const b=72+off;
-      [0,4,7,12,16,19,24].forEach((iv,i)=>INST.marimba(A.sfx,mtof(b+iv),t+i*.07,.16));
-      const tt=t+.55;
+      [0,4,7,12,16,19,24].forEach((iv,i)=>INST.marimba(A.sfx,mtof(b+iv),t+i*.075,.16));
+      const tt=t+.6;
       pad(A.sfx,[0,4,7,11,14].map(iv=>mtof(b-12+iv)),tt,1.6,.03,2600);
       [0,4,7,12].forEach(iv=>INST.bell(A.sfx,mtof(b+iv+12),tt,.05));
       sparkle(tt+.2,10,b,.045);break;}
@@ -784,20 +785,20 @@ function play(k,arg){
 function togSfx(){sfx=!sfx;localStorage.setItem("jl_sfx",sfx?"1":"0");syncAudioBtns();if(sfx){audio();play("c");}}
 function togMus(){
   mus=!mus;localStorage.setItem("jl_mus",mus?"1":"0");syncAudioBtns();
-  if(mus){audio();startMusicLoop();showPraise("🎵 "+SONGS[Math.max(0,songIdx)%SONGS.length].name,1050);}
+  if(mus){audio();startMusicLoop();showPraise("🎵 "+SONGS[songIdx%SONGS.length].name,1050);}
   else stopMusicLoop();
 }
 document.addEventListener("visibilitychange",()=>{
   if(!ac)return;
-  if(document.hidden)ac.suspend().catch(()=>{});else if(sfx||mus)ac.resume().catch(()=>{});
+  if(document.hidden)ac.suspend();else if(sfx||mus)ac.resume();
 });
 function showPraise(text,ms=1200){
   const box=document.getElementById("praiseBox");
-  if(!box)return;
   document.getElementById("praiseTxt").textContent=text;
   box.classList.add("on");setTimeout(()=>box.classList.remove("on"),ms);
 }
 
+// ===== CUENTAS REALES CON FIREBASE =====
 const FIREBASE_CONFIG={
   apiKey:"AIzaSyDq8VVf7gNAdtL3qkV6OUhX_OqpT2EC4Hk",
   authDomain:"juego-de-letras-69643.firebaseapp.com",
@@ -808,7 +809,7 @@ const FIREBASE_CONFIG={
   measurementId:"G-WZZDTZQXML"
 };
 const CLOUD=typeof firebase!=="undefined"&&!!FIREBASE_CONFIG.apiKey&&!FIREBASE_CONFIG.apiKey.startsWith("PEGA");
-var auth=null,db=null,authTab="reg",cloudTimer=null,pendingName="";
+let auth=null,db=null,authTab="reg",cloudTimer=null,pendingName="";
 if(CLOUD){try{firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();auth.languageCode="es";db=firebase.firestore();}catch(e){console.warn(e);}}
 const AUTH_ERR={
   "auth/email-already-in-use":"Ese correo ya tiene cuenta. Toca \"Ya tengo cuenta\".",
@@ -830,7 +831,6 @@ const AUTH_ERR={
 
 function storageKey(){return user&&user.id?"jl_save_"+user.id:"jl_save_guest";}
 function applyData(d){
-  if(!d)return;
   lvl=d.lvl||0;coins=d.coins!==undefined?d.coins:225;hints=d.hints!==undefined?d.hints:2;
   wands=d.wands!==undefined?d.wands:1;wisdom=d.wisdom||10;chestProg=d.chestProg||0;
 }
@@ -842,7 +842,7 @@ function loadProgress(){
 function saveProgress(){
   const d={lvl,coins,hints,wands,wisdom,chestProg};
   localStorage.setItem(storageKey(),JSON.stringify(d));
-  if(CLOUD&&auth&&auth.currentUser&&db){
+  if(CLOUD&&auth&&auth.currentUser){
     clearTimeout(cloudTimer);
     const uid=auth.currentUser.uid;
     cloudTimer=setTimeout(()=>{db.collection("jugadores").doc(uid).set({...d,nombre:user?user.name:"",actualizado:Date.now()},{merge:true}).catch(()=>{});},1500);
@@ -850,7 +850,7 @@ function saveProgress(){
 }
 function updateUserBtn(){
   const b=document.getElementById("ub");
-  const ico={Facebook:"📘 ",Google:"🟢 ",Correo:"👤 ",Local:"👤 "};
+  const ico={Facebook:"📘 ",Google:"🟢 ",Correo:"👤 "};
   if(user&&user.name){b.textContent=(ico[user.provider]||"👤 ")+user.name;document.getElementById("yn").textContent=user.name;}
   else{b.textContent="👤 Entrar";document.getElementById("yn").textContent="Tú";}
 }
@@ -876,7 +876,7 @@ if(CLOUD&&auth){
   });
 }
 
-function authMsg(t,ok){const m=document.getElementById("authMsg");if(!m)return;m.textContent=t||"";m.style.color=ok?"#059669":"#dc2626";}
+function authMsg(t,ok){const m=document.getElementById("authMsg");m.textContent=t||"";m.style.color=ok?"#059669":"#dc2626";}
 function setAuthTab(t){
   authTab=t;
   document.getElementById("tabReg").classList.toggle("on",t==="reg");
@@ -912,7 +912,7 @@ function openAuth(){
     document.getElementById("profileSummary").textContent="Apodo: "+user.name+" • Ubicación: "+curSite+" • "+curGen;
     document.getElementById("providerBadge").textContent=user.cloud
       ?(user.provider==="Correo"?"✅ Progreso guardado en la nube":"✅ Conectado con "+user.provider)
-      :"📱 Progreso guardado en este equipo";
+      :"📱 Progreso guardado solo en este celular";
     document.getElementById("adminBtn").style.display=isAdmin()?"block":"none";renderAdmin();
     document.getElementById("loggedPanel").style.display="block";document.getElementById("loginPanel").style.display="none";
   }else{
@@ -1000,10 +1000,10 @@ function hud(){
   document.getElementById("wb").textContent=wands;
   saveProgress();
 }
-function openM(id){audio();const m=document.getElementById(id);if(m)m.classList.add("on");}
-function closeM(id){const m=document.getElementById(id);if(m)m.classList.remove("on");}
+function openM(id){audio();document.getElementById(id).classList.add("on");}
+function closeM(id){document.getElementById(id).classList.remove("on");}
 
-const cCanvas=document.getElementById("cf"),cCtx=cCanvas.getContext("2d");var parts=[];
+const cCanvas=document.getElementById("cf"),cCtx=cCanvas.getContext("2d");let parts=[];
 function confetti(amt=40){
   cCanvas.width=window.innerWidth;cCanvas.height=window.innerHeight;
   const cols=["#fde047","#f43f5e","#38bdf8","#10b981","#c084fc"];
@@ -1026,7 +1026,7 @@ function maskWord(w){
   return w.split("").map((ch,i)=>hide.has(i)?"_":ch).join(" ");
 }
 
-function buildBoardForLevel(targetLvl, allowHide, seedNum){
+function buildBoardForLevel(targetLvl, allowHide){
   let gSize=6,maxW=6,lbl="6x6 • FÁCIL",hideCount=0;
   if(targetLvl===0){gSize=6;maxW=6;lbl="6x6 • INICIAL";hideCount=0;}
   else if(targetLvl===1){gSize=7;maxW=7;lbl="7x7 • RETO";hideCount=1;}
@@ -1034,30 +1034,20 @@ function buildBoardForLevel(targetLvl, allowHide, seedNum){
   else if(targetLvl<5){gSize=9;maxW=9;lbl="9x9 • DIFÍCIL";hideCount=3;}
   else{gSize=10;maxW=10;lbl="10x10 • MAESTRO";hideCount=4;}
 
-  let rng=Math.random;
-  if(typeof seedNum==="number"&&!isNaN(seedNum)){
-    let s=(Math.abs(Math.floor(seedNum))%2147483646)+1;
-    rng=function(){s=(s*16807)%2147483647;return (s-1)/2147483646;};
-  }
-
-  const catIdx=typeof seedNum==="number"
-    ?(Math.abs(Math.floor(seedNum/7))+targetLvl)%LVLS.length
-    :(targetLvl+Math.floor(rng()*LVLS.length))%LVLS.length;
-  const L=LVLS[catIdx];
+  const L=LVLS[targetLvl%LVLS.length];
   const rawWords=L.w.map(cleanTxt).filter(w=>w.length<=gSize);
-  const shuffled=[...rawWords].sort(()=>rng()-.5);
-  const pool=shuffled.slice(0,maxW);
+  const ordered=targetLvl>=1?[...rawWords].reverse():rawWords;
+  const pool=ordered.slice(0,maxW);
 
-  const allDirs=[[-1,-1],[1,-1],[-1,1],[1,1],[0,-1],[-1,0],[0,1],[1,0]];
   const dirs=targetLvl===0
-    ?allDirs.slice().sort(()=>rng()-.5).slice(0,6)
-    :allDirs.slice().sort(()=>rng()-.5);
+    ?[[0,1],[1,0],[1,1],[-1,1],[0,-1],[-1,0]]
+    :[[-1,-1],[1,-1],[-1,1],[1,1],[0,-1],[-1,0],[0,1],[1,0]];
 
   function tryPut(bGrid,bPlaced,w,colObj){
     if(targetLvl>=1&&bPlaced.length>0){
       for(let a=0;a<90;a++){
-        const d=dirs[Math.floor(rng()*dirs.length)];
-        const r0=Math.floor(rng()*gSize),c0=Math.floor(rng()*gSize);
+        const d=dirs[Math.floor(Math.random()*dirs.length)];
+        const r0=Math.floor(Math.random()*gSize),c0=Math.floor(Math.random()*gSize);
         const r1=r0+d[0]*(w.length-1),c1=c0+d[1]*(w.length-1);
         if(r1<0||r1>=gSize||c1<0||c1>=gSize)continue;
         let ok=1,cross=0,cs=[];
@@ -1070,7 +1060,7 @@ function buildBoardForLevel(targetLvl, allowHide, seedNum){
       }
     }
     for(let a=0;a<160;a++){
-      const d=dirs[Math.floor(rng()*dirs.length)],r0=Math.floor(rng()*gSize),c0=Math.floor(rng()*gSize),r1=r0+d[0]*(w.length-1),c1=c0+d[1]*(w.length-1);
+      const d=dirs[Math.floor(Math.random()*dirs.length)],r0=Math.floor(Math.random()*gSize),c0=Math.floor(Math.random()*gSize),r1=r0+d[0]*(w.length-1),c1=c0+d[1]*(w.length-1);
       if(r1<0||r1>=gSize||c1<0||c1>=gSize)continue;
       let ok=1,cs=[];
       for(let i=0;i<w.length;i++){const r=r0+d[0]*i,c=c0+d[1]*i;if(bGrid[r][c]&&bGrid[r][c]!==w[i]){ok=0;break;}cs.push({r,c});}
@@ -1088,9 +1078,8 @@ function buildBoardForLevel(targetLvl, allowHide, seedNum){
   }
 
   const wChars=bestP.map(p=>p.w).join("");
-  const alpha="ABCDEFGHIJKLMNÑOPQRSTUVWXYZ".split("");
-  const decoyPool=(wChars+alpha.join("")+alpha.slice().sort(()=>rng()-.5).join("")).split("");
-  for(let r=0;r<gSize;r++)for(let c=0;c<gSize;c++)if(!bestG[r][c])bestG[r][c]=decoyPool[Math.floor(rng()*decoyPool.length)];
+  const decoyPool=(wChars+wChars+"ABCDEFGHIJKLMNÑOPQRSTUVWXYZ").split("");
+  for(let r=0;r<gSize;r++)for(let c=0;c<gSize;c++)if(!bestG[r][c])bestG[r][c]=decoyPool[Math.floor(Math.random()*decoyPool.length)];
 
   const sortedWords=bestP.map(p=>p.w).sort();
   const hSet=new Set();
@@ -1114,37 +1103,26 @@ function applyBoardState(bState, targetLvl){
   document.getElementById("cn").textContent=bState.cat;
   document.getElementById("df").textContent=bState.lbl;
 
-  const wl=document.getElementById("wl");
-  if(wl){
-    wl.innerHTML="";
-    bState.sortedWords.forEach(w=>{
-      const s=document.createElement("span");
-      const isHid=hiddenWords.has(w);
-      s.className="wi"+(isHid?" hid":"");
-      s.id="w-"+w;
-      s.textContent=isHid?maskWord(w):w;
-      wl.appendChild(s);
-    });
-  }
-  drawGrid();
-  rsz();
-  setTimeout(rsz,80);
+  const wl=document.getElementById("wl");wl.innerHTML="";
+  bState.sortedWords.forEach(w=>{
+    const s=document.createElement("span");
+    const isHid=hiddenWords.has(w);
+    s.className="wi"+(isHid?" hid":"");
+    s.id="w-"+w;
+    s.textContent=isHid?maskWord(w):w;
+    wl.appendChild(s);
+  });
+  drawGrid();setTimeout(rsz,50);
 }
 
 function init(announceSong=false){
-  try{hud();}catch(e){}
-  found=[];cpuFound=[];hint=null;streak=0;
-  try{
-    const bState=buildBoardForLevel(lvl, gameMode==="solo");
-    applyBoardState(bState, lvl);
-  }catch(e){
-    console.warn("Error construyendo tablero:",e);
-  }
-  try{if(announceSong)rotateMusic(true);}catch(e){}
+  rotateMusic(announceSong);
+  hud();found=[];cpuFound=[];hint=null;streak=0;
+  const bState=buildBoardForLevel(lvl, gameMode==="solo");
+  applyBoardState(bState, lvl);
 }
 
 function drawGrid(){
-  if(!gr||!grid||!grid.length)return;
   gr.innerHTML="";
   gr.style.gridTemplateColumns=`repeat(${G},1fr)`;
   gr.style.gridTemplateRows=`repeat(${G},1fr)`;
@@ -1152,20 +1130,12 @@ function drawGrid(){
   for(let r=0;r<G;r++)for(let c=0;c<G;c++){
     const d=document.createElement("div");d.className="cell";d.style.fontSize=fSize;
     if(hint&&hint.r===r&&hint.c===c)d.classList.add("hnt");
-    d.textContent=grid[r][c]||"A";gr.appendChild(d);
+    d.textContent=grid[r][c];gr.appendChild(d);
   }
 }
 
-function rsz(){
-  if(!gr||!cv||!ctx)return;
-  const r=gr.getBoundingClientRect();
-  if(!r.width||!r.height)return;
-  cv.width=r.width*2;cv.height=r.height*2;
-  ctx.setTransform(2,0,0,2,0,0);
-  hl();
-}
+function rsz(){const r=gr.getBoundingClientRect();if(!r.width)return;cv.width=r.width*2;cv.height=r.height*2;ctx.setTransform(2,0,0,2,0,0);hl();}
 function hl(){
-  if(!ctx||!gr)return;
   ctx.clearRect(0,0,gr.clientWidth,gr.clientHeight);
   found.forEach(f=>pill(f.cs[0],f.cs[f.cs.length-1],f.col,false));
   cpuFound.forEach(f=>pill(f.cs[0],f.cs[f.cs.length-1],"rgba(251,113,133,.58)",true));
@@ -1189,5 +1159,1183 @@ function line(a,b){
 }
 function updateSelPill(){
   const sp=document.getElementById("selWord");
-  if(!sp)return;
   if(drag&&path.length){
+    sp.style.display="inline-block";sp.style.background=activeColor.solid;
+    sp.textContent=path.map(p=>grid[p.r][p.c]).join("");
+  }else{sp.style.display="none";}
+}
+function actCells(){
+  document.querySelectorAll(".cell").forEach(e=>e.classList.remove("act"));
+  path.forEach(p=>{const el=gr.children[p.r*G+p.c];if(el)el.classList.add("act");});
+  updateSelPill();
+}
+function down(x,y){
+  audio();const c=cellAt(x,y);if(!c)return;
+  activeColor=PILL_COLS[found.length%PILL_COLS.length];
+  drag=1;st=c;path=[c];plen=1;play("s");actCells();hl();
+}
+function move(x,y){if(!drag||!st)return;const c=cellAt(x,y);if(!c)return;path=line(st,c);if(path.length!==plen){plen=path.length;play("s");actCells();}hl();}
+function up(){
+  if(!drag)return;drag=0;
+  const sw=path.map(p=>grid[p.r][p.c]).join(""),rw=sw.split("").reverse().join("");
+  const m=placed.find(p=>!found.some(f=>f.w===p.w)&&!cpuFound.some(f=>f.w===p.w)&&(p.w===sw||p.w===rw));
+  if(m)solveW(m,0);
+  else if(path.length>1){play("e");const b=document.getElementById("bw");b.classList.add("shk");setTimeout(()=>b.classList.remove("shk"),300);}
+  path=[];plen=0;actCells();hl();
+}
+
+function checkAllDone(){
+  if(found.length+cpuFound.length>=placed.length){
+    endRound(found.length>=cpuFound.length);
+  }
+}
+
+function solveW(m,mag){
+  if(found.some(f=>f.w===m.w)||cpuFound.some(f=>f.w===m.w))return;
+  found.push(m);confetti(22);
+  const now=Date.now();
+  if(!mag&&now-lastT<9000){streak++;showPraise(PRAISES[Math.min(streak-1,PRAISES.length-1)],1100);}
+  else{streak=1;if(mag){showPraise("🪄 ¡MAGIA!",1000);play("wand");}}
+  lastT=now;
+  play("f",streak);
+  const we=document.getElementById("w-"+m.w);
+  if(we){we.textContent=m.w;we.classList.remove("hid","cpu-ok");we.classList.add("ok");}
+  if(gameMode==="online"&&typeof window.__publishLudoWord==="function"){
+    window.__publishLudoWord(m.w);
+  }
+  if(gameMode==="cpu"||gameMode==="online")updVS();
+  if(hint&&m.cs[0].r===hint.r&&m.cs[0].c===hint.c){hint=null;drawGrid();}
+  hl();
+  checkAllDone();
+}
+
+function cpuFindNextWord(){
+  const rem=placed.filter(p=>!found.some(f=>f.w===p.w)&&!cpuFound.some(f=>f.w===p.w));
+  if(!rem.length)return;
+  const cfg=CPU_LEVELS[cpuDiff];
+  if(Math.random()>cfg.acc)return;
+  const pick=rem[Math.floor(Math.random()*rem.length)];
+  cpuFound.push(pick);
+  const we=document.getElementById("w-"+pick.w);
+  if(we){
+    we.textContent=pick.w+" • CPU";
+    we.classList.remove("hid");
+    we.classList.add("cpu-ok");
+  }
+  hl();
+  updVS();
+  play("cpu");showPraise("🤖 CPU halló "+pick.w,950);
+  checkAllDone();
+}
+
+function updVS(){
+  const t=placed.length||6;
+  const yScore=found.length,rScore=cpuFound.length;
+  document.getElementById("ys").textContent=yScore;
+  document.getElementById("rs").textContent=rScore;
+  document.getElementById("yb").style.width=(yScore/t*50)+"%";
+  document.getElementById("rb").style.width=(rScore/t*50)+"%";
+  const stEl=document.getElementById("vsStatus");
+  if(yScore>rScore){stEl.textContent="🟢 ¡Vas ganando! Sigue así";stEl.style.color="#34d399";}
+  else if(rScore>yScore){stEl.textContent="🔴 ¡Tu rival te lleva ventaja! Apúrate";stEl.style.color="#fb7185";}
+  else{stEl.textContent="⚖️ ¡Están empatados en palabras!";stEl.style.color="#fde047";}
+}
+
+function endRound(won){
+  clearInterval(vi);clearInterval(ri);
+  setTimeout(()=>{
+    play("w");confetti(65);
+    const rw=(gameMode==="cpu"||gameMode==="online")?(won?45:10):(20+lvl*3);
+    coins+=rw;wisdom+=3;chestProg=(chestProg+1)%6;
+    if(chestProg===0)coins+=100;
+    hud();
+
+    if(gameMode==="cpu"||gameMode==="online"){
+      document.getElementById("winBanner").textContent=won?"¡GANASTE LA PARTIDA!":"¡PERDISTE LA PARTIDA!";
+      document.getElementById("winSub").textContent="Tú: "+found.length+" palabras  vs  Rival: "+cpuFound.length+" palabras";
+    }else{
+      document.getElementById("winBanner").textContent="¡BRILLANTE!";
+      document.getElementById("winSub").textContent=document.getElementById("subInfo").textContent;
+    }
+
+    document.getElementById("wisScore").textContent=wisdom;
+    document.getElementById("wisTree").textContent=wisdom<25?"🌱":(wisdom<45?"🌿":(wisdom<70?"🌳":"🌸"));
+    const progDisp=chestProg===0?6:chestProg;
+    document.getElementById("giftFill").style.width=(progDisp/6*100)+"%";
+    document.getElementById("giftTxt").textContent=chestProg===0?"🎁 ¡Cofre abierto! +100 🪙 extra":(progDisp+"/6 niveles para el cofre (+100 🪙)");
+    openM("winMod");
+  },350);
+}
+
+function useHint(){
+  const p=placed.find(x=>!found.some(f=>f.w===x.w)&&!cpuFound.some(f=>f.w===x.w));if(!p)return;
+  if(hints>0){
+    hints--;hud();play("hint");hint=p.cs[0];drawGrid();hl();
+    const we=document.getElementById("w-"+p.w);
+    if(we&&hiddenWords.has(p.w)){we.textContent=p.w;we.classList.remove("hid");}
+    return;
+  }
+  if(coins<25){openM("shMod");return;}
+  coins-=25;hud();play("hint");hint=p.cs[0];drawGrid();hl();
+}
+function useWand(){
+  const p=placed.find(x=>!found.some(f=>f.w===x.w)&&!cpuFound.some(f=>f.w===x.w));if(!p)return;
+  if(wands>0){wands--;hud();solveW(p,1);return;}
+  if(coins<60){openM("shMod");return;}
+  coins-=60;hud();solveW(p,1);
+}
+function buyHints(){if(coins<75){openM("shMod");return;}coins-=75;hints+=3;hud();play("c");closeM("shMod");showPraise("💡 +3 PISTAS",1000);}
+function buyW(){if(coins<100){openM("shMod");return;}coins-=100;wands+=2;hud();play("c");closeM("shMod");showPraise("🪄 +2 VARITAS",1000);}
+
+function openPayModal(cAmount,priceText,oldPrice){
+  pendingCoins=cAmount;pendingPrice=priceText;closeM("shMod");
+  document.getElementById("payTitle").textContent="💳 Comprar "+cAmount+" Monedas";
+  document.getElementById("paySub").innerHTML="🎄 Oferta navideña: "+(oldPrice?"<s>"+oldPrice+"</s> ":"")+"<b style='color:#dc2626'>"+priceText+"</b>";
+  document.getElementById("payMethods").style.display="block";document.getElementById("yapeStep").style.display="none";
+  document.getElementById("yapeCode").value="";document.getElementById("yapeMsg").textContent="";document.getElementById("payNote").textContent="";openM("payMod");
+}
+function showYapeBox(){
+  document.getElementById("payMethods").style.display="none";
+  document.getElementById("yapeStep").style.display="block";
+  document.getElementById("yapeAmountTag").textContent="Monto a yapear: "+pendingPrice;
+}
+
+const ADMIN_EMAIL="jimmy2014net@gmail.com";
+const SUPPORT_WA="51944265462";
+const WAIT_MS=10*60*1000;
+let myBuys=[],unsubBuys=null,unsubAdmin=null,pendTick=null,adminList=[],curPend=null,curWA=null,crediting=new Set(),adminLoaded=false;
+
+function isAdmin(){return CLOUD&&auth&&auth.currentUser&&(auth.currentUser.email||"").toLowerCase()===ADMIN_EMAIL.toLowerCase();}
+function buyCode(b){return b&&b.id?b.id.slice(0,6).toUpperCase():"";}
+
+function watchPurchases(){
+  if(unsubBuys){unsubBuys();unsubBuys=null;}
+  if(unsubAdmin){unsubAdmin();unsubAdmin=null;}
+  myBuys=[];adminList=[];adminLoaded=false;refreshPendRow();
+  if(!CLOUD||!auth||!auth.currentUser)return;
+  const uid=auth.currentUser.uid;
+  unsubBuys=db.collection("compras").where("uid","==",uid).onSnapshot(qs=>{
+    myBuys=qs.docs.map(d=>({id:d.id,...d.data()}));
+    myBuys.forEach(b=>{
+      if(b.estado==="aprobada"&&!b.acreditada&&!crediting.has(b.id)){
+        crediting.add(b.id);
+        db.collection("compras").doc(b.id).update({acreditada:true}).then(()=>{
+          coins+=b.monedas;hud();play("w");confetti(60);
+          if(curPend&&curPend.id===b.id)closeM("pendMod");
+          showPraise("✅ ¡PAGO APROBADO! +"+b.monedas+" 🪙",1800);
+        }).catch(()=>crediting.delete(b.id));
+      }
+      if(b.estado==="rechazada"&&!localStorage.getItem("jl_rej_"+b.id)){
+        localStorage.setItem("jl_rej_"+b.id,"1");
+        showRejected(b);
+      }
+    });
+    refreshPendRow();
+  },e=>console.warn(e));
+  if(isAdmin()){
+    unsubAdmin=db.collection("compras").where("estado","==","pendiente").onSnapshot(qs=>{
+      const before=adminList.length;
+      adminList=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.creado-b.creado);
+      if(adminLoaded&&adminList.length>before){play("c");showPraise("🛠️ NUEVO PAGO POR APROBAR",1500);}
+      adminLoaded=true;renderAdmin();
+    },e=>console.warn(e));
+  }
+}
+function refreshPendRow(){
+  const pend=myBuys.filter(b=>b.estado==="pendiente");
+  const row=document.getElementById("pendRow");if(!row)return;
+  row.style.display=pend.length?"flex":"none";
+  document.getElementById("pendRowTxt").textContent=pend.length===1?"1 pago en revisión":pend.length+" pagos en revisión";
+}
+
+async function confirmYape(){
+  const op=document.getElementById("yapeCode").value.trim().replace(/\s+/g,"");
+  const ym=document.getElementById("yapeMsg");ym.style.color="#dc2626";
+  if(!/^\d{4,}$/.test(op)){ym.textContent="Ingresa el número de operación de tu Yape (solo números).";return;}
+  if(!CLOUD){
+    ym.textContent="";closeM("payMod");
+    openPending({id:"",operacion:op,monedas:pendingCoins,precio:pendingPrice,creado:Date.now()-WAIT_MS,estado:"pendiente"});return;
+  }
+  if(!auth.currentUser){ym.textContent="Primero crea tu cuenta para que tus monedas lleguen a tu nombre.";setTimeout(()=>{closeM("payMod");openAuth();},1400);return;}
+  if(myBuys.some(b=>b.operacion===op)){ym.textContent="Ese número de operación ya fue enviado.";return;}
+  ym.style.color="#059669";ym.textContent="Enviando...";
+  try{
+    const d={uid:auth.currentUser.uid,nombre:user?user.name:"",email:auth.currentUser.email||"",monedas:pendingCoins,precio:pendingPrice,operacion:op,estado:"pendiente",acreditada:false,creado:Date.now()};
+    const ref=await db.collection("compras").add(d);
+    ym.textContent="";closeM("payMod");play("c");openPending({id:ref.id,...d});
+  }catch(e){ym.style.color="#dc2626";ym.textContent="No se pudo enviar. Revisa tu internet e intenta otra vez.";}
+}
+function payWithGooglePlay(){
+  document.getElementById("payNote").textContent="▶️ Google Play estará disponible pronto. Por ahora puedes pagar con Yape.";
+}
+
+function openPending(b){
+  if(!b)b=myBuys.filter(x=>x.estado==="pendiente").sort((a,c)=>c.creado-a.creado)[0];
+  if(!b)return;
+  curPend=b;curWA=b;closeM("shMod");
+  document.getElementById("pendTitle").textContent="⏳ Pago en revisión";
+  document.getElementById("pendInfo").innerHTML="Compra de <b>"+b.monedas+" 🪙</b> por <b>"+b.precio+"</b>.<br>Te llegarán apenas confirmemos tu Yape.";
+  document.getElementById("pendOp").textContent=b.operacion;
+  document.getElementById("pendId").textContent=b.id?"Código de compra: "+buyCode(b):"";
+  openM("pendMod");
+  clearInterval(pendTick);tickPend();pendTick=setInterval(tickPend,1000);
+}
+function tickPend(){
+  if(!document.getElementById("pendMod").classList.contains("on")||!curPend){clearInterval(pendTick);return;}
+  const left=WAIT_MS-(Date.now()-curPend.creado);
+  const w=document.getElementById("pendWait"),wa=document.getElementById("pendWa");
+  if(left>0){
+    const m=Math.floor(left/60000),s=Math.floor(left%60000/1000);
+    w.textContent="Si en "+m+":"+String(s).padStart(2,"0")+" no se aprueba, podrás enviarnos tu voucher por WhatsApp.";
+    wa.style.display="none";
+  }else{
+    w.textContent="¿Aún no llegan tus monedas? Envíanos la captura de tu voucher por WhatsApp y lo aprobamos.";
+    wa.style.display="block";
+  }
+}
+function showRejected(b){
+  curPend=null;curWA=b;clearInterval(pendTick);
+  document.getElementById("pendTitle").textContent="❌ Pago no encontrado";
+  document.getElementById("pendInfo").innerHTML="No encontramos tu Yape de <b>"+b.precio+"</b>.<br>Si sí pagaste, envíanos tu voucher y lo revisamos.";
+  document.getElementById("pendOp").textContent=b.operacion;
+  document.getElementById("pendId").textContent="Código de compra: "+buyCode(b);
+  document.getElementById("pendWait").textContent="";
+  document.getElementById("pendWa").style.display="block";
+  openM("pendMod");
+}
+function sendVoucherWA(){
+  const b=curWA;if(!b)return;
+  const msg="Hola, soy "+(user&&user.name?user.name:"un jugador")+" de *Juego de Letras*.\n"+
+    "Hice un Yape de "+b.precio+" por "+b.monedas+" monedas.\n"+
+    "N° de operación: "+b.operacion+
+    (b.id?"\nCódigo de compra: "+buyCode(b):"")+
+    (navigator.onLine&&user&&user.email?"\nCorreo: "+user.email:"")+
+    "\nAdjunto mi voucher 👇";
+  window.open("https://wa.me/"+SUPPORT_WA+"?text="+encodeURIComponent(msg),"_blank");
+}
+
+function openAdmin(){closeM("authMod");renderAdmin();openM("adminMod");}
+function renderAdmin(){
+  const c=document.getElementById("adminCount");if(c)c.textContent=adminList.length?"("+adminList.length+")":"";
+  const box=document.getElementById("adminList");if(!box)return;
+  if(!adminList.length){box.innerHTML='<p style="color:#94a3b8">No hay pagos pendientes 🎉</p>';return;}
+  box.innerHTML="";
+  adminList.forEach(b=>{
+    const mins=Math.max(0,Math.floor((Date.now()-b.creado)/60000));
+    const el=document.createElement("div");el.className="sitem";el.style.flexDirection="column";el.style.alignItems="stretch";
+    el.innerHTML='<div><b></b> · <span></span><br><small></small></div><div style="display:flex;gap:6px;margin-top:6px"><button class="btag" style="flex:1">✅ Aprobar</button><button class="btag" style="flex:1;background:#dc2626">❌ Rechazar</button></div>';
+    el.querySelector("b").textContent=b.precio+" → "+b.monedas+" 🪙";
+    el.querySelector("span").textContent=b.nombre||"Jugador";
+    el.querySelector("small").textContent="Op: "+b.operacion+" · Código: "+buyCode(b)+" · hace "+mins+" min"+(navigator.onLine&&b.email?" · "+b.email:"");
+    const bt=el.querySelectorAll("button");
+    bt[0].onclick=()=>decideBuy(b.id,"aprobada",bt[0]);
+    bt[1].onclick=()=>decideBuy(b.id,"rechazada",bt[1]);
+    box.appendChild(el);
+  });
+}
+function decideBuy(id,estado,btn){
+  if(!btn.dataset.sure){
+    btn.dataset.sure="1";const old=btn.textContent;btn.textContent="¿Seguro? Toca otra vez";
+    setTimeout(()=>{if(btn.isConnected){btn.dataset.sure="";btn.textContent=old;}},3000);return;
+  }
+  btn.disabled=true;
+  db.collection("compras").doc(id).update({estado,revisado:Date.now()})
+    .then(()=>showPraise(estado==="aprobada"?"✅ PAGO APROBADO":"❌ PAGO RECHAZADO",1100))
+    .catch(()=>{btn.disabled=false;showPraise("⚠️ No se pudo guardar",1200);});
+}
+function watchAd(){
+  openM("adMod");const f=document.getElementById("pf");f.style.width="0%";let p=0;
+  const t=setInterval(()=>{
+    p+=10;f.style.width=p+"%";
+    if(p>=100){clearInterval(t);closeM("adMod");coins+=50;hud();play("c");confetti(30);showPraise("🎬 +50 MONEDAS GRATIS",1200);}
+  },240);
+}
+
+function openModes(){
+  const onlineNow=navigator.onLine;
+  document.getElementById("onlineStatusTxt").textContent=onlineNow
+    ?"Conectado • Elige jugar solo, invitar directo o retar a la CPU:"
+    :"Sin conexión • Juega Solo o reta a la CPU:";
+  openM("modeMod");
+}
+function setSoloMode(){
+  if(typeof window.__leaveLudoRoom==="function")window.__leaveLudoRoom();
+  closeM("modeMod");clearInterval(vi);clearInterval(ri);
+  gameMode="solo";
+  document.getElementById("modeBtn").textContent="🎮 Solo";
+  document.getElementById("vsb").classList.remove("on");
+  init(true);
+}
+function startBotMatch(diffLevel){
+  if(typeof window.__leaveLudoRoom==="function")window.__leaveLudoRoom();
+  closeM("modeMod");closeM("winMod");clearInterval(vi);clearInterval(ri);
+  gameMode="cpu";
+  cpuDiff=diffLevel||cpuDiff;
+  const cfg=CPU_LEVELS[cpuDiff];
+  vt=cfg.time;
+  document.getElementById("modeBtn").textContent="🤖 Nv."+cpuDiff;
+  document.getElementById("rn").textContent=cfg.name;
+  document.getElementById("vt").textContent="⏱️ "+vt+"s";
+  document.getElementById("vsb").classList.add("on");
+  init(true);
+  updVS();
+
+  vi=setInterval(()=>{
+    if(document.querySelector(".mod.on"))return;
+    vt--;
+    document.getElementById("vt").textContent="⏱️ "+vt+"s";
+    if(vt<=0)endRound(found.length>=cpuFound.length);
+  },1000);
+
+  ri=setInterval(()=>{
+    if(document.querySelector(".mod.on"))return;
+    cpuFindNextWord();
+  },cfg.interval);
+}
+
+function openInviteModal(){
+  closeM("modeMod");
+  openM("invMod");
+}
+function sendWhatsAppPlayStore(){
+  const msg="¡Hola! Descarga *Juego de Letras* (creado por Service Criskat S.A) desde Google Play Store y juguemos: "+PLAYSTORE_URL;
+  window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank");
+}
+function sendWhatsAppDirectApk(){
+  const msg="¡Hola! Descarga e instala *Juego de Letras* (creado por Service Criskat S.A) desde el enlace directo y juguemos: "+APK_DIRECT_URL;
+  window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank");
+}
+
+function nextLvl(){
+  closeM("winMod");
+  if(gameMode==="cpu"){lvl++;startBotMatch(cpuDiff);}
+  else if(gameMode==="online"&&typeof window.__nextLudoMatch==="function"){window.__nextLudoMatch();}
+  else{lvl++;hud();init(true);}
+  setTimeout(()=>play("start"),250);
+}
+
+gr.addEventListener("touchstart",e=>{e.preventDefault();down(e.touches[0].clientX,e.touches[0].clientY);},{passive:false});
+gr.addEventListener("touchmove",e=>{e.preventDefault();move(e.touches[0].clientX,e.touches[0].clientY);},{passive:false});
+gr.addEventListener("touchend",up);
+gr.addEventListener("mousedown",e=>down(e.clientX,e.clientY));
+window.addEventListener("mousemove",e=>move(e.clientX,e.clientY));
+window.addEventListener("mouseup",up);
+window.addEventListener("resize",rsz);
+
+try{syncAudioBtns();}catch(e){console.warn(e);}
+try{loadProgress();}catch(e){console.warn(e);}
+try{init(false);}catch(e){console.warn(e);}
+hideSplashNow();
+</script>
+
+<script>
+(function(){
+  const banner=document.getElementById("offline-banner");
+  const exitMod=document.getElementById("exitMod");
+  let hideTimer=null;
+
+  function hideEmailWhenOffline(){
+    if(navigator.onLine)return;
+    const sub=document.getElementById("authSub");
+    if(sub&&sub.textContent.includes("@"))sub.textContent="Sin conexión • Progreso guardado en este equipo";
+    document.querySelectorAll("#authMod p, #authMod small, #pendMod p, #pendMod small, #offline-banner").forEach(el=>{
+      if(el.textContent&&el.textContent.includes("@")){
+        el.textContent=el.textContent.replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi,"");
+      }
+    });
+  }
+
+  function updateConnectionBanner(){
+    hideEmailWhenOffline();
+    if(!banner)return;
+    clearTimeout(hideTimer);
+    if(!navigator.onLine){
+      banner.style.background="#d93025";
+      banner.style.borderColor="#fecaca";
+      banner.textContent="⚠️ Sin Internet: cuando te conectes se guardarán tus avances";
+      banner.style.display="block";
+    }else if(banner.style.display==="block"){
+      banner.style.background="#188038";
+      banner.style.borderColor="#bbf7d0";
+      banner.textContent="✅ Conectado: avances sincronizados";
+      hideTimer=setTimeout(()=>{banner.style.display="none";},3000);
+    }
+  }
+
+  window.openExitModal=function(){
+    hideEmailWhenOffline();
+    if(exitMod)exitMod.classList.add("on");
+  };
+
+  window.closeExitModal=function(){
+    if(exitMod)exitMod.classList.remove("on");
+    try{history.pushState({jlApp:1},"",location.href);}catch(e){}
+  };
+
+  window.confirmExitApp=function(){
+    if(exitMod)exitMod.classList.remove("on");
+    try{
+      if(typeof window.__leaveLudoRoom==="function")window.__leaveLudoRoom();
+      if(db&&window.__jlMyId){
+        db.collection("sala_online").doc(window.__jlMyId).delete().catch(()=>{});
+      }
+    }catch(e){}
+    document.body.innerHTML='<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100dvh;background:#0f172a;color:#fff;text-align:center;padding:24px;font-family:system-ui,sans-serif"><h2>👋 Saliste de Juego de Letras</h2><p style="color:#94a3b8">Ya puedes cerrar esta pestaña o ventana.</p><button onclick="location.reload()" style="margin-top:12px;padding:10px 18px;border:none;border-radius:12px;background:#10b981;color:#fff;font-weight:800">Volver a abrir</button></div>';
+    try{window.close();}catch(e){}
+  };
+
+  const prevOpenAuth=window.openAuth;
+  window.openAuth=function(){
+    if(typeof prevOpenAuth==="function")prevOpenAuth();
+    hideEmailWhenOffline();
+  };
+
+  window.addEventListener("offline",updateConnectionBanner);
+  window.addEventListener("online",updateConnectionBanner);
+  updateConnectionBanner();
+  setInterval(hideEmailWhenOffline,1000);
+
+  try{
+    history.pushState({jlApp:1},"",location.href);
+    window.addEventListener("popstate",function(){
+      if(exitMod&&exitMod.classList.contains("on")){
+        closeExitModal();
+        return;
+      }
+      openExitModal();
+    });
+  }catch(e){}
+})();
+</script>
+
+<script>
+(function(){
+  const ROOM_COL="sala_online";
+  const INV_COL="invitaciones_online";
+  const LUDO_COL="partidas_ludo";
+  const devId=localStorage.getItem("jl_dev_id")||(function(){const id=Math.random().toString(36).slice(2,10);localStorage.setItem("jl_dev_id",id);return id;})();
+  const myId="jl_"+(user&&user.id?user.id:("dev_"+devId));
+  window.__jlMyId=myId;
+
+  let myGender=localStorage.getItem("jl_gender")||"";
+  let editGenderVal=myGender;
+  let customSite=localStorage.getItem("jl_custom_site")||"";
+  let roomUnsub=null,invUnsub=null,ludoUnsub=null,beatTimer=null;
+  let onlinePlayers=[],pendingInvite=null,activeLudoCode="",appliedWords=new Set(),lastChatId="",worldOpen=false;
+
+  const COUNTRY_FLAGS={
+    "peru":"🇵🇪","perú":"🇵🇪","mexico":"🇲🇽","méxico":"🇲🇽","colombia":"🇨🇴",
+    "argentina":"🇦🇷","chile":"🇨🇱","ecuador":"🇪🇨","espana":"🇪🇸","españa":"🇪🇸",
+    "estados unidos":"🇺🇸","usa":"🇺🇸","eeuu":"🇺🇸","venezuela":"🇻🇪","bolivia":"🇧🇴",
+    "uruguay":"🇺🇾","paraguay":"🇵🇾","brasil":"🇧🇷","brazil":"🇧🇷","costa rica":"🇨🇷",
+    "panama":"🇵🇦","panamá":"🇵🇦","guatemala":"🇬🇹","honduras":"🇭🇳","el salvador":"🇸🇻",
+    "nicaragua":"🇳🇮","republica dominicana":"🇩🇴","república dominicana":"🇩🇴",
+    "puerto rico":"🇵🇷","cuba":"🇨🇺","canada":"🇨🇦","canadá":"🇨🇦","francia":"🇫🇷",
+    "italia":"🇮🇹","alemania":"🇩🇪","reino unido":"🇬🇧"
+  };
+
+  function normTxt(s){
+    return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
+  }
+
+  function getCountryFlag(sitioTxt){
+    const raw=String(sitioTxt||"").trim();
+    if(!raw)return "🌐";
+    const parts=raw.split("•").map(x=>normTxt(x));
+    for(const part of parts){
+      if(COUNTRY_FLAGS[part])return COUNTRY_FLAGS[part];
+      for(const k in COUNTRY_FLAGS){
+        if(part.includes(k))return COUNTRY_FLAGS[k];
+      }
+    }
+    const full=normTxt(raw);
+    for(const k in COUNTRY_FLAGS){
+      if(full.includes(k))return COUNTRY_FLAGS[k];
+    }
+    return "🌐";
+  }
+
+  function proximityRank(player, mySite){
+    const pSite=normTxt(player.sitio);
+    const mSite=normTxt(mySite);
+    if(mSite&&pSite===mSite)return 0;
+    const pCountry=normTxt((player.sitio||"").split("•")[0]);
+    const mCountry=normTxt((mySite||"").split("•")[0]);
+    if(mCountry&&pCountry&&pCountry===mCountry)return 1;
+    return 2;
+  }
+
+  function proximityBadge(rank){
+    if(rank===0)return " • 📍 Muy cerca";
+    if(rank===1)return " • 🏠 Mismo país";
+    return " • ✈️ Otro lugar";
+  }
+
+  function autoDetectSite(){
+    try{
+      const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";
+      if(tz.includes("Lima"))return "Perú • Lima";
+      if(tz.includes("Bogota"))return "Colombia • Bogotá";
+      if(tz.includes("Mexico"))return "México • CDMX";
+      if(tz.includes("Buenos_Aires")||tz.includes("Argentina"))return "Argentina • Buenos Aires";
+      if(tz.includes("Santiago"))return "Chile • Santiago";
+      if(tz.includes("Madrid"))return "España • Madrid";
+      if(tz.includes("New_York"))return "Estados Unidos • Nueva York";
+      if(tz.includes("Los_Angeles"))return "Estados Unidos • Los Ángeles";
+      return tz.split("/").pop().replace(/_/g," ")||"Perú • Lima";
+    }catch(e){return "Perú • Lima";}
+  }
+
+  function detectSite(){
+    return (customSite&&customSite.trim())?customSite.trim():autoDetectSite();
+  }
+  window.getActiveSite=detectSite;
+
+  window.setGenderPref=function(g){
+    myGender=g||"";
+    localStorage.setItem("jl_gender",myGender);
+    const n=document.getElementById("genNone"),m=document.getElementById("genM"),f=document.getElementById("genF");
+    if(n)n.classList.toggle("on",myGender==="");
+    if(m)m.classList.toggle("on",myGender==="Hombre");
+    if(f)f.classList.toggle("on",myGender==="Mujer");
+    heartbeat();
+  };
+  window.setGenderPref(myGender);
+
+  window.setEditGender=function(g){
+    editGenderVal=g||"";
+    const n=document.getElementById("editGenNone"),m=document.getElementById("editGenM"),f=document.getElementById("editGenF");
+    if(n)n.classList.toggle("on",editGenderVal==="");
+    if(m)m.classList.toggle("on",editGenderVal==="Hombre");
+    if(f)f.classList.toggle("on",editGenderVal==="Mujer");
+  };
+
+  window.openEditProfile=function(){
+    document.getElementById("loggedPanel").style.display="none";
+    document.getElementById("loginPanel").style.display="none";
+    document.getElementById("editProfilePanel").style.display="block";
+    document.getElementById("editProfileMsg").textContent="";
+    document.getElementById("editNick").value=(user&&user.name)?user.name:myName();
+    document.getElementById("editSite").value=detectSite();
+    window.setEditGender(localStorage.getItem("jl_gender")||"");
+    openM("authMod");
+  };
+
+  window.useAutoLocationInEditor=function(){
+    const autoS=autoDetectSite();
+    document.getElementById("editSite").value=autoS;
+    const msg=document.getElementById("editProfileMsg");
+    msg.style.color="#059669";
+    msg.textContent="Ubicación automática detectada: "+autoS;
+  };
+
+  window.saveProfileChanges=async function(){
+    const nick=document.getElementById("editNick").value.trim();
+    const siteVal=document.getElementById("editSite").value.trim()||autoDetectSite();
+    const msg=document.getElementById("editProfileMsg");
+    if(!nick){
+      msg.style.color="#dc2626";
+      msg.textContent="Escribe un apodo válido.";
+      return;
+    }
+
+    customSite=(siteVal===autoDetectSite())?"":siteVal;
+    if(customSite)localStorage.setItem("jl_custom_site",customSite);
+    else localStorage.removeItem("jl_custom_site");
+
+    window.setGenderPref(editGenderVal);
+
+    if(user){
+      user.name=nick;
+      localStorage.setItem("jl_user",JSON.stringify(user));
+    }else{
+      user={id:"dev_"+devId,name:nick,email:"",provider:"Local",cloud:0};
+      localStorage.setItem("jl_user",JSON.stringify(user));
+    }
+
+    if(typeof updateUserBtn==="function")updateUserBtn();
+    if(typeof saveProgress==="function")saveProgress();
+
+    if(CLOUD&&auth&&auth.currentUser){
+      try{await auth.currentUser.updateProfile({displayName:nick});}catch(e){}
+      try{
+        await db.collection("jugadores").doc(auth.currentUser.uid).set({
+          nombre:nick,
+          sitio:detectSite(),
+          genero:myGender,
+          actualizado:Date.now()
+        },{merge:true});
+      }catch(e){}
+    }
+
+    await heartbeat();
+    renderOnlineList();
+    msg.style.color="#059669";
+    msg.textContent="✅ Perfil guardado.";
+    setTimeout(()=>{
+      closeM("authMod");
+      showPraise("✅ PERFIL ACTUALIZADO",1200);
+    },350);
+  };
+
+  function myName(){
+    return (user&&user.name)?user.name:("Jugador_"+myId.slice(-4));
+  }
+
+  function initLetter(nameTxt){
+    const clean=(nameTxt||"J").trim();
+    return (clean[0]||"J").toUpperCase();
+  }
+
+  function genShortCode(){
+    const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    let out="";
+    for(let i=0;i<4;i++)out+=chars[Math.floor(Math.random()*chars.length)];
+    return out;
+  }
+
+  function ludoErr(t){
+    const el=document.getElementById("ludoErrMsg");
+    if(el)el.textContent=t||"";
+  }
+
+  function explainErr(e){
+    const code=(e&&e.code)||"";
+    if(code==="permission-denied")return "Permiso denegado en Firestore. Revisa las Reglas y toca Publicar.";
+    if(code==="unavailable")return "Sin conexión con Firestore. Revisa tu internet o VPN/DNS.";
+    if(code==="not-found")return "Base de datos no encontrada en Firebase.";
+    return "Error al conectar ("+(code||"red")+").";
+  }
+
+  function refreshScoreAndAdvantage(rivalLabel){
+    const yScore=found.length;
+    const rScore=cpuFound.length;
+    const myIni=initLetter(myName());
+    const rivIni=initLetter(rivalLabel||document.getElementById("rn").textContent||"Rival");
+    document.getElementById("yn").textContent=myIni+" ("+myName()+")";
+    document.getElementById("rn").textContent=rivIni+" ("+(rivalLabel||document.getElementById("rn").textContent||"Rival")+")";
+    document.getElementById("ys").textContent=yScore;
+    document.getElementById("rs").textContent=rScore;
+
+    const t=placed.length||6;
+    document.getElementById("yb").style.width=(yScore/t*50)+"%";
+    document.getElementById("rb").style.width=(rScore/t*50)+"%";
+
+    const diff=yScore-rScore;
+    const stEl=document.getElementById("vsStatus");
+    const advEl=document.getElementById("vsAdv");
+    if(diff>0){
+      stEl.textContent="🟢 "+myIni+" gana "+yScore+" a "+rScore;
+      stEl.style.color="#34d399";
+      if(advEl)advEl.textContent="Ventaja de "+myIni+": +"+diff+" palabra"+(diff===1?"":"s");
+    }else if(diff<0){
+      const absD=Math.abs(diff);
+      stEl.textContent="🔴 "+rivIni+" gana "+rScore+" a "+yScore;
+      stEl.style.color="#fb7185";
+      if(advEl)advEl.textContent="Ventaja de "+rivIni+": +"+absD+" palabra"+(absD===1?"":"s");
+    }else{
+      stEl.textContent="⚖️ Empate "+yScore+" - "+rScore;
+      stEl.style.color="#fde047";
+      if(advEl)advEl.textContent="Sin ventaja (empate)";
+    }
+  }
+
+  const prevUpdVS=window.updVS;
+  window.updVS=function(){
+    if(typeof prevUpdVS==="function")prevUpdVS();
+    refreshScoreAndAdvantage();
+  };
+
+  const prevEndRound=window.endRound;
+  window.endRound=function(won){
+    if(gameMode==="online"){
+      clearInterval(vi);clearInterval(ri);
+      const didWin=found.length>cpuFound.length;
+      const isTie=found.length===cpuFound.length;
+      setTimeout(()=>{
+        play("w");confetti(65);
+        const rewardCoins=didWin?50:(isTie?20:15);
+        coins+=rewardCoins;
+        wisdom+=didWin?5:2;
+        if(didWin)lvl++;
+        hud();
+
+        document.getElementById("winBanner").textContent=didWin?"¡GANASTE LA PARTIDA!":(isTie?"¡EMPATE!":"¡PARTIDA TERMINADA!");
+        document.getElementById("winSub").textContent="Tú: "+found.length+"  vs  Rival: "+cpuFound.length+" • +"+rewardCoins+" 🪙"+(didWin?" • Subiste a Nivel "+(lvl+1):"");
+        document.getElementById("wisScore").textContent=wisdom;
+        document.getElementById("wisTree").textContent=wisdom<25?"🌱":(wisdom<45?"🌿":(wisdom<70?"🌳":"🌸"));
+        const progDisp=chestProg===0?6:chestProg;
+        document.getElementById("giftFill").style.width=(progDisp/6*100)+"%";
+        document.getElementById("giftTxt").textContent="Nivel actual: "+(lvl+1)+" • Monedas ganadas: +"+rewardCoins+" 🪙";
+        openM("winMod");
+      },350);
+      return;
+    }
+    if(typeof prevEndRound==="function")prevEndRound(won);
+  };
+
+  window.toggleWorldFolder=function(){
+    worldOpen=!worldOpen;
+    const body=document.getElementById("worldFolderBody");
+    const arr=document.getElementById("worldFolderArrow");
+    if(body)body.classList.toggle("open",worldOpen);
+    if(arr)arr.textContent=worldOpen?"▲":"▼";
+  };
+
+  function buildPlayerCard(p, mySite, showProx){
+    const card=document.createElement("div");
+    card.className="online-card";
+
+    const flag=getCountryFlag(p.sitio);
+    const rank=proximityRank(p, mySite);
+    const genLabel=p.genero?(p.genero==="Hombre"?"♂️ Hombre":(p.genero==="Mujer"?"♀️ Mujer":p.genero)):"Género no indicado";
+    const proxTxt=showProx?proximityBadge(rank):"";
+
+    const info=document.createElement("div");
+    const b=document.createElement("b");
+    b.innerHTML='<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#22c55e;flex:0 0 auto"></span><span>'+(p.nombre||"Jugador")+'</span><span style="font-size:15px">'+flag+'</span>';
+
+    const sm=document.createElement("small");
+    sm.textContent=flag+" "+(p.sitio||"En línea")+" • "+genLabel+" • ⭐ Nv."+(p.nivel||1)+proxTxt;
+
+    info.appendChild(b);
+    info.appendChild(sm);
+
+    const btn=document.createElement("button");
+    btn.className="inv-mini";
+    btn.textContent="⚔️ Invitar";
+    btn.onclick=()=>sendDirectInvite(p);
+
+    card.appendChild(info);
+    card.appendChild(btn);
+    return card;
+  }
+
+  function renderOnlineList(){
+    const cntEl=document.getElementById("realOnlineCount");
+    const listEl=document.getElementById("onlinePlayersList");
+    const statusEl=document.getElementById("onlineStatusTxt");
+    if(!cntEl||!listEl)return;
+
+    if(!navigator.onLine){
+      cntEl.textContent="0";
+      if(statusEl)statusEl.textContent="Sin conexión • Juega Solo o reta a la CPU:";
+      listEl.innerHTML='<div class="sitem"><div><b>Sin conexión a internet</b><br><small>Conéctate para ver quién está en línea</small></div></div>';
+      return;
+    }
+
+    if(!CLOUD||!db){
+      cntEl.textContent="1";
+      const f=getCountryFlag(detectSite());
+      listEl.innerHTML='<div class="sitem"><div><b>'+myName()+' '+f+'</b><br><small>'+f+' '+detectSite()+' • Nivel '+(lvl+1)+'</small></div></div>';
+      return;
+    }
+
+    const active=onlinePlayers.filter(p=>p&&p.id);
+    cntEl.textContent=String(active.length);
+    const others=active.filter(p=>p.id!==myId);
+    const mySite=detectSite();
+
+    const sortedOthers=[...others].sort((a,b)=>{
+      const rA=proximityRank(a,mySite);
+      const rB=proximityRank(b,mySite);
+      if(rA!==rB)return rA-rB;
+      return (b.visto||0)-(a.visto||0);
+    });
+
+    const top5=sortedOthers.slice(0,5);
+
+    if(statusEl){
+      statusEl.textContent=others.length>0
+        ?"🟢 "+active.length+" en línea (mostrando top 5 cerca de ti):"
+        :"🟢 "+active.length+" en línea • Toca Invitar para conectar:";
+    }
+
+    listEl.innerHTML="";
+    if(!top5.length){
+      const myFlag=getCountryFlag(mySite);
+      const emptyCard=document.createElement("div");
+      emptyCard.className="sitem";
+      emptyCard.innerHTML='<div><b>'+myName()+' '+myFlag+'</b><br><small>'+myFlag+' '+mySite+' • Nivel '+(lvl+1)+'</small></div><button class="btag" style="background:#25d366" onclick="openInviteModal()">Invitar</button>';
+      listEl.appendChild(emptyCard);
+    }else{
+      top5.forEach(p=>listEl.appendChild(buildPlayerCard(p,mySite,false)));
+    }
+
+    const folder=document.createElement("div");
+    folder.className="world-folder";
+
+    const headBtn=document.createElement("button");
+    headBtn.type="button";
+    headBtn.className="world-head";
+    headBtn.onclick=window.toggleWorldFolder;
+    headBtn.innerHTML='<span>🌍 Conectados en el mundo ('+active.length+')</span><span id="worldFolderArrow">'+(worldOpen?"▲":"▼")+'</span>';
+
+    const subInfo=document.createElement("div");
+    subInfo.className="world-sub";
+    subInfo.textContent="Ordenados del más cercano al más lejano";
+
+    const body=document.createElement("div");
+    body.id="worldFolderBody";
+    body.className="world-body"+(worldOpen?" open":"");
+
+    if(!sortedOthers.length){
+      const onlyMe=document.createElement("div");
+      onlyMe.style.fontSize="11.5px";
+      onlyMe.style.color="#475569";
+      onlyMe.style.fontWeight="700";
+      onlyMe.textContent="Solo tú estás conectado ahora mismo ("+myName()+").";
+      body.appendChild(onlyMe);
+    }else{
+      sortedOthers.forEach(p=>body.appendChild(buildPlayerCard(p,mySite,true)));
+    }
+
+    folder.appendChild(headBtn);
+    folder.appendChild(subInfo);
+    folder.appendChild(body);
+    listEl.appendChild(folder);
+  }
+
+  function renderSharedBoard(bState, targetLvl){
+    G=bState.gSize;
+    placed=bState.placed;
+    grid=bState.grid;
+    hiddenWords=new Set();
+
+    const pct=(94 - Math.min(22, targetLvl*1.85)).toFixed(2);
+    document.getElementById("lt").textContent="⚔️ En línea • Nivel "+(targetLvl+1);
+    document.getElementById("subInfo").textContent="Mismo orden en ambos equipos • "+pct+"% resuelto";
+    document.getElementById("cn").textContent=bState.cat;
+    document.getElementById("df").textContent=bState.lbl;
+
+    const wl=document.getElementById("wl");wl.innerHTML="";
+    bState.sortedWords.forEach(w=>{
+      const s=document.createElement("span");
+      s.className="wi";
+      s.id="w-"+w;
+      s.textContent=w;
+      wl.appendChild(s);
+    });
+    drawGrid();setTimeout(rsz,50);
+  }
+
+  function subscribeLudoRoom(code){
+    if(ludoUnsub){ludoUnsub();ludoUnsub=null;}
+    if(!CLOUD||!db||!code)return;
+    activeLudoCode=code;
+    window.__ludoRoomCode=code;
+    appliedWords=new Set();
+    lastChatId="";
+
+    ludoUnsub=db.collection(LUDO_COL).doc(code).onSnapshot(snap=>{
+      if(!snap.exists)return;
+      const data=snap.data();
+      if(data.guestId&&data.guestId!==myId&&data.hostId===myId&&gameMode!=="online"){
+        startSyncedMatch(data, data.guestName||"Rival");
+        return;
+      }
+
+      if(data.lastChat&&data.lastChat.id&&data.lastChat.id!==lastChatId){
+        lastChatId=data.lastChat.id;
+        const cEl=document.getElementById("chatLast");
+        const senderIni=initLetter(data.lastChat.fromName||"Rival");
+        if(cEl)cEl.textContent="💬 "+senderIni+" ("+(data.lastChat.fromName||"Jugador")+"): "+data.lastChat.text;
+        if(data.lastChat.fromId!==myId)play("c");
+      }
+
+      if(gameMode!=="online")return;
+
+      const rivalName=(data.hostId===myId)?(data.guestName||"Rival"):(data.hostName||"Rival");
+      const list=Array.isArray(data.encontradas)?data.encontradas:[];
+      list.forEach(item=>{
+        if(!item||!item.palabra||appliedWords.has(item.palabra))return;
+        appliedWords.add(item.palabra);
+        if(item.porId===myId)return;
+
+        const m=placed.find(p=>p.w===item.palabra);
+        if(m&&!cpuFound.some(f=>f.w===m.w)){
+          cpuFound.push(m);
+          const we=document.getElementById("w-"+m.w);
+          if(we){
+            we.textContent=m.w+" • "+initLetter(item.porNombre||rivalName);
+            we.classList.remove("hid");
+            we.classList.add("cpu-ok");
+          }
+          hl();
+          refreshScoreAndAdvantage(rivalName);
+          play("cpu");
+          showPraise("⚡ "+initLetter(item.porNombre||rivalName)+" halló "+m.w,900);
+          checkAllDone();
+        }
+      });
+    },e=>ludoErr(explainErr(e)));
+  }
+
+  function startSyncedMatch(roomData, rivalName){
+    clearInterval(vi);clearInterval(ri);
+    gameMode="online";
+    const matchLvl=typeof roomData.lvl==="number"?roomData.lvl:lvl;
+    lvl=matchLvl;
+    vt=roomData.timeLeft||75;
+    document.getElementById("modeBtn").textContent="⚔️ Online";
+    document.getElementById("vt").textContent="⏱️ "+vt+"s";
+    document.getElementById("vsb").classList.add("on");
+
+    found=[];cpuFound=[];hint=null;streak=0;
+    const bState=buildBoardForLevel(matchLvl,false);
+    renderSharedBoard(bState,matchLvl);
+    refreshScoreAndAdvantage(rivalName);
+    closeM("modeMod");
+    closeM("inviteReqMod");
+    showPraise("⚔️ ¡Conectados en partida!",1300);
+
+    const existing=Array.isArray(roomData.encontradas)?roomData.encontradas:[];
+    existing.forEach(item=>{
+      if(!item||!item.palabra||appliedWords.has(item.palabra))return;
+      appliedWords.add(item.palabra);
+      const m=placed.find(p=>p.w===item.palabra);
+      if(m){
+        if(item.porId===myId)found.push(m);
+        else cpuFound.push(m);
+        const we=document.getElementById("w-"+m.w);
+        if(we){
+          we.textContent=item.porId===myId?m.w:(m.w+" • "+initLetter(item.porNombre||rivalName));
+          we.classList.remove("hid");
+          we.classList.add(item.porId===myId?"ok":"cpu-ok");
+        }
+      }
+    });
+    hl();refreshScoreAndAdvantage(rivalName);
+
+    vi=setInterval(()=>{
+      if(document.querySelector(".mod.on"))return;
+      vt--;
+      document.getElementById("vt").textContent="⏱️ "+vt+"s";
+      if(vt<=0)endRound(found.length>cpuFound.length);
+    },1000);
+  }
+
+  window.sendQuickChat=function(txt){
+    if(!activeLudoCode||!CLOUD||!db||!txt)return;
+    const msgObj={
+      id:myId+"_"+Date.now()+"_"+Math.random().toString(36).slice(2,6),
+      fromId:myId,
+      fromName:myName(),
+      text:txt,
+      t:Date.now()
+    };
+    db.collection(LUDO_COL).doc(activeLudoCode).set({lastChat:msgObj},{merge:true}).catch(()=>{});
+  };
+
+  window.sendRoomChat=function(){
+    const inp=document.getElementById("chatInp");
+    if(!inp)return;
+    const val=inp.value.trim();
+    if(!val)return;
+    inp.value="";
+    window.sendQuickChat(val);
+  };
+
+  window.__publishLudoWord=function(wordTxt){
+    if(gameMode!=="online"||!activeLudoCode||!CLOUD||!db)return;
+    appliedWords.add(wordTxt);
+    const ref=db.collection(LUDO_COL).doc(activeLudoCode);
+    db.runTransaction(async tx=>{
+      const doc=await tx.get(ref);
+      if(!doc.exists)return;
+      const cur=Array.isArray(doc.data().encontradas)?doc.data().encontradas:[];
+      if(cur.some(x=>x.palabra===wordTxt))return;
+      cur.push({palabra:wordTxt,porId:myId,porNombre:myName(),t:Date.now()});
+      tx.update(ref,{encontradas:cur});
+    }).catch(()=>{});
+  };
+
+  window.__nextLudoMatch=function(){
+    if(!activeLudoCode||!CLOUD||!db)return;
+    const fresh={
+      code:activeLudoCode,
+      lvl:lvl,
+      timeLeft:75,
+      encontradas:[],
+      actualizado:Date.now()
+    };
+    const rivLabel=document.getElementById("rn").textContent||"Rival";
+    db.collection(LUDO_COL).doc(activeLudoCode).set(fresh,{merge:true}).then(()=>{
+      startSyncedMatch({
+        code:activeLudoCode,
+        lvl:lvl,
+        timeLeft:75,
+        hostId:myId,
+        hostName:myName(),
+        guestName:rivLabel,
+        encontradas:[]
+      },rivLabel);
+    }).catch(()=>{});
+  };
+
+  window.__leaveLudoRoom=function(){
+    if(ludoUnsub){ludoUnsub();ludoUnsub=null;}
+    activeLudoCode="";
+    window.__ludoRoomCode="";
+  };
+
+  window.createLudoRoom=async function(forcedCode, silent){
+    ludoErr("");
+    if(!navigator.onLine){ludoErr("Sin conexión a internet.");return null;}
+    if(!CLOUD||!db){ludoErr("Firebase no inicializó en esta página.");return null;}
+    const code=(forcedCode||genShortCode()).toUpperCase();
+    try{
+      const docData={
+        code:code,
+        hostId:myId,
+        hostName:myName(),
+        hostSite:detectSite(),
+        guestId:"",
+        guestName:"",
+        lvl:lvl,
+        timeLeft:75,
+        encontradas:[],
+        estado:"esperando",
+        creado:Date.now()
+      };
+      await db.collection(LUDO_COL).doc(code).set(docData);
+      subscribeLudoRoom(code);
+      if(!silent){play("c");showPraise("⚔️ Sala lista",1000);}
+      return code;
+    }catch(e){
+      ludoErr(explainErr(e));
+      return null;
+    }
+  };
+
+  window.joinLudoRoomByCode=async function(rawCode){
+    ludoErr("");
+    const code=(rawCode||"").trim().toUpperCase();
+    if(!code||code.length<3){ludoErr("Código inválido.");return;}
+    if(!navigator.onLine){ludoErr("Sin conexión a internet.");return;}
+    if(!CLOUD||!db){ludoErr("Firebase no inicializó en esta página.");return;}
+    try{
+      const ref=db.collection(LUDO_COL).doc(code);
+      const snap=await ref.get();
+      if(!snap.exists){ludoErr("La invitación expiró o no existe.");return;}
+      const data=snap.data();
+      await ref.update({
+        guestId:myId,
+        guestName:myName(),
+        estado:"jugando"
+      });
+      subscribeLudoRoom(code);
+      startSyncedMatch({...data,guestId:myId,guestName:myName()},data.hostName||"Rival");
+    }catch(e){
+      ludoErr(explainErr(e));
+    }
+  };
+
+  window.sendDirectInvite=async function(target){
+    if(!target||!target.id||!CLOUD||!db)return;
+    const code=await window.createLudoRoom(null,true);
+    if(!code)return;
+    try{
+      await db.collection(INV_COL).add({
+        fromId:myId,
+        fromName:myName(),
+        fromSite:detectSite(),
+        fromLevel:lvl+1,
+        toId:target.id,
+        roomCode:code,
+        estado:"pendiente",
+        creado:Date.now()
+      });
+      closeM("modeMod");
+      showPraise("📨 Invitación enviada a "+(target.nombre||"jugador"),1400);
+    }catch(e){
+      ludoErr(explainErr(e));
+    }
+  };
+
+  window.acceptOnlineInvite=async function(){
+    if(!pendingInvite)return;
+    const inv=pendingInvite;
+    pendingInvite=null;
+    closeM("inviteReqMod");
+    if(CLOUD&&db&&inv.id){
+      db.collection(INV_COL).doc(inv.id).update({estado:"aceptada"}).catch(()=>{});
+    }
+    if(inv.roomCode){
+      await window.joinLudoRoomByCode(inv.roomCode);
+    }
+  };
+
+  window.declineOnlineInvite=function(){
+    if(pendingInvite&&CLOUD&&db&&pendingInvite.id){
+      db.collection(INV_COL).doc(pendingInvite.id).update({estado:"rechazada"}).catch(()=>{});
+    }
+    pendingInvite=null;
+    closeM("inviteReqMod");
+  };
+
+  async function heartbeat(){
+    if(!navigator.onLine||!CLOUD||!db)return;
+    try{
+      await db.collection(ROOM_COL).doc(myId).set({
+        id:myId,
+        nombre:myName(),
+        sitio:detectSite(),
+        genero:myGender,
+        nivel:lvl+1,
+        visto:Date.now()
+      },{merge:true});
+    }catch(e){
+      ludoErr(explainErr(e));
+    }
+  }
+
+  function startPresence(){
+    if(!CLOUD||!db){renderOnlineList();return;}
+    heartbeat();
+    clearInterval(beatTimer);
+    beatTimer=setInterval(heartbeat,10000);
+    if(!roomUnsub){
+      roomUnsub=db.collection(ROOM_COL).onSnapshot(qs=>{
+        const now=Date.now();
+        onlinePlayers=qs.docs.map(d=>d.data()).filter(p=>Math.abs(now-(p.visto||0))<180000);
+        ludoErr("");
+        renderOnlineList();
+      },e=>ludoErr(explainErr(e)));
+    }
+    if(!invUnsub){
+      invUnsub=db.collection(INV_COL).where("toId","==",myId).where("estado","==","pendiente").onSnapshot(qs=>{
+        qs.docChanges().forEach(ch=>{
+          if(ch.type==="added"){
+            const inv={id:ch.doc.id,...ch.doc.data()};
+            pendingInvite=inv;
+            document.getElementById("inviteReqText").innerHTML="<b>"+(inv.fromName||"Jugador")+"</b> ("+(inv.fromSite||"En línea")+" • Nivel "+(inv.fromLevel||1)+") te invita a jugar directo.";
+            openM("inviteReqMod");
+          }
+        });
+      },()=>{});
+    }
+  }
+
+  const prevOpenModes=window.openModes;
+  window.openModes=function(){
+    if(typeof prevOpenModes==="function")prevOpenModes();
+    ludoErr("");
+    startPresence();
+    renderOnlineList();
+  };
+
+  window.addEventListener("online",()=>{startPresence();renderOnlineList();});
+  window.addEventListener("offline",renderOnlineList);
+  window.addEventListener("beforeunload",()=>{
+    if(db&&myId)db.collection(ROOM_COL).doc(myId).delete().catch(()=>{});
+  });
+  document.addEventListener("visibilitychange",()=>{
+    if(!document.hidden){heartbeat();renderOnlineList();}
+  });
+  startPresence();
+  setTimeout(startPresence,1000);
+})();
+</script>
+</body>
+</html>
