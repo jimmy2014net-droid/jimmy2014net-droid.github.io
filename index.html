@@ -2591,4 +2591,455 @@ hideSplashNow();
   function subscribeLudoRoom(code){
     if(ludoUnsub){ludoUnsub();ludoUnsub=null;}
     if(!CLOUD||!db||!code)return;
-    activeLudoCode=code
+    activeLudoCode=code;
+    window.__ludoRoomCode=code;
+    appliedWords=new Set();
+    lastChatId="";
+    lastRivalAliveVal=0;
+    lastRivalAliveLocal=Date.now();
+
+    ludoUnsub=db.collection(LUDO_COL).doc(code).onSnapshot(snap=>{
+      if(!snap.exists)return;
+      const data=snap.data();
+      currentRoomSnap=data;
+      const isHost=data.hostId===myId;
+      const rivalName=isHost?(data.guestName||"Rival"):(data.hostName||"Rival");
+      const rivalId=isHost?data.guestId:data.hostId;
+      currentRivalAvatar=isHost?(data.guestAvatar||""):(data.hostAvatar||"");
+      currentRivalSite=isHost?(data.guestSite||""):(data.hostSite||"");
+
+      if(rivalId&&data.alive&&data.alive[rivalId]&&data.alive[rivalId]!==lastRivalAliveVal){
+        lastRivalAliveVal=data.alive[rivalId];
+        lastRivalAliveLocal=Date.now();
+      }
+
+      if(data.abandonedBy&&data.abandonedBy!==myId){
+        const leaver=data.abandonedName||rivalName;
+        if(gameMode==="online"&&!onlineRoundEnded){
+          window.endRound(true,{abandonedByName:leaver});
+        }else{
+          exitOnlineToSolo("🚪 "+leaver+" salió de la sala");
+        }
+        return;
+      }
+
+      if((data.estado==="acuerdo"||data.estado==="siguiente_ronda")&&data.guestId){
+        clearInterval(vi);clearInterval(ri);clearInterval(aliveInt);
+        closeM("modeMod");closeM("inviteReqMod");closeM("winMod");
+        renderAgreementModal(data);
+        return;
+      }
+
+      if(data.estado==="jugando"&&data.guestId&&data.roundId&&data.roundId!==currentRoundId){
+        clearInterval(agreeTimerInt);
+        closeM("betMod");
+        closeM("winMod");
+        currentRoundId=data.roundId;
+        startSyncedMatch(data, rivalName);
+        return;
+      }
+
+      if(data.lastChat&&data.lastChat.id&&data.lastChat.id!==lastChatId){
+        lastChatId=data.lastChat.id;
+        renderChatHistory(data.chatHistory,data.lastChat);
+        if(data.lastChat.fromId!==myId)play("c");
+      }
+
+      if(gameMode!=="online")return;
+
+      const list=Array.isArray(data.encontradas)?data.encontradas:[];
+      list.forEach(item=>{
+        if(!item||!item.palabra||appliedWords.has(item.palabra))return;
+        appliedWords.add(item.palabra);
+        if(item.porId===myId)return;
+
+        const m=placed.find(p=>p.w===item.palabra);
+        if(m&&!cpuFound.some(f=>f.w===m.w)){
+          cpuFound.push(m);
+          const we=document.getElementById("w-"+m.w);
+          if(we){
+            we.textContent=m.w+" • "+initLetter(item.porNombre||rivalName);
+            we.classList.remove("hid");
+            we.classList.add("cpu-ok");
+          }
+          hl();
+          refreshScoreAndAdvantage(rivalName);
+          play("cpu");
+          showPraise("⚡ "+initLetter(item.porNombre||rivalName)+" halló "+m.w,900);
+          checkAllDone();
+        }
+      });
+    },e=>ludoErr(explainErr(e)));
+  }
+
+  function startSyncedMatch(roomData, rivalName){
+    clearInterval(vi);clearInterval(ri);clearInterval(aliveInt);clearInterval(agreeTimerInt);
+    gameMode="online";
+    document.body.classList.add("in-vs");
+    onlineRoundEnded=false;
+    lastRivalAliveLocal=Date.now();
+    currentRoundId=roomData.roundId||currentRoundId;
+    currentRivalName=rivalName||"Rival";
+    const isHost=roomData.hostId===myId;
+    currentRivalAvatar=isHost?(roomData.guestAvatar||currentRivalAvatar):(roomData.hostAvatar||currentRivalAvatar);
+    currentRivalSite=isHost?(roomData.guestSite||currentRivalSite):(roomData.hostSite||currentRivalSite);
+    appliedWords=new Set();
+
+    activeBetAmount=typeof roomData.betAmount==="number"?roomData.betAmount:0;
+    if(activeBetAmount>0&&betPaidRoundId!==currentRoundId){
+      betPaidRoundId=currentRoundId;
+      coins=Math.max(0,coins-activeBetAmount);
+      hud();
+    }
+
+    const matchLvl=typeof roomData.lvl==="number"?roomData.lvl:lvl;
+    lvl=matchLvl;
+    rotateMusic(false);
+    const dur=roomData.timeLeft||ONLINE_DURATION;
+    const startTs=roomData.startedAt||Date.now();
+    vt=Math.max(0,Math.ceil((dur*1000-(Date.now()-startTs))/1000));
+
+    document.getElementById("modeBtn").textContent="⚔️ Online";
+    const vtEl=document.getElementById("vt");
+    vtEl.textContent=vt+"s";
+    vtEl.classList.toggle("low",vt<=10);
+    document.getElementById("vsb").classList.add("on");
+
+    found=[];cpuFound=[];hint=null;streak=0;
+    const bState=buildBoardForLevel(matchLvl,false,roomData.seed);
+    renderSharedBoard(bState,matchLvl);
+    refreshScoreAndAdvantage(currentRivalName);
+    renderChatHistory(roomData.chatHistory,roomData.lastChat);
+    closeM("modeMod");
+    closeM("inviteReqMod");
+    closeM("winMod");
+    closeM("betMod");
+    showPraise(activeBetAmount>0?("💰 Nivel "+(matchLvl+1)+" • Apuesta "+activeBetAmount+"🪙"):("⚔️ Nivel "+(matchLvl+1)+" en vivo"),1250);
+
+    const existing=Array.isArray(roomData.encontradas)?roomData.encontradas:[];
+    existing.forEach(item=>{
+      if(!item||!item.palabra||appliedWords.has(item.palabra))return;
+      appliedWords.add(item.palabra);
+      const m=placed.find(p=>p.w===item.palabra);
+      if(m){
+        if(item.porId===myId)found.push(m);
+        else cpuFound.push(m);
+        const we=document.getElementById("w-"+m.w);
+        if(we){
+          we.textContent=item.porId===myId?m.w:(m.w+" • "+initLetter(item.porNombre||currentRivalName));
+          we.classList.remove("hid");
+          we.classList.add(item.porId===myId?"ok":"cpu-ok");
+        }
+      }
+    });
+    hl();refreshScoreAndAdvantage(currentRivalName);
+
+    const pingAlive=()=>{
+      if(activeLudoCode&&CLOUD&&db&&gameMode==="online"){
+        db.collection(LUDO_COL).doc(activeLudoCode).update({["alive."+myId]:Date.now()}).catch(()=>{});
+        if(lastRivalAliveVal>0&&(Date.now()-lastRivalAliveLocal>45000)&&!onlineRoundEnded){
+          window.endRound(true,{abandonedByName:currentRivalName});
+        }
+      }
+    };
+    pingAlive();
+    aliveInt=setInterval(pingAlive,5000);
+
+    vi=setInterval(()=>{
+      vt=Math.max(0,Math.ceil((dur*1000-(Date.now()-startTs))/1000));
+      vtEl.textContent=vt+"s";
+      vtEl.classList.toggle("low",vt<=10);
+      if(vt<=0&&!onlineRoundEnded)endRound(found.length>cpuFound.length);
+    },500);
+  }
+
+  function pushRoomChat(msgObj){
+    if(!activeLudoCode||!CLOUD||!db)return;
+    const ref=db.collection(LUDO_COL).doc(activeLudoCode);
+    db.runTransaction(async tx=>{
+      const doc=await tx.get(ref);
+      if(!doc.exists)return;
+      const hist=Array.isArray(doc.data().chatHistory)?doc.data().chatHistory:[];
+      hist.push(msgObj);
+      tx.update(ref,{lastChat:msgObj,chatHistory:hist.slice(-5)});
+    }).catch(()=>{});
+  }
+
+  window.sendQuickChat=function(txt){
+    if(!activeLudoCode||!CLOUD||!db||!txt)return;
+    pushRoomChat({
+      id:myId+"_"+Date.now()+"_"+Math.random().toString(36).slice(2,6),
+      type:"text",
+      fromId:myId,
+      fromName:myName(),
+      fromAvatar:myAvatar(),
+      fromSite:detectSite(),
+      text:txt,
+      t:Date.now()
+    });
+  };
+
+  window.sendStickerChat=function(stk){
+    if(!activeLudoCode||!CLOUD||!db||!stk)return;
+    pushRoomChat({
+      id:myId+"_"+Date.now()+"_"+Math.random().toString(36).slice(2,6),
+      type:"sticker",
+      fromId:myId,
+      fromName:myName(),
+      fromAvatar:myAvatar(),
+      fromSite:detectSite(),
+      ico:stk.ico,
+      text:stk.txt,
+      t:Date.now()
+    });
+  };
+
+  window.sendRoomChat=function(){
+    const inp=document.getElementById("chatInp");
+    if(!inp)return;
+    const val=inp.value.trim();
+    if(!val)return;
+    inp.value="";
+    const dr=document.getElementById("waDrawer");
+    if(dr)dr.classList.remove("open");
+    window.sendQuickChat(val);
+  };
+
+  window.__publishLudoWord=function(wordTxt){
+    if(gameMode!=="online"||!activeLudoCode||!CLOUD||!db)return;
+    appliedWords.add(wordTxt);
+    const ref=db.collection(LUDO_COL).doc(activeLudoCode);
+    db.runTransaction(async tx=>{
+      const doc=await tx.get(ref);
+      if(!doc.exists)return;
+      const cur=Array.isArray(doc.data().encontradas)?doc.data().encontradas:[];
+      if(cur.some(x=>x.palabra===wordTxt))return;
+      cur.push({palabra:wordTxt,porId:myId,porNombre:myName(),t:Date.now()});
+      tx.update(ref,{encontradas:cur});
+    }).catch(()=>{});
+  };
+
+  window.__nextLudoMatch=function(){
+    if(!activeLudoCode||!CLOUD||!db)return;
+    closeM("winMod");
+    const ref=db.collection(LUDO_COL).doc(activeLudoCode);
+    db.runTransaction(async tx=>{
+      const doc=await tx.get(ref);
+      if(!doc.exists)return;
+      const cur=doc.data();
+      if(cur.abandonedBy)return;
+      if(cur.estado==="siguiente_ronda"){
+        const appr=cur.approvals||{};
+        appr[myId]=true;
+        tx.update(ref,{approvals:appr});
+        return;
+      }
+      tx.update(ref,{
+        estado:"siguiente_ronda",
+        isRematch:lastRoundLost,
+        proposedBet:cur.betAmount||0,
+        approvals:{[myId]:true},
+        agreeStartedAt:Date.now()
+      });
+    }).catch(()=>{});
+  };
+
+  window.__leaveLudoRoom=function(notifyAbandon){
+    const code=activeLudoCode;
+    clearInterval(agreeTimerInt);clearInterval(aliveInt);
+    if(ludoUnsub){ludoUnsub();ludoUnsub=null;}
+    activeLudoCode="";
+    currentRoundId="";
+    currentRoomSnap=null;
+    activeBetAmount=0;
+    window.__ludoRoomCode="";
+    if(notifyAbandon&&code&&CLOUD&&db){
+      db.collection(LUDO_COL).doc(code).update({
+        estado:"abandonada",
+        abandonedBy:myId,
+        abandonedName:myName(),
+        abandonedAt:Date.now()
+      }).catch(()=>{});
+    }
+  };
+
+  window.createLudoRoom=async function(forcedCode, silent){
+    ludoErr("");
+    if(!navigator.onLine){ludoErr("Sin conexión a internet.");return null;}
+    if(!CLOUD||!db){ludoErr("Firebase no inicializó en esta página.");return null;}
+    const code=(forcedCode||genShortCode()).toUpperCase();
+    const seed=Math.floor(Math.random()*2147483647);
+    const roundId=Date.now()+"_"+seed;
+    try{
+      const docData={
+        code:code,
+        roundId:roundId,
+        seed:seed,
+        hostId:myId,
+        hostName:myName(),
+        hostAvatar:myAvatar(),
+        hostSite:detectSite(),
+        guestId:"",
+        guestName:"",
+        guestAvatar:"",
+        guestSite:"",
+        lvl:lvl,
+        proposedBet:0,
+        betAmount:0,
+        approvals:{},
+        agreeStartedAt:Date.now(),
+        timeLeft:ONLINE_DURATION,
+        startedAt:Date.now(),
+        encontradas:[],
+        chatHistory:[],
+        estado:"esperando",
+        creado:Date.now()
+      };
+      currentRoundId="";
+      await db.collection(LUDO_COL).doc(code).set(docData);
+      subscribeLudoRoom(code);
+      if(!silent){play("c");showPraise("⚔️ Sala lista",1000);}
+      return code;
+    }catch(e){
+      ludoErr(explainErr(e));
+      return null;
+    }
+  };
+
+  window.joinLudoRoomByCode=async function(rawCode){
+    ludoErr("");
+    const code=(rawCode||"").trim().toUpperCase();
+    if(!code||code.length<3){ludoErr("Código inválido.");return;}
+    if(!navigator.onLine){ludoErr("Sin conexión a internet.");return;}
+    if(!CLOUD||!db){ludoErr("Firebase no inicializó en esta página.");return;}
+    try{
+      const ref=db.collection(LUDO_COL).doc(code);
+      const snap=await ref.get();
+      if(!snap.exists){ludoErr("La invitación expiró o no existe.");return;}
+      const data=snap.data();
+      if(data.abandonedBy){ludoErr("El otro jugador salió de la sala.");return;}
+      await ref.update({
+        guestId:myId,
+        guestName:myName(),
+        guestAvatar:myAvatar(),
+        guestSite:detectSite(),
+        proposedBet:0,
+        approvals:{},
+        agreeStartedAt:Date.now(),
+        estado:"acuerdo"
+      });
+      currentRoundId="";
+      subscribeLudoRoom(code);
+    }catch(e){
+      ludoErr(explainErr(e));
+    }
+  };
+
+  window.sendDirectInvite=async function(target){
+    if(!target||!target.id||!CLOUD||!db)return;
+    const code=await window.createLudoRoom(null,true);
+    if(!code)return;
+    try{
+      await db.collection(INV_COL).add({
+        fromId:myId,
+        fromName:myName(),
+        fromSite:detectSite(),
+        fromLevel:lvl+1,
+        toId:target.id,
+        roomCode:code,
+        estado:"pendiente",
+        creado:Date.now()
+      });
+      closeM("modeMod");
+      showPraise("📨 Invitación enviada a "+(target.nombre||"jugador"),1400);
+    }catch(e){
+      ludoErr(explainErr(e));
+    }
+  };
+
+  window.acceptOnlineInvite=async function(){
+    if(!pendingInvite)return;
+    const inv=pendingInvite;
+    pendingInvite=null;
+    closeM("inviteReqMod");
+    if(CLOUD&&db&&inv.id){
+      db.collection(INV_COL).doc(inv.id).update({estado:"aceptada"}).catch(()=>{});
+    }
+    if(inv.roomCode){
+      await window.joinLudoRoomByCode(inv.roomCode);
+    }
+  };
+
+  window.declineOnlineInvite=function(){
+    if(pendingInvite&&CLOUD&&db&&pendingInvite.id){
+      db.collection(INV_COL).doc(pendingInvite.id).update({estado:"rechazada"}).catch(()=>{});
+    }
+    pendingInvite=null;
+    closeM("inviteReqMod");
+  };
+
+  async function heartbeat(){
+    if(!navigator.onLine||!CLOUD||!db)return;
+    try{
+      await db.collection(ROOM_COL).doc(myId).set({
+        id:myId,
+        nombre:myName(),
+        avatar:myAvatar(),
+        sitio:detectSite(),
+        genero:myGender,
+        nivel:lvl+1,
+        visto:Date.now()
+      },{merge:true});
+    }catch(e){}
+  }
+  window.__syncProfileToOnline=heartbeat;
+
+  function startPresence(){
+    if(!CLOUD||!db){renderOnlineList();return;}
+    heartbeat();
+    clearInterval(beatTimer);
+    beatTimer=setInterval(heartbeat,10000);
+    if(!roomUnsub){
+      roomUnsub=db.collection(ROOM_COL).onSnapshot(qs=>{
+        const now=Date.now();
+        onlinePlayers=qs.docs.map(d=>d.data()).filter(p=>Math.abs(now-(p.visto||0))<120000);
+        renderOnlineList();
+      },e=>ludoErr(explainErr(e)));
+    }
+    if(!invUnsub){
+      invUnsub=db.collection(INV_COL).where("toId","==",myId).where("estado","==","pendiente").onSnapshot(qs=>{
+        qs.docChanges().forEach(ch=>{
+          if(ch.type==="added"){
+            const inv={id:ch.doc.id,...ch.doc.data()};
+            pendingInvite=inv;
+            document.getElementById("inviteReqText").innerHTML="<b>"+(inv.fromName||"Jugador")+"</b> ("+(inv.fromSite||"En línea")+" • Nivel "+(inv.fromLevel||1)+") te invita a jugar directo.";
+            openM("inviteReqMod");
+          }
+        });
+      },()=>{});
+    }
+  }
+
+  const prevOpenModes=window.openModes;
+  window.openModes=function(){
+    if(typeof prevOpenModes==="function")prevOpenModes();
+    ludoErr("");
+    startPresence();
+    renderOnlineList();
+  };
+
+  window.addEventListener("online",()=>{startPresence();renderOnlineList();});
+  window.addEventListener("offline",renderOnlineList);
+  window.addEventListener("beforeunload",()=>{
+    if(activeLudoCode)window.__leaveLudoRoom(true);
+    if(db&&myId)db.collection(ROOM_COL).doc(myId).delete().catch(()=>{});
+  });
+  document.addEventListener("visibilitychange",()=>{
+    if(!document.hidden){heartbeat();renderOnlineList();}
+  });
+  startPresence();
+  setTimeout(startPresence,1000);
+})();
+</script>
+</body>
+</html>
