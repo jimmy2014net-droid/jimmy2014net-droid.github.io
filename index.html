@@ -11,7 +11,7 @@
 <style>
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;touch-action:none;font-family:system-ui,-apple-system,sans-serif}
 html,body{margin:0;padding:0;width:100%;height:100dvh;overflow:hidden}
-body{display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:linear-gradient(160deg,#1e1b4b 0%,#4c1d95 45%,#9d174d 100%);color:#fff;padding:8px 0 12px;position:relative}
+body{display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:linear-gradient(160deg,#1e1b4b 0%,#4c1d95 45%,#9d174d 100%);color:#fff;padding:8px 0 max(14px,env(safe-area-inset-bottom));position:relative}
 body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle at 20% 15%,rgba(255,255,255,.14),transparent 45%),radial-gradient(circle at 80% 85%,rgba(251,191,36,.14),transparent 50%);pointer-events:none;z-index:0}
 #cf{position:fixed;inset:0;pointer-events:none;z-index:55}
 
@@ -50,26 +50,26 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 .av-lg{width:68px;height:68px;border-radius:50%;object-fit:cover;border:3px solid #10b981;box-shadow:0 4px 12px rgba(0,0,0,.2);background:#f1f5f9}
 
 /* Marcador en tiempo real contra CPU / En línea */
-.vsbar{position:relative;z-index:4;display:none;width:92%;max-width:420px;background:rgba(15,23,42,.9);border-radius:14px;padding:7px 10px;border:1.5px solid #38bdf8;font-size:12px;font-weight:800}
+.vsbar{position:relative;z-index:4;display:none;width:92%;max-width:420px;background:rgba(15,23,42,.9);border-radius:14px;padding:6px 10px;border:1.5px solid #38bdf8;font-size:12px;font-weight:800}
 .vsbar.on{display:block}
 .vshead{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px}
 .vsplayer{display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
 .vsplayer.right{justify-content:flex-end;text-align:right}
 .vsplayer-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.vtimer{background:linear-gradient(#fde047,#f59e0b);color:#0f172a;border:2px solid #fff;border-radius:14px;padding:4px 13px;font-size:21px;font-weight:900;line-height:1.1;box-shadow:0 3px 0 #b45309;min-width:74px;text-align:center}
+.vtimer{background:linear-gradient(#fde047,#f59e0b);color:#0f172a;border:2px solid #fff;border-radius:14px;padding:3px 13px;font-size:20px;font-weight:900;line-height:1.1;box-shadow:0 3px 0 #b45309;min-width:72px;text-align:center}
 .vtimer.low{background:linear-gradient(#fb7185,#e11d48);color:#fff;box-shadow:0 3px 0 #9f1239;animation:timerPls .7s infinite}
 @keyframes timerPls{50%{transform:scale(1.07)}}
-.vs-status{text-align:center;font-size:10.5px;margin-top:4px;font-weight:900}
-.vs-adv{text-align:center;font-size:10px;color:#bae6fd;margin-top:2px;font-weight:800}
-.vstrack{height:8px;background:rgba(255,255,255,.18);border-radius:6px;overflow:hidden;display:flex;justify-content:space-between;margin-top:5px;gap:2px}
-.chat-box{margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.16);position:relative}
-.chat-last{font-size:11.5px;color:#f8fafc;background:rgba(255,255,255,.1);padding:5px 8px;border-radius:10px;margin-bottom:5px;text-align:left;min-height:28px;display:flex;align-items:center;gap:6px;overflow:hidden}
+.vs-status{text-align:center;font-size:10.5px;margin-top:3px;font-weight:900}
+.vs-adv{text-align:center;font-size:10px;color:#bae6fd;margin-top:1px;font-weight:800}
+.vstrack{height:7px;background:rgba(255,255,255,.18);border-radius:6px;overflow:hidden;display:flex;justify-content:space-between;margin-top:4px;gap:2px}
+.chat-box{margin-top:5px;padding-top:5px;border-top:1px solid rgba(255,255,255,.16);position:relative}
+.chat-last{font-size:11px;color:#f8fafc;background:rgba(255,255,255,.1);padding:4px 8px;border-radius:10px;margin-bottom:4px;text-align:left;min-height:26px;display:flex;align-items:center;gap:6px;overflow:hidden}
 .chat-last-txt{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chat-stk{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#ec4899,#8b5cf6);color:#fff;padding:2px 9px;border-radius:12px;font-size:12.5px;font-weight:900;border:1.5px solid #fbcfe8;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.chat-stk{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#ec4899,#8b5cf6);color:#fff;padding:2px 9px;border-radius:12px;font-size:12px;font-weight:900;border:1.5px solid #fbcfe8;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 .chat-row{display:flex;gap:4px;align-items:center}
-.chat-emo-btn{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:8px;width:30px;height:28px;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.chat-inp{flex:1;padding:5px 8px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:rgba(15,23,42,.75);color:#fff;font-size:11.5px;outline:none;user-select:text;-webkit-user-select:text;touch-action:auto}
-.chat-snd{background:#10b981;color:#fff;border:none;border-radius:8px;padding:5px 9px;font-size:11px;font-weight:800;cursor:pointer}
+.chat-emo-btn{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:8px;width:30px;height:27px;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.chat-inp{flex:1;padding:4px 8px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:rgba(15,23,42,.75);color:#fff;font-size:11.5px;outline:none;user-select:text;-webkit-user-select:text;touch-action:auto}
+.chat-snd{background:#10b981;color:#fff;border:none;border-radius:8px;padding:4px 9px;font-size:11px;font-weight:800;cursor:pointer}
 .q-chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
 .q-chip{background:rgba(56,189,248,.22);color:#e0f2fe;border:1px solid rgba(125,211,252,.4);border-radius:8px;padding:2px 6px;font-size:10px;font-weight:800;cursor:pointer}
 .wa-drawer{display:none;margin-top:6px;background:#0f172a;border:1.5px solid #38bdf8;border-radius:12px;padding:7px}
@@ -84,31 +84,40 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 .wa-stk-btn span{font-size:20px;line-height:1}
 
 /* Píldora flotante de letra actual al deslizar */
-.sel-pill{position:relative;z-index:2;min-height:22px;display:flex;align-items:center;justify-content:center}
+.sel-pill{position:relative;z-index:2;min-height:18px;display:flex;align-items:center;justify-content:center}
 .sel-pill span{background:#0284c7;color:#fff;padding:2px 14px;border-radius:12px;font-size:13px;font-weight:900;letter-spacing:1.5px;box-shadow:0 3px 8px rgba(0,0,0,.3);border:1.5px solid #bae6fd}
 
 /* Tarjeta de categoría y palabras */
 .card{position:relative;z-index:2;width:92%;max-width:420px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.3)}
-.cat{background:linear-gradient(90deg,#10b981,#059669);padding:6px 14px;font-weight:900;font-size:12.5px;letter-spacing:.8px;display:flex;justify-content:space-between;align-items:center;color:#fff}
-.wlist{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 11px;padding:9px 12px;background:#fff}
-.wi{font-size:13px;font-weight:900;color:#1e293b;letter-spacing:.6px;transition:.25s}
+.cat{background:linear-gradient(90deg,#10b981,#059669);padding:5px 14px;font-weight:900;font-size:12px;letter-spacing:.8px;display:flex;justify-content:space-between;align-items:center;color:#fff}
+.wlist{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 10px;padding:7px 10px;background:#fff}
+.wi{font-size:12.5px;font-weight:900;color:#1e293b;letter-spacing:.5px;transition:.25s}
 .wi.hid{color:#7c3aed;background:#f3e8ff;padding:1px 7px;border-radius:8px;border:1px dashed #c084fc}
 .wi.ok{color:#cbd5e1;text-decoration:line-through;background:transparent;border:none}
-.wi.cpu-ok{color:#f43f5e;background:#ffe4e6;padding:1px 7px;border-radius:8px;text-decoration:line-through;font-size:12px}
+.wi.cpu-ok{color:#f43f5e;background:#ffe4e6;padding:1px 7px;border-radius:8px;text-decoration:line-through;font-size:11.5px}
 
 /* Tablero blanco limpio */
-.bw{position:relative;z-index:2;width:min(90vw,43dvh,380px);height:min(90vw,43dvh,380px);background:#fff;border-radius:22px;padding:8px;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.bw{position:relative;z-index:2;width:min(90vw,43dvh,380px);height:min(90vw,43dvh,380px);background:#fff;border-radius:22px;padding:7px;box-shadow:0 10px 28px rgba(0,0,0,.35)}
 .bw.shk{animation:shk .3s}
 @keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-#cv{position:absolute;top:8px;left:8px;width:calc(100% - 16px);height:calc(100% - 16px);pointer-events:none;z-index:2}
+#cv{position:absolute;top:7px;left:7px;width:calc(100% - 14px);height:calc(100% - 14px);pointer-events:none;z-index:2}
 .grid{position:relative;z-index:3;width:100%;height:100%;display:grid;gap:2px}
 .cell{display:flex;align-items:center;justify-content:center;font-weight:900;color:#0f172a;border-radius:10px;transition:transform .1s,color .15s}
 .cell.act{transform:scale(1.12);color:#fff}
 .cell.hnt{background:#fde047;color:#713f12;animation:pls .8s infinite}
 @keyframes pls{50%{transform:scale(1.1)}}
 
+/* Ajuste compacto en modo duelo/online para que siempre se vean los botones inferiores */
+body.in-vs{padding:6px 0 max(16px,env(safe-area-inset-bottom))}
+body.in-vs .vsbar{padding:5px 9px}
+body.in-vs .card .wlist{padding:5px 9px;gap:4px 8px}
+body.in-vs .wi{font-size:11.5px}
+body.in-vs .bw{width:min(84vw,35dvh,325px);height:min(84vw,35dvh,325px);padding:6px}
+body.in-vs #cv{top:6px;left:6px;width:calc(100% - 12px);height:calc(100% - 12px)}
+body.in-vs .sel-pill{min-height:14px}
+
 /* Botonera inferior */
-.bot{position:relative;z-index:2;width:92%;max-width:420px;display:flex;justify-content:space-between;align-items:center}
+.bot{position:relative;z-index:2;width:92%;max-width:420px;display:flex;justify-content:space-between;align-items:center;margin-bottom:2px}
 .adb{background:linear-gradient(#9333ea,#7e22ce);border:1.5px solid #e9d5ff;color:#fff;padding:8px 13px;border-radius:16px;font-size:12px;font-weight:900;box-shadow:0 3px 0 #581c87;cursor:pointer}
 .bst{position:relative;width:46px;height:46px;border-radius:50%;border:2px solid #fff;background:linear-gradient(#10b981,#059669);color:#fff;font-size:19px;box-shadow:0 4px 10px rgba(0,0,0,.3);cursor:pointer}
 .bst.w{background:linear-gradient(#0ea5e9,#0284c7)}
@@ -362,7 +371,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
   <button class="sbtn" onclick="closeM('invMod')">Volver</button>
 </div></div>
 
-<!-- Pantalla de Victoria / Resultado con Sabiduría -->
+<!-- Pantalla de Victoria / Derrota / Revancha -->
 <div class="mod" id="winMod"><div class="mbox" style="border-color:#fbbf24">
   <div class="praise-ribbon" style="margin:-10px -18px 10px;font-size:19px" id="winBanner">¡BRILLANTE!</div>
   <p id="winSub" style="margin-bottom:4px;font-weight:800;color:#059669">¡Nivel completado!</p>
@@ -608,14 +617,28 @@ const APK_DIRECT_URL="https://jimmy2014net-droid.github.io/";
 
 const LVLS=[
   {c:"ORQUESTA",w:["ARPA","CORO","OBOE","PIANO","TUBA","VIOLA","FLAUTA","TAMBOR","GUITARRA","SAXOFON"]},
+  {c:"CUERPO HUMANO",w:["CORAZON","PULMON","CEREBRO","HIGADO","RINON","HUESO","MUSCULO","SANGRE","PIEL","NERVIO"]},
+  {c:"SISTEMA SOLAR",w:["SOL","LUNA","TIERRA","MARTE","VENUS","JUPITER","SATURNO","URANO","NEPTUNO","MERCURIO"]},
+  {c:"GEOGRAFIA",w:["MAPA","MONTE","VALLE","MESETA","VOLCAN","DESIERTO","SELVA","GLACIAR","RIO","OCEANO"]},
   {c:"FRASES DE PERROS",w:["GUAU","PATA","PASEO","JUGAR","CARINO","PELOTA","HUESO","COLLAR","LADRA","CACHORRO"]},
+  {c:"MATEMATICAS",w:["SUMA","RESTA","NUMERO","ANGULO","RADIO","AREA","DECIMAL","FRACCION","ALGEBRA","PROMEDIO"]},
+  {c:"HISTORIA",w:["IMPERIO","CULTURA","REINO","TRATADO","CRONICA","MUSEO","SIGLO","REVOLUCION","DINASTIA","MONUMENTO"]},
   {c:"FRUTAS DULCES",w:["COCO","KIWI","PERA","FRESA","LIMON","MANGO","CEREZA","SANDIA","NARANJA","DURAZNO"]},
+  {c:"ECOLOGIA",w:["RECICLAR","BOSQUE","OXIGENO","AGUA","ENERGIA","SOLAR","FAUNA","FLORA","CLIMA","PLANETA"]},
+  {c:"TECNOLOGIA",w:["DATOS","REDES","CODIGO","NUBE","ROBOT","SENSOR","PANTALLA","TECLADO","PROCESO","SISTEMA"]},
   {c:"COMEDIA",w:["RISA","HUMOR","BURLA","CHISTE","IRONIA","SATIRA","BROMA","MUECA","PAYASO","PARODIA"]},
+  {c:"LITERATURA",w:["POEMA","NOVELA","CUENTO","VERSO","PROSA","FABULA","AUTOR","LIBRO","CAPITULO","METAFORA"]},
   {c:"EN LA COCINA",w:["OLLA","HORNO","MOLDE","SARTEN","TAZON","COLADOR","BATIDORA","ESPATULA","CAZUELA","FREIDORA"]},
+  {c:"BOTANICA",w:["RAIZ","TALLO","HOJA","SEMILLA","POLEN","FRUTO","PETALO","CORTEZA","BROTE","ARBUSTO"]},
+  {c:"INVENTOS",w:["RUEDA","BRUJULA","IMPRENTA","RADIO","AVION","LENTE","RELOJ","MOTOR","VACUNA","BOMBILLA"]},
   {c:"UNIVERSO",w:["SOL","LUNA","ASTRO","MARTE","COMETA","ORBITA","GALAXIA","PLANETA","SATURNO","ECLIPSE"]},
+  {c:"GEOMETRIA",w:["CIRCULO","ROMBO","PRISMA","ESFERA","CUBO","RECTA","VERTICE","POLIGONO","CILINDRO","TRIANGULO"]},
   {c:"OCEANO",w:["OLA","PEZ","ISLA","YATE","ARENA","CORAL","DELFIN","BALLENA","TIBURON","ARRECIFE"]},
+  {c:"VALORES",w:["RESPETO","HONESTIDAD","EMPATIA","AMISTAD","PAZ","JUSTICIA","GRATITUD","BONDAD","VALENTIA","ESFUERZO"]},
   {c:"PAISES",w:["CUBA","PERU","CHILE","ITALIA","JAPON","BRASIL","CANADA","ESPANA","MEXICO","COLOMBIA"]},
+  {c:"ARTE Y PINTURA",w:["OLEO","LIENZO","PINCEL","COLOR","BOCETO","RETRATO","MURAL","ESCALA","SOMBRA","GALERIA"]},
   {c:"DEPORTES",w:["GOLF","JUDO","BOXEO","RUGBY","TENIS","FUTBOL","KARATE","NATACION","CICLISMO","VOLEIBOL"]},
+  {c:"CULTURA PERU",w:["CUSCO","MACHU","INCA","QUIPU","CONDOR","LLAMA","CEVICHE","ANDES","TITICACA","CHIMU"]},
   {c:"CIENCIA",w:["ATOMO","LASER","FISICA","CELULA","IMANES","PROTON","ENERGIA","MATERIA","QUIMICA","GRAVEDAD"]}
 ];
 
@@ -630,10 +653,14 @@ const CPU_LEVELS={
 const SONGS=[
   {name:"Campanitas Navideñas",bpm:92,root:7,scale:[0,2,4,7,9],prog:[[0,4,7,12],[5,9,12,17],[-3,0,4,9],[2,7,11,14]],arp:"marimba",mel:"kalimba",bright:1900,perc:1,swing:.1},
   {name:"Arpa Serena",bpm:72,root:0,scale:[0,2,4,7,9],prog:[[0,4,7,11],[-3,0,4,7],[-7,-3,0,4],[-5,-1,2,7]],arp:"pluck",mel:"bell",bright:1500,perc:0,swing:0},
+  {name:"Aventura Andina",bpm:86,root:2,scale:[0,3,5,7,10],prog:[[0,3,7,10],[-2,2,5,9],[-4,0,3,7],[-2,2,5,7]],arp:"pluck",mel:"flute",bright:1600,perc:1,swing:.05},
   {name:"Brisa del Valle",bpm:80,root:2,scale:[0,2,4,7,9],prog:[[0,4,7,11],[4,7,11,14],[-3,0,4,7],[-7,-3,0,4]],arp:"kalimba",mel:"flute",bright:1300,perc:1,swing:.08},
+  {name:"Ritmo Tropical",bpm:98,root:5,scale:[0,2,4,7,9],prog:[[0,4,7,12],[5,9,12,16],[7,11,14,17],[0,4,7,12]],arp:"marimba",mel:"kalimba",bright:2000,perc:1,swing:.14},
   {name:"Jardín Soleado",bpm:82,root:9,scale:[0,2,4,7,9],prog:[[0,4,7,12],[-5,-1,2,7],[-7,-3,0,5],[-5,-1,2,7]],arp:"kalimba",mel:"marimba",bright:1700,perc:1,swing:.08},
+  {name:"Bosque Mágico",bpm:76,root:4,scale:[0,2,3,7,9],prog:[[0,3,7,11],[5,9,12,16],[3,7,10,14],[7,10,14,17]],arp:"bell",mel:"flute",bright:1450,perc:0,swing:.04},
   {name:"Atardecer Cálido",bpm:84,root:7,scale:[0,2,4,7,9],prog:[[0,4,7,11],[4,7,11,14],[5,9,12,16],[7,11,14,17]],arp:"marimba",mel:"flute",bright:1400,perc:1,swing:.1},
   {name:"Nube de Cristal",bpm:70,root:4,scale:[0,2,4,7,9],prog:[[0,4,7,11],[-5,-1,2,7],[-3,0,4,7],[-7,-3,0,4]],arp:"bell",mel:"pluck",bright:1700,perc:0,swing:0},
+  {name:"Estudio Zen",bpm:66,root:0,scale:[0,2,5,7,9],prog:[[0,5,7,12],[-5,0,2,7],[-3,2,5,9],[0,5,7,12]],arp:"kalimba",mel:"bell",bright:1200,perc:0,swing:0},
   {name:"Manantial Suave",bpm:74,root:5,scale:[0,2,4,7,9],prog:[[0,4,7,11],[2,6,9,16],[-1,2,6,9],[4,7,11,14]],arp:"kalimba",mel:"bell",bright:1250,perc:0,swing:.05},
   {name:"Dulce Caramelo",bpm:100,root:0,scale:[0,2,4,7,9],prog:[[0,4,7,12],[-5,-1,2,7],[-3,0,4,9],[-7,-3,0,5]],arp:"marimba",mel:"kalimba",bright:1800,perc:1,swing:.12},
   {name:"Lluvia de Estrellas",bpm:68,root:10,scale:[0,2,4,7,9],prog:[[0,4,7,11],[5,9,12,16],[4,7,11,14],[-3,0,4,7]],arp:"kalimba",mel:"flute",bright:1200,perc:0,swing:0},
@@ -886,6 +913,9 @@ function play(k,arg){
       INST.kalimba(A.sfx,mtof(67+off),t,.08);INST.kalimba(A.sfx,mtof(63+off),t+.14,.08);break;}
     case"start":{
       [0,7,12].forEach((iv,i)=>INST.kalimba(A.sfx,mtof(72+off+iv),t+i*.09,.12));break;}
+    case"lose":{
+      duck(.2,2.2);const b=65+off;
+      [7,5,3,0].forEach((iv,i)=>INST.pluck(A.sfx,mtof(b+iv),t+i*.16,.14));break;}
     case"w":{
       duck(.15,4);const b=72+off;
       [0,4,7,12,16,19,24].forEach((iv,i)=>INST.marimba(A.sfx,mtof(b+iv),t+i*.075,.16));
@@ -946,6 +976,10 @@ function storageKey(){return user&&user.id?"jl_save_"+user.id:"jl_save_guest";}
 function applyData(d){
   lvl=d.lvl||0;coins=d.coins!==undefined?d.coins:225;hints=d.hints!==undefined?d.hints:2;
   wands=d.wands!==undefined?d.wands:1;wisdom=d.wisdom||10;chestProg=d.chestProg||0;
+  if(d.nombre&&!localStorage.getItem("jl_prof_name"))localStorage.setItem("jl_prof_name",d.nombre);
+  if(d.avatar&&!localStorage.getItem("jl_avatar"))localStorage.setItem("jl_avatar",d.avatar);
+  if(d.pais&&!localStorage.getItem("jl_country"))localStorage.setItem("jl_country",d.pais);
+  if(d.genero!==undefined&&!localStorage.getItem("jl_gender"))localStorage.setItem("jl_gender",d.genero);
 }
 function loadProgress(){
   const raw=localStorage.getItem(storageKey());
@@ -953,12 +987,18 @@ function loadProgress(){
   updateUserBtn();
 }
 function saveProgress(){
-  const d={lvl,coins,hints,wands,wisdom,chestProg};
+  const d={
+    lvl,coins,hints,wands,wisdom,chestProg,
+    nombre:getLocalProfileName()||(user?user.name:""),
+    avatar:getLocalAvatar(),
+    pais:localStorage.getItem("jl_country")||"",
+    genero:localStorage.getItem("jl_gender")||""
+  };
   localStorage.setItem(storageKey(),JSON.stringify(d));
   if(CLOUD&&auth&&auth.currentUser){
     clearTimeout(cloudTimer);
     const uid=auth.currentUser.uid;
-    cloudTimer=setTimeout(()=>{db.collection("jugadores").doc(uid).set({...d,nombre:user?user.name:"",actualizado:Date.now()},{merge:true}).catch(()=>{});},1500);
+    cloudTimer=setTimeout(()=>{db.collection("jugadores").doc(uid).set({...d,actualizado:Date.now()},{merge:true}).catch(()=>{});},900);
   }
 }
 function getLocalProfileName(){
@@ -999,10 +1039,21 @@ if(CLOUD&&auth){
     const prevLvl=lvl;
     try{
       const ref=db.collection("jugadores").doc(u.uid),snap=await ref.get();
-      if(snap.exists)applyData(snap.data());
-      else await ref.set({lvl,coins,hints,wands,wisdom,chestProg,nombre:user.name,creado:Date.now()});
+      if(snap.exists){
+        const cloudD=snap.data();
+        applyData(cloudD);
+        if(cloudD.nombre)localStorage.setItem("jl_prof_name",cloudD.nombre);
+        if(cloudD.avatar)localStorage.setItem("jl_avatar",cloudD.avatar);
+        if(cloudD.pais)localStorage.setItem("jl_country",cloudD.pais);
+        if(cloudD.genero!==undefined)localStorage.setItem("jl_gender",cloudD.genero);
+        user.name=localStorage.getItem("jl_prof_name")||user.name;
+        localStorage.setItem("jl_user",JSON.stringify(user));
+      }else{
+        await ref.set({lvl,coins,hints,wands,wisdom,chestProg,nombre:user.name,avatar:getLocalAvatar(),pais:localStorage.getItem("jl_country")||"",genero:localStorage.getItem("jl_gender")||"",creado:Date.now()});
+      }
     }catch(e){console.warn(e);}
-    updateUserBtn();hud();watchPurchases();
+    updateUserBtn();syncProfileEditorUI();hud();watchPurchases();
+    if(typeof window.__syncProfileToOnline==="function")window.__syncProfileToOnline();
     if(lvl!==prevLvl&&gameMode==="solo")init(false);
   });
 }
@@ -1048,6 +1099,7 @@ function handleAvatarUpload(input){
       localStorage.setItem("jl_avatar",dataUrl);
       syncProfileEditorUI();
       updateUserBtn();
+      saveProgress();
       if(typeof window.__syncProfileToOnline==="function")window.__syncProfileToOnline();
       showPraise("📷 ¡FOTO ACTUALIZADA!",1000);
     };
@@ -1059,6 +1111,7 @@ function removeAvatar(){
   localStorage.removeItem("jl_avatar");
   syncProfileEditorUI();
   updateUserBtn();
+  saveProgress();
   if(typeof window.__syncProfileToOnline==="function")window.__syncProfileToOnline();
 }
 function saveProfileEdits(){
@@ -1069,13 +1122,13 @@ function saveProfileEdits(){
     if(user){user.name=newName;localStorage.setItem("jl_user",JSON.stringify(user));}
     if(CLOUD&&auth&&auth.currentUser){
       auth.currentUser.updateProfile({displayName:newName}).catch(()=>{});
-      saveProgress();
     }
   }
   if(newCountry)localStorage.setItem("jl_country",newCountry);
   else localStorage.removeItem("jl_country");
   syncProfileEditorUI();
   updateUserBtn();
+  saveProgress();
   if(typeof window.__syncProfileToOnline==="function")window.__syncProfileToOnline();
   play("c");
   showPraise("✅ PERFIL GUARDADO",1100);
@@ -1221,8 +1274,8 @@ function buildBoardForLevel(targetLvl, allowHide, seed){
 
   const L=LVLS[targetLvl%LVLS.length];
   const rawWords=L.w.map(cleanTxt).filter(w=>w.length<=gSize);
-  const ordered=targetLvl>=1?[...rawWords].reverse():rawWords;
-  const pool=ordered.slice(0,maxW);
+  const shuffled=[...rawWords].sort(()=>rng()-0.5);
+  const pool=shuffled.slice(0,maxW);
 
   const dirs=targetLvl===0
     ?[[0,1],[1,0],[1,1],[-1,1],[0,-1],[-1,0]]
@@ -1263,7 +1316,7 @@ function buildBoardForLevel(targetLvl, allowHide, seed){
   }
 
   const wChars=bestP.map(p=>p.w).join("");
-  const decoyPool=(wChars+wChars+"ABCDEFGHIJKLMNÑOPQRSTUVWXYZ").split("");
+  const decoyPool=(wChars+"ABCDEFGHIJKLMNÑOPQRSTUVWXYZAEIOU").split("");
   for(let r=0;r<gSize;r++)for(let c=0;c<gSize;c++)if(!bestG[r][c])bestG[r][c]=decoyPool[Math.floor(rng()*decoyPool.length)];
 
   const sortedWords=bestP.map(p=>p.w).sort();
@@ -1428,8 +1481,10 @@ function updVS(){
 function endRound(won){
   clearInterval(vi);clearInterval(ri);
   setTimeout(()=>{
-    play("w");confetti(65);
-    const rw=(gameMode==="cpu"||gameMode==="online")?(won?45:10):(20+lvl*3);
+    const lost=(gameMode==="cpu"&&!won);
+    if(lost)play("lose");
+    else{play("w");confetti(65);}
+    const rw=gameMode==="cpu"?(won?45:10):(20+lvl*3);
     coins+=rw;wisdom+=3;chestProg=(chestProg+1)%6;
     if(chestProg===0)coins+=100;
     hud();
@@ -1437,14 +1492,22 @@ function endRound(won){
     document.getElementById("winOnlineNote").style.display="none";
     document.getElementById("winLeaveOnlineBtn").style.display="none";
     document.getElementById("winAdBtn").style.display="block";
-    document.getElementById("nextBtn").textContent="Próximo Nivel";
+    const nextBtn=document.getElementById("nextBtn");
 
     if(gameMode==="cpu"){
-      document.getElementById("winBanner").textContent=won?"¡GANASTE LA PARTIDA!":"¡PERDISTE LA PARTIDA!";
-      document.getElementById("winSub").textContent="Tú: "+found.length+" palabras  vs  Rival: "+cpuFound.length+" palabras";
+      document.getElementById("winBanner").textContent=won?"¡GANASTE LA PARTIDA!":"😢 ¡PERDISTE LA PARTIDA!";
+      document.getElementById("winSub").textContent="Tú: "+found.length+" palabras  vs  Rival: "+cpuFound.length+" palabras"+(lost?" • ¿Quieres revancha?":"");
+      nextBtn.textContent=won?"Siguiente Nivel":"🔄 Pedir Revancha";
+      nextBtn.onclick=()=>{
+        closeM("winMod");
+        if(won)lvl++;
+        startBotMatch(cpuDiff);
+      };
     }else{
       document.getElementById("winBanner").textContent="¡BRILLANTE!";
       document.getElementById("winSub").textContent="Nivel "+(lvl+1)+" completado";
+      nextBtn.textContent="Próximo Nivel";
+      nextBtn.onclick=()=>nextLvl();
     }
 
     document.getElementById("wisScore").textContent=wisdom;
@@ -1651,6 +1714,7 @@ function setSoloMode(){
   if(typeof window.__leaveLudoRoom==="function")window.__leaveLudoRoom(true);
   closeM("modeMod");clearInterval(vi);clearInterval(ri);
   gameMode="solo";
+  document.body.classList.remove("in-vs");
   document.getElementById("modeBtn").textContent="🎮 Solo";
   document.getElementById("vsb").classList.remove("on");
   init(true);
@@ -1659,6 +1723,7 @@ function startBotMatch(diffLevel){
   if(typeof window.__leaveLudoRoom==="function")window.__leaveLudoRoom(true);
   closeM("modeMod");closeM("winMod");clearInterval(vi);clearInterval(ri);
   gameMode="cpu";
+  document.body.classList.add("in-vs");
   cpuDiff=diffLevel||cpuDiff;
   const cfg=CPU_LEVELS[cpuDiff];
   vt=cfg.time;
@@ -1821,7 +1886,7 @@ hideSplashNow();
   let roomUnsub=null,invUnsub=null,ludoUnsub=null,beatTimer=null,agreeTimerInt=null,aliveInt=null;
   let onlinePlayers=[],pendingInvite=null,activeLudoCode="",appliedWords=new Set(),lastChatId="",worldOpen=false;
   let currentRoundId="",currentRivalName="Rival",currentRivalAvatar="",currentRivalSite="",onlineRoundEnded=false;
-  let currentRoomSnap=null,activeBetAmount=0,betPaidRoundId="",startingRoundLock=false;
+  let currentRoomSnap=null,activeBetAmount=0,betPaidRoundId="",startingRoundLock=false,lastRoundLost=false;
 
   const COUNTRY_FLAGS={
     "peru":"🇵🇪","perú":"🇵🇪","mexico":"🇲🇽","méxico":"🇲🇽","colombia":"🇨🇴",
@@ -1979,6 +2044,7 @@ hideSplashNow();
     if(n)n.classList.toggle("on",myGender==="");
     if(m)m.classList.toggle("on",myGender==="Hombre");
     if(f)f.classList.toggle("on",myGender==="Mujer");
+    if(typeof saveProgress==="function")saveProgress();
     heartbeat();
   };
   window.setGenderPref(myGender);
@@ -2083,6 +2149,7 @@ hideSplashNow();
     activeLudoCode="";currentRoundId="";currentRoomSnap=null;activeBetAmount=0;
     window.__ludoRoomCode="";
     gameMode="solo";
+    document.body.classList.remove("in-vs");
     closeM("betMod");closeM("winMod");
     document.getElementById("modeBtn").textContent="🎮 Solo";
     document.getElementById("vsb").classList.remove("on");
@@ -2099,9 +2166,12 @@ hideSplashNow();
       const abandonedByName=extra&&extra.abandonedByName;
       const didWin=abandonedByName?true:(found.length>cpuFound.length);
       const isTie=!abandonedByName&&(found.length===cpuFound.length);
+      const lost=!didWin&&!isTie;
+      lastRoundLost=lost;
 
       setTimeout(()=>{
-        play("w");confetti(65);
+        if(lost)play("lose");
+        else{play("w");confetti(65);}
         const baseReward=didWin?50:(isTie?20:15);
         const betReturn=activeBetAmount>0?(didWin?(activeBetAmount*2):(isTie?activeBetAmount:0)):0;
         const totalGain=baseReward+betReturn;
@@ -2112,8 +2182,11 @@ hideSplashNow();
         if(abandonedByName){
           document.getElementById("winBanner").textContent="🚪 ¡RIVAL SALIÓ!";
           document.getElementById("winSub").textContent=abandonedByName+" salió de la partida. ¡Ganas +"+totalGain+" 🪙!";
+        }else if(lost){
+          document.getElementById("winBanner").textContent="😢 ¡PERDISTE LA PARTIDA!";
+          document.getElementById("winSub").textContent="Tú: "+found.length+" vs "+currentRivalName+": "+cpuFound.length+" • ¿Quieres pedir revancha?";
         }else{
-          document.getElementById("winBanner").textContent=didWin?"¡GANASTE LA PARTIDA!":(isTie?"¡EMPATE!":"¡PARTIDA TERMINADA!");
+          document.getElementById("winBanner").textContent=didWin?"¡GANASTE LA PARTIDA!":"⚖️ ¡EMPATE!";
           document.getElementById("winSub").textContent="Tú: "+found.length+" vs "+currentRivalName+": "+cpuFound.length+" • +"+totalGain+" 🪙"+(activeBetAmount>0?" (incluye apuesta)":"");
         }
 
@@ -2137,8 +2210,8 @@ hideSplashNow();
           leaveBtn.style.display="none";
         }else{
           noteEl.style.display="block";
-          noteEl.textContent="¿Quieren seguir jugando el siguiente nivel? Ambos deben aprobar.";
-          nextBtn.textContent="⚔️ Seguir jugando en línea";
+          noteEl.textContent=lost?"Pide revancha para volver a jugar con aprobación mutua.":"¿Quieren seguir jugando el siguiente nivel? Ambos deben aprobar.";
+          nextBtn.textContent=lost?"🔄 Pedir Revancha":"⚔️ Seguir jugando en línea";
           nextBtn.onclick=()=>window.nextLvl();
           adBtn.style.display="none";
           leaveBtn.style.display="block";
@@ -2340,12 +2413,14 @@ hideSplashNow();
     }
   }
 
-  // --- MODAL DE ACUERDO / APUESTA Y TEMPORIZADOR DE ESPERA ---
   function renderAgreementModal(data){
     currentRoomSnap=data;
     const isNext=data.estado==="siguiente_ronda";
-    const targetLvl=(typeof data.lvl==="number"?data.lvl:lvl)+(isNext?1:0);
-    document.getElementById("betTitle").textContent=isNext?("⚔️ ¿Seguir al Nivel "+(targetLvl+1)+"?"):"⚔️ Acuerdo de Partida";
+    const isRematch=!!data.isRematch;
+    const targetLvl=(typeof data.lvl==="number"?data.lvl:lvl)+(isNext&&!isRematch?1:0);
+    document.getElementById("betTitle").textContent=isRematch
+      ?("🔄 ¿Revancha Nivel "+(targetLvl+1)+"?")
+      :(isNext?("⚔️ ¿Seguir al Nivel "+(targetLvl+1)+"?"):"⚔️ Acuerdo de Partida");
     document.getElementById("betSub").textContent="Elijan si juegan sin apuesta o apostando (mínimo 5 🪙). Ambos deben aprobar:";
 
     const propBet=typeof data.proposedBet==="number"?data.proposedBet:0;
@@ -2377,7 +2452,6 @@ hideSplashNow();
 
     startAgreementCountdown(data.agreeStartedAt||Date.now());
 
-    // Si ambos aprobaron, arrancar la partida/nivel juntos mediante transacción
     if(iApproved&&rApproved&&!startingRoundLock){
       launchAgreedRound(data);
     }
@@ -2474,11 +2548,13 @@ hideSplashNow();
       const appr=cur.approvals||{};
       if(!cur.hostId||!cur.guestId||!appr[cur.hostId]||!appr[cur.guestId])return;
       const isNext=cur.estado==="siguiente_ronda";
-      const targetLvl=(typeof cur.lvl==="number"?cur.lvl:lvl)+(isNext?1:0);
+      const isRematch=!!cur.isRematch;
+      const targetLvl=(typeof cur.lvl==="number"?cur.lvl:lvl)+(isNext&&!isRematch?1:0);
       const newSeed=Math.floor(Math.random()*2147483647);
       const newRoundId=Date.now()+"_"+newSeed;
       tx.update(ref,{
         estado:"jugando",
+        isRematch:false,
         betAmount:cur.proposedBet||0,
         roundId:newRoundId,
         lvl:targetLvl,
@@ -2510,7 +2586,6 @@ hideSplashNow();
       currentRivalAvatar=isHost?(data.guestAvatar||""):(data.hostAvatar||"");
       currentRivalSite=isHost?(data.guestSite||""):(data.hostSite||"");
 
-      // 1) Si el rival abandonó la sala, avisar y dar la victoria al que se quedó
       if(data.abandonedBy&&data.abandonedBy!==myId){
         const leaver=data.abandonedName||rivalName;
         if(gameMode==="online"&&!onlineRoundEnded){
@@ -2521,7 +2596,6 @@ hideSplashNow();
         return;
       }
 
-      // 2) Si la sala está en acuerdo inicial o pidiendo aprobación para siguiente nivel
       if((data.estado==="acuerdo"||data.estado==="siguiente_ronda")&&data.guestId){
         clearInterval(vi);clearInterval(ri);clearInterval(aliveInt);
         closeM("modeMod");closeM("inviteReqMod");closeM("winMod");
@@ -2529,7 +2603,6 @@ hideSplashNow();
         return;
       }
 
-      // 3) Inicio o cambio sincronizado de ronda/nivel entre ambos jugadores
       if(data.estado==="jugando"&&data.guestId&&data.roundId&&data.roundId!==currentRoundId){
         clearInterval(agreeTimerInt);
         closeM("betMod");
@@ -2547,7 +2620,6 @@ hideSplashNow();
 
       if(gameMode!=="online")return;
 
-      // Verificar desconexión silenciosa por latido (>20s sin señal del rival)
       if(rivalId&&data.alive&&data.alive[rivalId]&&(Date.now()-data.alive[rivalId]>20000)&&!onlineRoundEnded){
         window.endRound(true,{abandonedByName:rivalName});
         return;
@@ -2581,6 +2653,7 @@ hideSplashNow();
   function startSyncedMatch(roomData, rivalName){
     clearInterval(vi);clearInterval(ri);clearInterval(aliveInt);clearInterval(agreeTimerInt);
     gameMode="online";
+    document.body.classList.add("in-vs");
     onlineRoundEnded=false;
     currentRoundId=roomData.roundId||currentRoundId;
     currentRivalName=rivalName||"Rival";
@@ -2598,6 +2671,7 @@ hideSplashNow();
 
     const matchLvl=typeof roomData.lvl==="number"?roomData.lvl:lvl;
     lvl=matchLvl;
+    rotateMusic(false);
     const dur=roomData.timeLeft||ONLINE_DURATION;
     const startTs=roomData.startedAt||Date.now();
     vt=Math.max(0,Math.ceil((dur*1000-(Date.now()-startTs))/1000));
@@ -2708,7 +2782,6 @@ hideSplashNow();
     }).catch(()=>{});
   };
 
-  // Al terminar un nivel online, pasa a estado "siguiente_ronda" para que ambos aprueben apuesta y continuar
   window.__nextLudoMatch=function(){
     if(!activeLudoCode||!CLOUD||!db)return;
     closeM("winMod");
@@ -2726,6 +2799,7 @@ hideSplashNow();
       }
       tx.update(ref,{
         estado:"siguiente_ronda",
+        isRematch:lastRoundLost,
         proposedBet:cur.betAmount||0,
         approvals:{[myId]:true},
         agreeStartedAt:Date.now()
