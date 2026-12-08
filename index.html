@@ -45,8 +45,8 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 .shopb{background:rgba(15,23,42,.5);border:1.5px solid #fde047;color:#fff;padding:5px 9px;border-radius:16px;font-weight:900;font-size:12px;cursor:pointer}
 
 /* Avatar circular reutilizable */
-.av-img{width:26px;height:26px;border-radius:50%;object-fit:cover;border:2px solid #fde047;flex:0 0 auto;background:#334155}
-.av-ini{width:26px;height:26px;border-radius:50%;background:linear-gradient(#38bdf8,#0284c7);color:#fff;font-size:12px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.7);flex:0 0 auto}
+.av-img{width:24px;height:24px;border-radius:50%;object-fit:cover;border:2px solid #fde047;flex:0 0 auto;background:#334155}
+.av-ini{width:24px;height:24px;border-radius:50%;background:linear-gradient(#38bdf8,#0284c7);color:#fff;font-size:11px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.7);flex:0 0 auto}
 .av-lg{width:68px;height:68px;border-radius:50%;object-fit:cover;border:3px solid #10b981;box-shadow:0 4px 12px rgba(0,0,0,.2);background:#f1f5f9}
 
 /* Marcador en tiempo real contra CPU / En línea */
@@ -63,9 +63,11 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 .vs-adv{text-align:center;font-size:10px;color:#bae6fd;margin-top:1px;font-weight:800}
 .vstrack{height:7px;background:rgba(255,255,255,.18);border-radius:6px;overflow:hidden;display:flex;justify-content:space-between;margin-top:4px;gap:2px}
 .chat-box{margin-top:5px;padding-top:5px;border-top:1px solid rgba(255,255,255,.16);position:relative}
-.chat-last{font-size:11px;color:#f8fafc;background:rgba(255,255,255,.1);padding:4px 8px;border-radius:10px;margin-bottom:4px;text-align:left;min-height:26px;display:flex;align-items:center;gap:6px;overflow:hidden}
-.chat-last-txt{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chat-stk{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#ec4899,#8b5cf6);color:#fff;padding:2px 9px;border-radius:12px;font-size:12px;font-weight:900;border:1.5px solid #fbcfe8;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.chat-last{font-size:11px;color:#f8fafc;background:rgba(255,255,255,.08);padding:4px 7px;border-radius:10px;margin-bottom:4px;text-align:left;max-height:58px;overflow-y:auto;display:flex;flex-direction:column;gap:3px;touch-action:pan-y}
+.chat-msg-row{display:flex;align-items:center;gap:5px;line-height:1.25}
+.chat-msg-row .av-img,.chat-msg-row .av-ini{width:18px;height:18px;font-size:9px;border-width:1px}
+.chat-last-txt{flex:1;word-break:break-word}
+.chat-stk{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#ec4899,#8b5cf6);color:#fff;padding:1px 8px;border-radius:10px;font-size:11.5px;font-weight:900;border:1px solid #fbcfe8}
 .chat-row{display:flex;gap:4px;align-items:center}
 .chat-emo-btn{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:8px;width:30px;height:27px;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .chat-inp{flex:1;padding:4px 8px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:rgba(15,23,42,.75);color:#fff;font-size:11.5px;outline:none;user-select:text;-webkit-user-select:text;touch-action:auto}
@@ -107,14 +109,14 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 .cell.hnt{background:#fde047;color:#713f12;animation:pls .8s infinite}
 @keyframes pls{50%{transform:scale(1.1)}}
 
-/* Ajuste compacto en modo duelo/online para que siempre se vean los botones inferiores */
+/* Ajuste compacto en modo duelo/online para que siempre se vean chat historial y botones inferiores */
 body.in-vs{padding:6px 0 max(16px,env(safe-area-inset-bottom))}
 body.in-vs .vsbar{padding:5px 9px}
-body.in-vs .card .wlist{padding:5px 9px;gap:4px 8px}
-body.in-vs .wi{font-size:11.5px}
-body.in-vs .bw{width:min(84vw,35dvh,325px);height:min(84vw,35dvh,325px);padding:6px}
+body.in-vs .card .wlist{padding:4px 8px;gap:3px 7px}
+body.in-vs .wi{font-size:11px}
+body.in-vs .bw{width:min(82vw,32dvh,305px);height:min(82vw,32dvh,305px);padding:6px}
 body.in-vs #cv{top:6px;left:6px;width:calc(100% - 12px);height:calc(100% - 12px)}
-body.in-vs .sel-pill{min-height:14px}
+body.in-vs .sel-pill{min-height:12px}
 
 /* Botonera inferior */
 .bot{position:relative;z-index:2;width:92%;max-width:420px;display:flex;justify-content:space-between;align-items:center;margin-bottom:2px}
@@ -240,7 +242,7 @@ body.in-vs .sel-pill{min-height:14px}
   <div class="vs-adv" id="vsAdv">Ventaja: 0 palabras</div>
   <div class="chat-box">
     <div class="chat-last" id="chatLast">
-      <span class="chat-last-txt">💬 Chat listo para hablar en la partida</span>
+      <div class="chat-msg-row"><span class="chat-last-txt">💬 Chat listo para hablar en la partida</span></div>
     </div>
     <div class="chat-row">
       <button type="button" class="chat-emo-btn" onclick="toggleWaDrawer()" title="Emoticonos y Stickers">😊</button>
@@ -616,30 +618,34 @@ const PLAYSTORE_URL="https://play.google.com/store/apps/details?id="+PKG_NAME;
 const APK_DIRECT_URL="https://jimmy2014net-droid.github.io/";
 
 const LVLS=[
-  {c:"ORQUESTA",w:["ARPA","CORO","OBOE","PIANO","TUBA","VIOLA","FLAUTA","TAMBOR","GUITARRA","SAXOFON"]},
-  {c:"CUERPO HUMANO",w:["CORAZON","PULMON","CEREBRO","HIGADO","RINON","HUESO","MUSCULO","SANGRE","PIEL","NERVIO"]},
-  {c:"SISTEMA SOLAR",w:["SOL","LUNA","TIERRA","MARTE","VENUS","JUPITER","SATURNO","URANO","NEPTUNO","MERCURIO"]},
-  {c:"GEOGRAFIA",w:["MAPA","MONTE","VALLE","MESETA","VOLCAN","DESIERTO","SELVA","GLACIAR","RIO","OCEANO"]},
-  {c:"FRASES DE PERROS",w:["GUAU","PATA","PASEO","JUGAR","CARINO","PELOTA","HUESO","COLLAR","LADRA","CACHORRO"]},
-  {c:"MATEMATICAS",w:["SUMA","RESTA","NUMERO","ANGULO","RADIO","AREA","DECIMAL","FRACCION","ALGEBRA","PROMEDIO"]},
-  {c:"HISTORIA",w:["IMPERIO","CULTURA","REINO","TRATADO","CRONICA","MUSEO","SIGLO","REVOLUCION","DINASTIA","MONUMENTO"]},
-  {c:"FRUTAS DULCES",w:["COCO","KIWI","PERA","FRESA","LIMON","MANGO","CEREZA","SANDIA","NARANJA","DURAZNO"]},
-  {c:"ECOLOGIA",w:["RECICLAR","BOSQUE","OXIGENO","AGUA","ENERGIA","SOLAR","FAUNA","FLORA","CLIMA","PLANETA"]},
-  {c:"TECNOLOGIA",w:["DATOS","REDES","CODIGO","NUBE","ROBOT","SENSOR","PANTALLA","TECLADO","PROCESO","SISTEMA"]},
-  {c:"COMEDIA",w:["RISA","HUMOR","BURLA","CHISTE","IRONIA","SATIRA","BROMA","MUECA","PAYASO","PARODIA"]},
-  {c:"LITERATURA",w:["POEMA","NOVELA","CUENTO","VERSO","PROSA","FABULA","AUTOR","LIBRO","CAPITULO","METAFORA"]},
-  {c:"EN LA COCINA",w:["OLLA","HORNO","MOLDE","SARTEN","TAZON","COLADOR","BATIDORA","ESPATULA","CAZUELA","FREIDORA"]},
-  {c:"BOTANICA",w:["RAIZ","TALLO","HOJA","SEMILLA","POLEN","FRUTO","PETALO","CORTEZA","BROTE","ARBUSTO"]},
-  {c:"INVENTOS",w:["RUEDA","BRUJULA","IMPRENTA","RADIO","AVION","LENTE","RELOJ","MOTOR","VACUNA","BOMBILLA"]},
-  {c:"UNIVERSO",w:["SOL","LUNA","ASTRO","MARTE","COMETA","ORBITA","GALAXIA","PLANETA","SATURNO","ECLIPSE"]},
-  {c:"GEOMETRIA",w:["CIRCULO","ROMBO","PRISMA","ESFERA","CUBO","RECTA","VERTICE","POLIGONO","CILINDRO","TRIANGULO"]},
-  {c:"OCEANO",w:["OLA","PEZ","ISLA","YATE","ARENA","CORAL","DELFIN","BALLENA","TIBURON","ARRECIFE"]},
-  {c:"VALORES",w:["RESPETO","HONESTIDAD","EMPATIA","AMISTAD","PAZ","JUSTICIA","GRATITUD","BONDAD","VALENTIA","ESFUERZO"]},
-  {c:"PAISES",w:["CUBA","PERU","CHILE","ITALIA","JAPON","BRASIL","CANADA","ESPANA","MEXICO","COLOMBIA"]},
-  {c:"ARTE Y PINTURA",w:["OLEO","LIENZO","PINCEL","COLOR","BOCETO","RETRATO","MURAL","ESCALA","SOMBRA","GALERIA"]},
-  {c:"DEPORTES",w:["GOLF","JUDO","BOXEO","RUGBY","TENIS","FUTBOL","KARATE","NATACION","CICLISMO","VOLEIBOL"]},
-  {c:"CULTURA PERU",w:["CUSCO","MACHU","INCA","QUIPU","CONDOR","LLAMA","CEVICHE","ANDES","TITICACA","CHIMU"]},
-  {c:"CIENCIA",w:["ATOMO","LASER","FISICA","CELULA","IMANES","PROTON","ENERGIA","MATERIA","QUIMICA","GRAVEDAD"]}
+  {c:"ORQUESTA",w:["ARPA","CORO","OBOE","PIANO","TUBA","VIOLA","FLAUTA","TAMBOR","GUITARRA","SAXOFON","VIOLIN","ARMONICA","MARIMBA","CLARINETE"]},
+  {c:"CUERPO HUMANO",w:["CORAZON","PULMON","CEREBRO","HIGADO","RINON","HUESO","MUSCULO","SANGRE","PIEL","NERVIO","ESTOMAGO","ARTERIA","CRANEO","COLUMNA"]},
+  {c:"SISTEMA SOLAR",w:["SOL","LUNA","TIERRA","MARTE","VENUS","JUPITER","SATURNO","URANO","NEPTUNO","MERCURIO","COMETA","ORBITA","ASTRO","ECLIPSE"]},
+  {c:"GEOGRAFIA",w:["MAPA","MONTE","VALLE","MESETA","VOLCAN","DESIERTO","SELVA","GLACIAR","RIO","OCEANO","ISLA","PENINSULA","CORDILLERA","LLANURA"]},
+  {c:"MATEMATICAS",w:["SUMA","RESTA","NUMERO","ANGULO","RADIO","AREA","DECIMAL","FRACCION","ALGEBRA","PROMEDIO","COCIENTE","FACTOR","POTENCIA","ENTERO"]},
+  {c:"HISTORIA",w:["IMPERIO","CULTURA","REINO","TRATADO","CRONICA","MUSEO","SIGLO","REVOLUCION","DINASTIA","MONUMENTO","LEGADO","ARCHIVO","BATALLA","PIRAMIDE"]},
+  {c:"ECOLOGIA",w:["RECICLAR","BOSQUE","OXIGENO","AGUA","ENERGIA","SOLAR","FAUNA","FLORA","CLIMA","PLANETA","BIOMA","OZONO","TIERRA","SIEMBRA"]},
+  {c:"TECNOLOGIA",w:["DATOS","REDES","CODIGO","NUBE","ROBOT","SENSOR","PANTALLA","TECLADO","PROCESO","SISTEMA","INTERNET","MEMORIA","ARCHIVO","ENLACE"]},
+  {c:"LITERATURA",w:["POEMA","NOVELA","CUENTO","VERSO","PROSA","FABULA","AUTOR","LIBRO","CAPITULO","METAFORA","RIMA","DRAMA","ENSAYO","LECTURA"]},
+  {c:"BOTANICA",w:["RAIZ","TALLO","HOJA","SEMILLA","POLEN","FRUTO","PETALO","CORTEZA","BROTE","ARBUSTO","FLORA","SAVIA","ESPIGA","HELECHO"]},
+  {c:"INVENTOS",w:["RUEDA","BRUJULA","IMPRENTA","RADIO","AVION","LENTE","RELOJ","MOTOR","VACUNA","BOMBILLA","TELESCOPIO","TREN","SATELITE","BATERIA"]},
+  {c:"GEOMETRIA",w:["CIRCULO","ROMBO","PRISMA","ESFERA","CUBO","RECTA","VERTICE","POLIGONO","CILINDRO","TRIANGULO","DIAGONAL","TRAPECIO","ARISTA","ANGULO"]},
+  {c:"OCEANO",w:["OLA","PEZ","ISLA","YATE","ARENA","CORAL","DELFIN","BALLENA","TIBURON","ARRECIFE","MAREA","PULPO","MEDUSA","FOCA"]},
+  {c:"VALORES",w:["RESPETO","HONESTIDAD","EMPATIA","AMISTAD","PAZ","JUSTICIA","GRATITUD","BONDAD","VALENTIA","ESFUERZO","SOLIDARIO","NOBLEZA","LEALTAD","DIALOGO"]},
+  {c:"ARTE Y PINTURA",w:["OLEO","LIENZO","PINCEL","COLOR","BOCETO","RETRATO","MURAL","ESCALA","SOMBRA","GALERIA","ACUARELA","PALETA","TRAZO","MATIZ"]},
+  {c:"CULTURA PERU",w:["CUSCO","MACHU","INCA","QUIPU","CONDOR","LLAMA","CEVICHE","ANDES","TITICACA","CHIMU","NAZCA","VICUNA","ALPACA","PACHAMAMA"]},
+  {c:"CIENCIA",w:["ATOMO","LASER","FISICA","CELULA","IMANES","PROTON","ENERGIA","MATERIA","QUIMICA","GRAVEDAD","NEUTRON","MOLECULA","OPTICA","CALOR"]},
+  {c:"FRUTAS DULCES",w:["COCO","KIWI","PERA","FRESA","LIMON","MANGO","CEREZA","SANDIA","NARANJA","DURAZNO","PAPAYA","UVAS","CIRUELA","MELON"]},
+  {c:"EN LA COCINA",w:["OLLA","HORNO","MOLDE","SARTEN","TAZON","COLADOR","BATIDORA","ESPATULA","CAZUELA","FREIDORA","CUCHARA","CUCHILLO","RALLADOR","JARRA"]},
+  {c:"DEPORTES",w:["GOLF","JUDO","BOXEO","RUGBY","TENIS","FUTBOL","KARATE","NATACION","CICLISMO","VOLEIBOL","ATLETISMO","ESGRIMA","REMO","SURF"]},
+  {c:"PAISES",w:["CUBA","PERU","CHILE","ITALIA","JAPON","BRASIL","CANADA","ESPANA","MEXICO","COLOMBIA","FRANCIA","GRECIA","EGIPTO","INDIA"]},
+  {c:"ANIMALES",w:["LEON","TIGRE","CEBRA","JIRAFA","ELEFANTE","MONO","OSO","LOBO","ZORRO","AGUILA","BUHO","TORTUGA","CONEJO","CABALLO"]},
+  {c:"PROFESIONES",w:["MEDICO","DOCENTE","CHEF","PILOTO","PINTOR","MUSICO","JUEZ","ACTOR","BOMBERO","BIOLOGO","QUIMICO","DISENO","ABOGADO","INGENIERO"]},
+  {c:"TRANSPORTE",w:["TREN","AVION","BARCO","METRO","BICI","MOTO","AUTO","BUS","TRANVIA","COHETE","CANOA","YATE","GLOBO","CAMION"]},
+  {c:"IDIOMAS",w:["VERBO","LETRA","SILABA","ACENTO","IDIOMA","PALABRA","ORACION","VOCAL","TEXTO","FRASE","DIALOGO","LEXICO","FONEMA","GLOSARIO"]},
+  {c:"ASTRONOMIA",w:["GALAXIA","NEBULOSA","ESTRELLAS","PLANETA","METEORO","ECLIPSE","COSMOS","ORBITA","TELESCOPIO","PULSAR","COMETA","SATELITE","SOLSTICIO","ZENIT"]},
+  {c:"COMEDIA",w:["RISA","HUMOR","BURLA","CHISTE","IRONIA","SATIRA","BROMA","MUECA","PAYASO","PARODIA","SONRISA","ALEGRIA","INGENIO","GRACIA"]},
+  {c:"FRASES DE PERROS",w:["GUAU","PATA","PASEO","JUGAR","CARINO","PELOTA","HUESO","COLLAR","LADRA","CACHORRO","CORREA","NOBLE","FIEL","AMIGO"]}
 ];
 
 const CPU_LEVELS={
@@ -692,6 +698,8 @@ if(user&&!user.cloud&&typeof firebase!=="undefined"){
   localStorage.removeItem("jl_user");user=null;
 }
 let lvl=0,coins=225,hints=2,wands=1,wisdom=10,chestProg=0;
+let catOffset=parseInt(localStorage.getItem("jl_cat_off")||"-1",10);
+if(isNaN(catOffset)||catOffset<0){catOffset=Math.floor(Math.random()*LVLS.length);localStorage.setItem("jl_cat_off",String(catOffset));}
 let G=6,sfx=localStorage.getItem("jl_sfx")!=="0",mus=localStorage.getItem("jl_mus")!=="0";
 let ac=null,mt=null,step=0,songIdx=-1,grid=[],placed=[],found=[],cpuFound=[],hiddenWords=new Set(),drag=0,st=null,path=[],plen=0,hint=null,lastT=0,streak=0;
 let gameMode="solo",cpuDiff=1,vt=120,vi=null,ri=null,activeColor=PILL_COLS[0],pendingCoins=500,pendingPrice="S/ 1.95";
@@ -1264,7 +1272,8 @@ function maskWord(w){
 }
 
 function buildBoardForLevel(targetLvl, allowHide, seed){
-  const rng=(typeof seed==="number"&&!isNaN(seed))?mulberry32(seed):Math.random;
+  const hasSeed=(typeof seed==="number"&&!isNaN(seed));
+  const rng=hasSeed?mulberry32(seed):Math.random;
   let gSize=6,maxW=6,lbl="6x6 • FÁCIL",hideCount=0;
   if(targetLvl===0){gSize=6;maxW=6;lbl="6x6 • INICIAL";hideCount=0;}
   else if(targetLvl===1){gSize=7;maxW=7;lbl="7x7 • RETO";hideCount=1;}
@@ -1272,7 +1281,10 @@ function buildBoardForLevel(targetLvl, allowHide, seed){
   else if(targetLvl<5){gSize=9;maxW=9;lbl="9x9 • DIFÍCIL";hideCount=3;}
   else{gSize=10;maxW=10;lbl="10x10 • MAESTRO";hideCount=4;}
 
-  const L=LVLS[targetLvl%LVLS.length];
+  const catIdx=hasSeed
+    ?((targetLvl*7+(seed%LVLS.length))%LVLS.length)
+    :((targetLvl+catOffset)%LVLS.length);
+  const L=LVLS[catIdx];
   const rawWords=L.w.map(cleanTxt).filter(w=>w.length<=gSize);
   const shuffled=[...rawWords].sort(()=>rng()-0.5);
   const pool=shuffled.slice(0,maxW);
@@ -1315,8 +1327,7 @@ function buildBoardForLevel(targetLvl, allowHide, seed){
     if(tPlaced.length===pool.length)break;
   }
 
-  const wChars=bestP.map(p=>p.w).join("");
-  const decoyPool=(wChars+"ABCDEFGHIJKLMNÑOPQRSTUVWXYZAEIOU").split("");
+  const decoyPool="ABCDEFGHIJKLMNÑOPQRSTUVWXYZAEIOURSTLN".split("");
   for(let r=0;r<gSize;r++)for(let c=0;c<gSize;c++)if(!bestG[r][c])bestG[r][c]=decoyPool[Math.floor(rng()*decoyPool.length)];
 
   const sortedWords=bestP.map(p=>p.w).sort();
@@ -1887,6 +1898,7 @@ hideSplashNow();
   let onlinePlayers=[],pendingInvite=null,activeLudoCode="",appliedWords=new Set(),lastChatId="",worldOpen=false;
   let currentRoundId="",currentRivalName="Rival",currentRivalAvatar="",currentRivalSite="",onlineRoundEnded=false;
   let currentRoomSnap=null,activeBetAmount=0,betPaidRoundId="",startingRoundLock=false,lastRoundLost=false;
+  let lastRivalAliveVal=0,lastRivalAliveLocal=0;
 
   const COUNTRY_FLAGS={
     "peru":"🇵🇪","perú":"🇵🇪","mexico":"🇲🇽","méxico":"🇲🇽","colombia":"🇨🇴",
@@ -2389,28 +2401,36 @@ hideSplashNow();
     drawGrid();setTimeout(rsz,50);
   }
 
-  function renderChatBubble(c){
+  function renderChatHistory(list, singleFallback){
     const cEl=document.getElementById("chatLast");
-    if(!cEl||!c)return;
+    if(!cEl)return;
+    const msgs=(Array.isArray(list)&&list.length)?list:(singleFallback?[singleFallback]:[]);
+    if(!msgs.length)return;
     cEl.innerHTML="";
-    cEl.appendChild(makeAvatarEl(c.fromAvatar||"",c.fromName||"Jugador"));
-    const flag=getCountryFlag(c.fromSite||"");
-    const nameSpan=document.createElement("b");
-    nameSpan.style.whiteSpace="nowrap";
-    nameSpan.textContent=flag+" "+(c.fromName||"Jugador")+":";
-    cEl.appendChild(nameSpan);
+    msgs.slice(-5).forEach(c=>{
+      const row=document.createElement("div");
+      row.className="chat-msg-row";
+      row.appendChild(makeAvatarEl(c.fromAvatar||"",c.fromName||"Jugador"));
+      const flag=getCountryFlag(c.fromSite||"");
+      const nameSpan=document.createElement("b");
+      nameSpan.style.whiteSpace="nowrap";
+      nameSpan.textContent=flag+" "+(c.fromName||"Jugador")+":";
+      row.appendChild(nameSpan);
 
-    if(c.type==="sticker"){
-      const stk=document.createElement("span");
-      stk.className="chat-stk";
-      stk.textContent=(c.ico||"🎨")+" "+(c.text||"");
-      cEl.appendChild(stk);
-    }else{
-      const txt=document.createElement("span");
-      txt.className="chat-last-txt";
-      txt.textContent=c.text||"";
-      cEl.appendChild(txt);
-    }
+      if(c.type==="sticker"){
+        const stk=document.createElement("span");
+        stk.className="chat-stk";
+        stk.textContent=(c.ico||"🎨")+" "+(c.text||"");
+        row.appendChild(stk);
+      }else{
+        const txt=document.createElement("span");
+        txt.className="chat-last-txt";
+        txt.textContent=c.text||"";
+        row.appendChild(txt);
+      }
+      cEl.appendChild(row);
+    });
+    cEl.scrollTop=cEl.scrollHeight;
   }
 
   function renderAgreementModal(data){
@@ -2571,441 +2591,4 @@ hideSplashNow();
   function subscribeLudoRoom(code){
     if(ludoUnsub){ludoUnsub();ludoUnsub=null;}
     if(!CLOUD||!db||!code)return;
-    activeLudoCode=code;
-    window.__ludoRoomCode=code;
-    appliedWords=new Set();
-    lastChatId="";
-
-    ludoUnsub=db.collection(LUDO_COL).doc(code).onSnapshot(snap=>{
-      if(!snap.exists)return;
-      const data=snap.data();
-      currentRoomSnap=data;
-      const isHost=data.hostId===myId;
-      const rivalName=isHost?(data.guestName||"Rival"):(data.hostName||"Rival");
-      const rivalId=isHost?data.guestId:data.hostId;
-      currentRivalAvatar=isHost?(data.guestAvatar||""):(data.hostAvatar||"");
-      currentRivalSite=isHost?(data.guestSite||""):(data.hostSite||"");
-
-      if(data.abandonedBy&&data.abandonedBy!==myId){
-        const leaver=data.abandonedName||rivalName;
-        if(gameMode==="online"&&!onlineRoundEnded){
-          window.endRound(true,{abandonedByName:leaver});
-        }else{
-          exitOnlineToSolo("🚪 "+leaver+" salió de la sala");
-        }
-        return;
-      }
-
-      if((data.estado==="acuerdo"||data.estado==="siguiente_ronda")&&data.guestId){
-        clearInterval(vi);clearInterval(ri);clearInterval(aliveInt);
-        closeM("modeMod");closeM("inviteReqMod");closeM("winMod");
-        renderAgreementModal(data);
-        return;
-      }
-
-      if(data.estado==="jugando"&&data.guestId&&data.roundId&&data.roundId!==currentRoundId){
-        clearInterval(agreeTimerInt);
-        closeM("betMod");
-        closeM("winMod");
-        currentRoundId=data.roundId;
-        startSyncedMatch(data, rivalName);
-        return;
-      }
-
-      if(data.lastChat&&data.lastChat.id&&data.lastChat.id!==lastChatId){
-        lastChatId=data.lastChat.id;
-        renderChatBubble(data.lastChat);
-        if(data.lastChat.fromId!==myId)play("c");
-      }
-
-      if(gameMode!=="online")return;
-
-      if(rivalId&&data.alive&&data.alive[rivalId]&&(Date.now()-data.alive[rivalId]>20000)&&!onlineRoundEnded){
-        window.endRound(true,{abandonedByName:rivalName});
-        return;
-      }
-
-      const list=Array.isArray(data.encontradas)?data.encontradas:[];
-      list.forEach(item=>{
-        if(!item||!item.palabra||appliedWords.has(item.palabra))return;
-        appliedWords.add(item.palabra);
-        if(item.porId===myId)return;
-
-        const m=placed.find(p=>p.w===item.palabra);
-        if(m&&!cpuFound.some(f=>f.w===m.w)){
-          cpuFound.push(m);
-          const we=document.getElementById("w-"+m.w);
-          if(we){
-            we.textContent=m.w+" • "+initLetter(item.porNombre||rivalName);
-            we.classList.remove("hid");
-            we.classList.add("cpu-ok");
-          }
-          hl();
-          refreshScoreAndAdvantage(rivalName);
-          play("cpu");
-          showPraise("⚡ "+initLetter(item.porNombre||rivalName)+" halló "+m.w,900);
-          checkAllDone();
-        }
-      });
-    },e=>ludoErr(explainErr(e)));
-  }
-
-  function startSyncedMatch(roomData, rivalName){
-    clearInterval(vi);clearInterval(ri);clearInterval(aliveInt);clearInterval(agreeTimerInt);
-    gameMode="online";
-    document.body.classList.add("in-vs");
-    onlineRoundEnded=false;
-    currentRoundId=roomData.roundId||currentRoundId;
-    currentRivalName=rivalName||"Rival";
-    const isHost=roomData.hostId===myId;
-    currentRivalAvatar=isHost?(roomData.guestAvatar||currentRivalAvatar):(roomData.hostAvatar||currentRivalAvatar);
-    currentRivalSite=isHost?(roomData.guestSite||currentRivalSite):(roomData.hostSite||currentRivalSite);
-    appliedWords=new Set();
-
-    activeBetAmount=typeof roomData.betAmount==="number"?roomData.betAmount:0;
-    if(activeBetAmount>0&&betPaidRoundId!==currentRoundId){
-      betPaidRoundId=currentRoundId;
-      coins=Math.max(0,coins-activeBetAmount);
-      hud();
-    }
-
-    const matchLvl=typeof roomData.lvl==="number"?roomData.lvl:lvl;
-    lvl=matchLvl;
-    rotateMusic(false);
-    const dur=roomData.timeLeft||ONLINE_DURATION;
-    const startTs=roomData.startedAt||Date.now();
-    vt=Math.max(0,Math.ceil((dur*1000-(Date.now()-startTs))/1000));
-
-    document.getElementById("modeBtn").textContent="⚔️ Online";
-    const vtEl=document.getElementById("vt");
-    vtEl.textContent=vt+"s";
-    vtEl.classList.toggle("low",vt<=10);
-    document.getElementById("vsb").classList.add("on");
-
-    found=[];cpuFound=[];hint=null;streak=0;
-    const bState=buildBoardForLevel(matchLvl,false,roomData.seed);
-    renderSharedBoard(bState,matchLvl);
-    refreshScoreAndAdvantage(currentRivalName);
-    closeM("modeMod");
-    closeM("inviteReqMod");
-    closeM("winMod");
-    closeM("betMod");
-    showPraise(activeBetAmount>0?("💰 Nivel "+(matchLvl+1)+" • Apuesta "+activeBetAmount+"🪙"):("⚔️ Nivel "+(matchLvl+1)+" en vivo"),1250);
-
-    const existing=Array.isArray(roomData.encontradas)?roomData.encontradas:[];
-    existing.forEach(item=>{
-      if(!item||!item.palabra||appliedWords.has(item.palabra))return;
-      appliedWords.add(item.palabra);
-      const m=placed.find(p=>p.w===item.palabra);
-      if(m){
-        if(item.porId===myId)found.push(m);
-        else cpuFound.push(m);
-        const we=document.getElementById("w-"+m.w);
-        if(we){
-          we.textContent=item.porId===myId?m.w:(m.w+" • "+initLetter(item.porNombre||currentRivalName));
-          we.classList.remove("hid");
-          we.classList.add(item.porId===myId?"ok":"cpu-ok");
-        }
-      }
-    });
-    hl();refreshScoreAndAdvantage(currentRivalName);
-
-    const pingAlive=()=>{
-      if(activeLudoCode&&CLOUD&&db&&gameMode==="online"){
-        db.collection(LUDO_COL).doc(activeLudoCode).update({["alive."+myId]:Date.now()}).catch(()=>{});
-      }
-    };
-    pingAlive();
-    aliveInt=setInterval(pingAlive,5000);
-
-    vi=setInterval(()=>{
-      vt=Math.max(0,Math.ceil((dur*1000-(Date.now()-startTs))/1000));
-      vtEl.textContent=vt+"s";
-      vtEl.classList.toggle("low",vt<=10);
-      if(vt<=0&&!onlineRoundEnded)endRound(found.length>cpuFound.length);
-    },500);
-  }
-
-  window.sendQuickChat=function(txt){
-    if(!activeLudoCode||!CLOUD||!db||!txt)return;
-    const msgObj={
-      id:myId+"_"+Date.now()+"_"+Math.random().toString(36).slice(2,6),
-      type:"text",
-      fromId:myId,
-      fromName:myName(),
-      fromAvatar:myAvatar(),
-      fromSite:detectSite(),
-      text:txt,
-      t:Date.now()
-    };
-    db.collection(LUDO_COL).doc(activeLudoCode).set({lastChat:msgObj},{merge:true}).catch(()=>{});
-  };
-
-  window.sendStickerChat=function(stk){
-    if(!activeLudoCode||!CLOUD||!db||!stk)return;
-    const msgObj={
-      id:myId+"_"+Date.now()+"_"+Math.random().toString(36).slice(2,6),
-      type:"sticker",
-      fromId:myId,
-      fromName:myName(),
-      fromAvatar:myAvatar(),
-      fromSite:detectSite(),
-      ico:stk.ico,
-      text:stk.txt,
-      t:Date.now()
-    };
-    db.collection(LUDO_COL).doc(activeLudoCode).set({lastChat:msgObj},{merge:true}).catch(()=>{});
-  };
-
-  window.sendRoomChat=function(){
-    const inp=document.getElementById("chatInp");
-    if(!inp)return;
-    const val=inp.value.trim();
-    if(!val)return;
-    inp.value="";
-    const dr=document.getElementById("waDrawer");
-    if(dr)dr.classList.remove("open");
-    window.sendQuickChat(val);
-  };
-
-  window.__publishLudoWord=function(wordTxt){
-    if(gameMode!=="online"||!activeLudoCode||!CLOUD||!db)return;
-    appliedWords.add(wordTxt);
-    const ref=db.collection(LUDO_COL).doc(activeLudoCode);
-    db.runTransaction(async tx=>{
-      const doc=await tx.get(ref);
-      if(!doc.exists)return;
-      const cur=Array.isArray(doc.data().encontradas)?doc.data().encontradas:[];
-      if(cur.some(x=>x.palabra===wordTxt))return;
-      cur.push({palabra:wordTxt,porId:myId,porNombre:myName(),t:Date.now()});
-      tx.update(ref,{encontradas:cur});
-    }).catch(()=>{});
-  };
-
-  window.__nextLudoMatch=function(){
-    if(!activeLudoCode||!CLOUD||!db)return;
-    closeM("winMod");
-    const ref=db.collection(LUDO_COL).doc(activeLudoCode);
-    db.runTransaction(async tx=>{
-      const doc=await tx.get(ref);
-      if(!doc.exists)return;
-      const cur=doc.data();
-      if(cur.abandonedBy)return;
-      if(cur.estado==="siguiente_ronda"){
-        const appr=cur.approvals||{};
-        appr[myId]=true;
-        tx.update(ref,{approvals:appr});
-        return;
-      }
-      tx.update(ref,{
-        estado:"siguiente_ronda",
-        isRematch:lastRoundLost,
-        proposedBet:cur.betAmount||0,
-        approvals:{[myId]:true},
-        agreeStartedAt:Date.now()
-      });
-    }).catch(()=>{});
-  };
-
-  window.__leaveLudoRoom=function(notifyAbandon){
-    const code=activeLudoCode;
-    clearInterval(agreeTimerInt);clearInterval(aliveInt);
-    if(ludoUnsub){ludoUnsub();ludoUnsub=null;}
-    activeLudoCode="";
-    currentRoundId="";
-    currentRoomSnap=null;
-    activeBetAmount=0;
-    window.__ludoRoomCode="";
-    if(notifyAbandon&&code&&CLOUD&&db){
-      db.collection(LUDO_COL).doc(code).update({
-        estado:"abandonada",
-        abandonedBy:myId,
-        abandonedName:myName(),
-        abandonedAt:Date.now()
-      }).catch(()=>{});
-    }
-  };
-
-  window.createLudoRoom=async function(forcedCode, silent){
-    ludoErr("");
-    if(!navigator.onLine){ludoErr("Sin conexión a internet.");return null;}
-    if(!CLOUD||!db){ludoErr("Firebase no inicializó en esta página.");return null;}
-    const code=(forcedCode||genShortCode()).toUpperCase();
-    const seed=Math.floor(Math.random()*2147483647);
-    const roundId=Date.now()+"_"+seed;
-    try{
-      const docData={
-        code:code,
-        roundId:roundId,
-        seed:seed,
-        hostId:myId,
-        hostName:myName(),
-        hostAvatar:myAvatar(),
-        hostSite:detectSite(),
-        guestId:"",
-        guestName:"",
-        guestAvatar:"",
-        guestSite:"",
-        lvl:lvl,
-        proposedBet:0,
-        betAmount:0,
-        approvals:{},
-        agreeStartedAt:Date.now(),
-        timeLeft:ONLINE_DURATION,
-        startedAt:Date.now(),
-        encontradas:[],
-        estado:"esperando",
-        creado:Date.now()
-      };
-      currentRoundId="";
-      await db.collection(LUDO_COL).doc(code).set(docData);
-      subscribeLudoRoom(code);
-      if(!silent){play("c");showPraise("⚔️ Sala lista",1000);}
-      return code;
-    }catch(e){
-      ludoErr(explainErr(e));
-      return null;
-    }
-  };
-
-  window.joinLudoRoomByCode=async function(rawCode){
-    ludoErr("");
-    const code=(rawCode||"").trim().toUpperCase();
-    if(!code||code.length<3){ludoErr("Código inválido.");return;}
-    if(!navigator.onLine){ludoErr("Sin conexión a internet.");return;}
-    if(!CLOUD||!db){ludoErr("Firebase no inicializó en esta página.");return;}
-    try{
-      const ref=db.collection(LUDO_COL).doc(code);
-      const snap=await ref.get();
-      if(!snap.exists){ludoErr("La invitación expiró o no existe.");return;}
-      const data=snap.data();
-      if(data.abandonedBy){ludoErr("El otro jugador salió de la sala.");return;}
-      await ref.update({
-        guestId:myId,
-        guestName:myName(),
-        guestAvatar:myAvatar(),
-        guestSite:detectSite(),
-        proposedBet:0,
-        approvals:{},
-        agreeStartedAt:Date.now(),
-        estado:"acuerdo"
-      });
-      currentRoundId="";
-      subscribeLudoRoom(code);
-    }catch(e){
-      ludoErr(explainErr(e));
-    }
-  };
-
-  window.sendDirectInvite=async function(target){
-    if(!target||!target.id||!CLOUD||!db)return;
-    const code=await window.createLudoRoom(null,true);
-    if(!code)return;
-    try{
-      await db.collection(INV_COL).add({
-        fromId:myId,
-        fromName:myName(),
-        fromSite:detectSite(),
-        fromLevel:lvl+1,
-        toId:target.id,
-        roomCode:code,
-        estado:"pendiente",
-        creado:Date.now()
-      });
-      closeM("modeMod");
-      showPraise("📨 Invitación enviada a "+(target.nombre||"jugador"),1400);
-    }catch(e){
-      ludoErr(explainErr(e));
-    }
-  };
-
-  window.acceptOnlineInvite=async function(){
-    if(!pendingInvite)return;
-    const inv=pendingInvite;
-    pendingInvite=null;
-    closeM("inviteReqMod");
-    if(CLOUD&&db&&inv.id){
-      db.collection(INV_COL).doc(inv.id).update({estado:"aceptada"}).catch(()=>{});
-    }
-    if(inv.roomCode){
-      await window.joinLudoRoomByCode(inv.roomCode);
-    }
-  };
-
-  window.declineOnlineInvite=function(){
-    if(pendingInvite&&CLOUD&&db&&pendingInvite.id){
-      db.collection(INV_COL).doc(pendingInvite.id).update({estado:"rechazada"}).catch(()=>{});
-    }
-    pendingInvite=null;
-    closeM("inviteReqMod");
-  };
-
-  async function heartbeat(){
-    if(!navigator.onLine||!CLOUD||!db)return;
-    try{
-      await db.collection(ROOM_COL).doc(myId).set({
-        id:myId,
-        nombre:myName(),
-        avatar:myAvatar(),
-        sitio:detectSite(),
-        genero:myGender,
-        nivel:lvl+1,
-        visto:Date.now()
-      },{merge:true});
-    }catch(e){}
-  }
-  window.__syncProfileToOnline=heartbeat;
-
-  function startPresence(){
-    if(!CLOUD||!db){renderOnlineList();return;}
-    heartbeat();
-    clearInterval(beatTimer);
-    beatTimer=setInterval(heartbeat,10000);
-    if(!roomUnsub){
-      roomUnsub=db.collection(ROOM_COL).onSnapshot(qs=>{
-        const now=Date.now();
-        onlinePlayers=qs.docs.map(d=>d.data()).filter(p=>Math.abs(now-(p.visto||0))<120000);
-        renderOnlineList();
-      },e=>ludoErr(explainErr(e)));
-    }
-    if(!invUnsub){
-      invUnsub=db.collection(INV_COL).where("toId","==",myId).where("estado","==","pendiente").onSnapshot(qs=>{
-        qs.docChanges().forEach(ch=>{
-          if(ch.type==="added"){
-            const inv={id:ch.doc.id,...ch.doc.data()};
-            pendingInvite=inv;
-            document.getElementById("inviteReqText").innerHTML="<b>"+(inv.fromName||"Jugador")+"</b> ("+(inv.fromSite||"En línea")+" • Nivel "+(inv.fromLevel||1)+") te invita a jugar directo.";
-            openM("inviteReqMod");
-          }
-        });
-      },()=>{});
-    }
-  }
-
-  const prevOpenModes=window.openModes;
-  window.openModes=function(){
-    if(typeof prevOpenModes==="function")prevOpenModes();
-    ludoErr("");
-    startPresence();
-    renderOnlineList();
-  };
-
-  window.addEventListener("online",()=>{startPresence();renderOnlineList();});
-  window.addEventListener("offline",renderOnlineList);
-  window.addEventListener("pagehide",()=>{
-    if(activeLudoCode)window.__leaveLudoRoom(true);
-    if(db&&myId)db.collection(ROOM_COL).doc(myId).delete().catch(()=>{});
-  });
-  window.addEventListener("beforeunload",()=>{
-    if(activeLudoCode)window.__leaveLudoRoom(true);
-    if(db&&myId)db.collection(ROOM_COL).doc(myId).delete().catch(()=>{});
-  });
-  document.addEventListener("visibilitychange",()=>{
-    if(!document.hidden){heartbeat();renderOnlineList();}
-  });
-  startPresence();
-  setTimeout(startPresence,1000);
-})();
-</script>
-</body>
-</html>
+    activeLudoCode=code
