@@ -39,16 +39,22 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 .ubtn{background:rgba(15,23,42,.45);border:1.5px solid rgba(255,255,255,.6);color:#fff;padding:5px 9px;border-radius:15px;font-size:11px;font-weight:800;cursor:pointer;max-width:86px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lvl{text-align:center}
 .lvl b{display:block;font-size:16px;font-weight:900;text-shadow:0 2px 4px rgba(0,0,0,.4)}
-.lvl small{display:block;font-size:9.5px;font-weight:700;color:#e2e8f0;opacity:.9}
+.lvl small{display:block;font-size:10px;font-weight:700;color:#e2e8f0;opacity:.9}
 .modeb{background:linear-gradient(#10b981,#059669);border:2px solid #a7f3d0;color:#fff;padding:5px 9px;border-radius:15px;font-size:11px;font-weight:900;box-shadow:0 3px 0 #065f46;cursor:pointer}
 .shopb{background:rgba(15,23,42,.5);border:1.5px solid #fde047;color:#fff;padding:5px 9px;border-radius:16px;font-weight:900;font-size:12px;cursor:pointer}
 
 /* Marcador en tiempo real contra CPU / En línea */
-.vsbar{position:relative;z-index:2;display:none;width:92%;max-width:420px;background:rgba(15,23,42,.88);border-radius:14px;padding:6px 12px;border:1.5px solid #38bdf8;font-size:12px;font-weight:800}
+.vsbar{position:relative;z-index:2;display:none;width:92%;max-width:420px;background:rgba(15,23,42,.88);border-radius:14px;padding:7px 12px;border:1.5px solid #38bdf8;font-size:12px;font-weight:800}
 .vsbar.on{display:block}
-.vs-status{text-align:center;font-size:10.5px;margin-top:3px;font-weight:900}
+.vshead{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+.vsplayer{display:flex;align-items:center;gap:4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.vsplayer.right{justify-content:flex-end;text-align:right}
+.vtimer{background:linear-gradient(#fde047,#f59e0b);color:#0f172a;border:2px solid #fff;border-radius:14px;padding:4px 14px;font-size:22px;font-weight:900;line-height:1.1;box-shadow:0 3px 0 #b45309;min-width:74px;text-align:center}
+.vtimer.low{background:linear-gradient(#fb7185,#e11d48);color:#fff;box-shadow:0 3px 0 #9f1239;animation:timerPls .7s infinite}
+@keyframes timerPls{50%{transform:scale(1.07)}}
+.vs-status{text-align:center;font-size:10.5px;margin-top:4px;font-weight:900}
 .vs-adv{text-align:center;font-size:10px;color:#bae6fd;margin-top:2px;font-weight:800}
-.vstrack{height:8px;background:rgba(255,255,255,.18);border-radius:6px;overflow:hidden;display:flex;justify-content:space-between;margin-top:4px;gap:2px}
+.vstrack{height:8px;background:rgba(255,255,255,.18);border-radius:6px;overflow:hidden;display:flex;justify-content:space-between;margin-top:5px;gap:2px}
 .chat-box{margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.16)}
 .chat-last{font-size:11px;color:#f8fafc;background:rgba(255,255,255,.08);padding:4px 8px;border-radius:8px;margin-bottom:5px;text-align:left;min-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chat-row{display:flex;gap:4px}
@@ -71,7 +77,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 .wi.cpu-ok{color:#f43f5e;background:#ffe4e6;padding:1px 7px;border-radius:8px;text-decoration:line-through;font-size:12px}
 
 /* Tablero blanco limpio */
-.bw{position:relative;z-index:2;width:min(91vw,48dvh,395px);height:min(91vw,48dvh,395px);background:#fff;border-radius:22px;padding:8px;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.bw{position:relative;z-index:2;width:min(91vw,46dvh,390px);height:min(91vw,46dvh,390px);background:#fff;border-radius:22px;padding:8px;box-shadow:0 10px 28px rgba(0,0,0,.35)}
 .bw.shk{animation:shk .3s}
 @keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 #cv{position:absolute;top:8px;left:8px;width:calc(100% - 16px);height:calc(100% - 16px);pointer-events:none;z-index:2}
@@ -172,7 +178,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
     <button class="cbtn" id="mb" onclick="togMus()" title="Música">🎵</button>
     <button class="ubtn" id="ub" onclick="openAuth()">👤 Entrar</button>
   </div>
-  <div class="lvl"><b id="lt">Nivel 1</b><small id="subInfo">Resuelto por 92.40% jugadores</small></div>
+  <div class="lvl"><b id="lt">Nivel 1</b><small id="subInfo">Modo clásico</small></div>
   <div class="row">
     <button class="modeb" id="modeBtn" onclick="openModes()">🎮 Solo</button>
     <button class="shopb" onclick="openM('shMod')"><span id="cc">225</span> 🪙</button>
@@ -181,10 +187,10 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 
 <!-- Marcador en tiempo real contra CPU / En línea -->
 <div class="vsbar" id="vsb">
-  <div style="display:flex;justify-content:space-between;align-items:center">
-    <span>🧑 <span id="yn">Tú</span>: <b id="ys" style="color:#34d399">0</b></span>
-    <span style="color:#fde047" id="vt">⏱️ 60s</span>
-    <span>⚔️ <b id="rn">Rival</b>: <b id="rs" style="color:#fb7185">0</b></span>
+  <div class="vshead">
+    <div class="vsplayer">🧑 <span id="yn">Tú</span>: <b id="ys" style="color:#34d399">0</b></div>
+    <div class="vtimer" id="vt">60s</div>
+    <div class="vsplayer right">⚔️ <b id="rn">Rival</b>: <b id="rs" style="color:#fb7185">0</b></div>
   </div>
   <div class="vstrack">
     <div id="yb" style="background:#34d399;width:0%;transition:width .3s"></div>
@@ -280,7 +286,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 <!-- Pantalla de Victoria / Resultado con Sabiduría -->
 <div class="mod" id="winMod"><div class="mbox" style="border-color:#fbbf24">
   <div class="praise-ribbon" style="margin:-10px -18px 10px;font-size:19px" id="winBanner">¡BRILLANTE!</div>
-  <p id="winSub" style="margin-bottom:4px;font-weight:800;color:#059669">Resuelto por 88.09% jugadores</p>
+  <p id="winSub" style="margin-bottom:4px;font-weight:800;color:#059669">¡Nivel completado!</p>
 
   <div class="wisdom-wrap">
     <div class="wisdom-circle">
@@ -541,6 +547,15 @@ let G=6,sfx=localStorage.getItem("jl_sfx")!=="0",mus=localStorage.getItem("jl_mu
 let ac=null,mt=null,step=0,songIdx=-1,grid=[],placed=[],found=[],cpuFound=[],hiddenWords=new Set(),drag=0,st=null,path=[],plen=0,hint=null,lastT=0,streak=0;
 let gameMode="solo",cpuDiff=1,vt=60,vi=null,ri=null,activeColor=PILL_COLS[0],pendingCoins=500,pendingPrice="S/ 1.95";
 const gr=document.getElementById("gr"),cv=document.getElementById("cv"),ctx=cv.getContext("2d");
+
+function mulberry32(a){
+  return function(){
+    let t=a+=0x6D2B79F5;
+    t=Math.imul(t^t>>>15,t|1);
+    t^=t+Math.imul(t^t>>>7,t|61);
+    return((t^t>>>14)>>>0)/4294967296;
+  };
+}
 
 /* ================= MOTOR DE AUDIO v2 ================= */
 const MUSIC_VOL=.55;
@@ -988,7 +1003,8 @@ function maskWord(w){
   return w.split("").map((ch,i)=>hide.has(i)?"_":ch).join(" ");
 }
 
-function buildBoardForLevel(targetLvl, allowHide){
+function buildBoardForLevel(targetLvl, allowHide, seed){
+  const rng=(typeof seed==="number"&&!isNaN(seed))?mulberry32(seed):Math.random;
   let gSize=6,maxW=6,lbl="6x6 • FÁCIL",hideCount=0;
   if(targetLvl===0){gSize=6;maxW=6;lbl="6x6 • INICIAL";hideCount=0;}
   else if(targetLvl===1){gSize=7;maxW=7;lbl="7x7 • RETO";hideCount=1;}
@@ -1008,8 +1024,8 @@ function buildBoardForLevel(targetLvl, allowHide){
   function tryPut(bGrid,bPlaced,w,colObj){
     if(targetLvl>=1&&bPlaced.length>0){
       for(let a=0;a<90;a++){
-        const d=dirs[Math.floor(Math.random()*dirs.length)];
-        const r0=Math.floor(Math.random()*gSize),c0=Math.floor(Math.random()*gSize);
+        const d=dirs[Math.floor(rng()*dirs.length)];
+        const r0=Math.floor(rng()*gSize),c0=Math.floor(rng()*gSize);
         const r1=r0+d[0]*(w.length-1),c1=c0+d[1]*(w.length-1);
         if(r1<0||r1>=gSize||c1<0||c1>=gSize)continue;
         let ok=1,cross=0,cs=[];
@@ -1022,7 +1038,7 @@ function buildBoardForLevel(targetLvl, allowHide){
       }
     }
     for(let a=0;a<160;a++){
-      const d=dirs[Math.floor(Math.random()*dirs.length)],r0=Math.floor(Math.random()*gSize),c0=Math.floor(Math.random()*gSize),r1=r0+d[0]*(w.length-1),c1=c0+d[1]*(w.length-1);
+      const d=dirs[Math.floor(rng()*dirs.length)],r0=Math.floor(rng()*gSize),c0=Math.floor(rng()*gSize),r1=r0+d[0]*(w.length-1),c1=c0+d[1]*(w.length-1);
       if(r1<0||r1>=gSize||c1<0||c1>=gSize)continue;
       let ok=1,cs=[];
       for(let i=0;i<w.length;i++){const r=r0+d[0]*i,c=c0+d[1]*i;if(bGrid[r][c]&&bGrid[r][c]!==w[i]){ok=0;break;}cs.push({r,c});}
@@ -1041,7 +1057,7 @@ function buildBoardForLevel(targetLvl, allowHide){
 
   const wChars=bestP.map(p=>p.w).join("");
   const decoyPool=(wChars+wChars+"ABCDEFGHIJKLMNÑOPQRSTUVWXYZ").split("");
-  for(let r=0;r<gSize;r++)for(let c=0;c<gSize;c++)if(!bestG[r][c])bestG[r][c]=decoyPool[Math.floor(Math.random()*decoyPool.length)];
+  for(let r=0;r<gSize;r++)for(let c=0;c<gSize;c++)if(!bestG[r][c])bestG[r][c]=decoyPool[Math.floor(rng()*decoyPool.length)];
 
   const sortedWords=bestP.map(p=>p.w).sort();
   const hSet=new Set();
@@ -1056,12 +1072,11 @@ function applyBoardState(bState, targetLvl){
   grid=bState.grid;
   hiddenWords=new Set(bState.hiddenWords||[]);
 
-  const pct=(94 - Math.min(22, targetLvl*1.85)).toFixed(2);
-  if(gameMode==="cpu")document.getElementById("lt").textContent=CPU_LEVELS[cpuDiff].name;
-  else if(gameMode==="online")document.getElementById("lt").textContent="⚔️ En línea • Nivel "+(targetLvl+1);
-  else document.getElementById("lt").textContent="Nivel "+(targetLvl+1);
+  document.getElementById("lt").textContent="Nivel "+(targetLvl+1);
+  if(gameMode==="cpu")document.getElementById("subInfo").textContent=CPU_LEVELS[cpuDiff].name;
+  else if(gameMode==="online")document.getElementById("subInfo").textContent="Duelo en vivo";
+  else document.getElementById("subInfo").textContent="Modo clásico";
 
-  document.getElementById("subInfo").textContent="Resuelto por "+pct+"% jugadores";
   document.getElementById("cn").textContent=bState.cat;
   document.getElementById("df").textContent=bState.lbl;
 
@@ -1217,7 +1232,7 @@ function endRound(won){
       document.getElementById("winSub").textContent="Tú: "+found.length+" palabras  vs  Rival: "+cpuFound.length+" palabras";
     }else{
       document.getElementById("winBanner").textContent="¡BRILLANTE!";
-      document.getElementById("winSub").textContent=document.getElementById("subInfo").textContent;
+      document.getElementById("winSub").textContent="Nivel "+(lvl+1)+" completado";
     }
 
     document.getElementById("wisScore").textContent=wisdom;
@@ -1437,7 +1452,9 @@ function startBotMatch(diffLevel){
   vt=cfg.time;
   document.getElementById("modeBtn").textContent="🤖 Nv."+cpuDiff;
   document.getElementById("rn").textContent=cfg.name;
-  document.getElementById("vt").textContent="⏱️ "+vt+"s";
+  const vtEl=document.getElementById("vt");
+  vtEl.textContent=vt+"s";
+  vtEl.classList.toggle("low",vt<=10);
   document.getElementById("vsb").classList.add("on");
   init(true);
   updVS();
@@ -1445,7 +1462,8 @@ function startBotMatch(diffLevel){
   vi=setInterval(()=>{
     if(document.querySelector(".mod.on"))return;
     vt--;
-    document.getElementById("vt").textContent="⏱️ "+vt+"s";
+    vtEl.textContent=vt+"s";
+    vtEl.classList.toggle("low",vt<=10);
     if(vt<=0)endRound(found.length>=cpuFound.length);
   },1000);
 
@@ -1582,6 +1600,7 @@ hideSplashNow();
   let myGender=localStorage.getItem("jl_gender")||"";
   let roomUnsub=null,invUnsub=null,ludoUnsub=null,beatTimer=null;
   let onlinePlayers=[],pendingInvite=null,activeLudoCode="",appliedWords=new Set(),lastChatId="",worldOpen=false;
+  let currentRoundId="",currentRivalName="Rival",onlineRoundEnded=false;
 
   const COUNTRY_FLAGS={
     "peru":"🇵🇪","perú":"🇵🇪","mexico":"🇲🇽","méxico":"🇲🇽","colombia":"🇨🇴",
@@ -1618,11 +1637,11 @@ hideSplashNow();
   function proximityRank(player, mySite){
     const pSite=normTxt(player.sitio);
     const mSite=normTxt(mySite);
-    if(mSite&&pSite===mSite)return 0; // Más cercano (misma ciudad/zona)
+    if(mSite&&pSite===mSite)return 0;
     const pCountry=normTxt((player.sitio||"").split("•")[0]);
     const mCountry=normTxt((mySite||"").split("•")[0]);
-    if(mCountry&&pCountry&&pCountry===mCountry)return 1; // Cercano (mismo país)
-    return 2; // Más lejano (otro país o ubicación distinta)
+    if(mCountry&&pCountry&&pCountry===mCountry)return 1;
+    return 2;
   }
 
   function proximityBadge(rank){
@@ -1685,12 +1704,14 @@ hideSplashNow();
   }
 
   function refreshScoreAndAdvantage(rivalLabel){
+    if(rivalLabel)currentRivalName=rivalLabel;
+    const cleanRival=currentRivalName||"Rival";
     const yScore=found.length;
     const rScore=cpuFound.length;
     const myIni=initLetter(myName());
-    const rivIni=initLetter(rivalLabel||document.getElementById("rn").textContent||"Rival");
+    const rivIni=initLetter(cleanRival);
     document.getElementById("yn").textContent=myIni+" ("+myName()+")";
-    document.getElementById("rn").textContent=rivIni+" ("+(rivalLabel||document.getElementById("rn").textContent||"Rival")+")";
+    document.getElementById("rn").textContent=rivIni+" ("+cleanRival+")";
     document.getElementById("ys").textContent=yScore;
     document.getElementById("rs").textContent=rScore;
 
@@ -1720,12 +1741,14 @@ hideSplashNow();
   const prevUpdVS=window.updVS;
   window.updVS=function(){
     if(typeof prevUpdVS==="function")prevUpdVS();
-    refreshScoreAndAdvantage();
+    if(gameMode==="online")refreshScoreAndAdvantage();
   };
 
   const prevEndRound=window.endRound;
   window.endRound=function(won){
     if(gameMode==="online"){
+      if(onlineRoundEnded)return;
+      onlineRoundEnded=true;
       clearInterval(vi);clearInterval(ri);
       const didWin=found.length>cpuFound.length;
       const isTie=found.length===cpuFound.length;
@@ -1734,16 +1757,15 @@ hideSplashNow();
         const rewardCoins=didWin?50:(isTie?20:15);
         coins+=rewardCoins;
         wisdom+=didWin?5:2;
-        if(didWin)lvl++;
         hud();
 
         document.getElementById("winBanner").textContent=didWin?"¡GANASTE LA PARTIDA!":(isTie?"¡EMPATE!":"¡PARTIDA TERMINADA!");
-        document.getElementById("winSub").textContent="Tú: "+found.length+"  vs  Rival: "+cpuFound.length+" • +"+rewardCoins+" 🪙"+(didWin?" • Subiste a Nivel "+(lvl+1):"");
+        document.getElementById("winSub").textContent="Tú: "+found.length+"  vs  "+currentRivalName+": "+cpuFound.length+" • +"+rewardCoins+" 🪙";
         document.getElementById("wisScore").textContent=wisdom;
         document.getElementById("wisTree").textContent=wisdom<25?"🌱":(wisdom<45?"🌿":(wisdom<70?"🌳":"🌸"));
         const progDisp=chestProg===0?6:chestProg;
         document.getElementById("giftFill").style.width=(progDisp/6*100)+"%";
-        document.getElementById("giftTxt").textContent="Nivel actual: "+(lvl+1)+" • Monedas ganadas: +"+rewardCoins+" 🪙";
+        document.getElementById("giftTxt").textContent="Nivel "+(lvl+1)+" completado • +"+rewardCoins+" 🪙";
         openM("winMod");
       },350);
       return;
@@ -1813,7 +1835,6 @@ hideSplashNow();
     const others=active.filter(p=>p.id!==myId);
     const mySite=detectSite();
 
-    // Ordenados estrictamente desde el más cercano al más lejano
     const sortedOthers=[...others].sort((a,b)=>{
       const rA=proximityRank(a,mySite);
       const rB=proximityRank(b,mySite);
@@ -1825,7 +1846,7 @@ hideSplashNow();
 
     if(statusEl){
       statusEl.textContent=others.length>0
-        ?"🟢 "+active.length+" en línea (mostrando top 5 cerca de ti):"
+        ?"🟢 "+active.length+" en línea (cerca de ti):"
         :"🟢 "+active.length+" en línea • Toca Invitar para conectar:";
     }
 
@@ -1840,7 +1861,6 @@ hideSplashNow();
       top5.forEach(p=>listEl.appendChild(buildPlayerCard(p,mySite,false)));
     }
 
-    // Subcarpeta desplegable con TODOS los conectados de más cercano a más lejano
     const folder=document.createElement("div");
     folder.className="world-folder";
 
@@ -1881,9 +1901,8 @@ hideSplashNow();
     grid=bState.grid;
     hiddenWords=new Set();
 
-    const pct=(94 - Math.min(22, targetLvl*1.85)).toFixed(2);
-    document.getElementById("lt").textContent="⚔️ En línea • Nivel "+(targetLvl+1);
-    document.getElementById("subInfo").textContent="Mismo orden en ambos equipos • "+pct+"% resuelto";
+    document.getElementById("lt").textContent="Nivel "+(targetLvl+1);
+    document.getElementById("subInfo").textContent="Duelo en vivo";
     document.getElementById("cn").textContent=bState.cat;
     document.getElementById("df").textContent=bState.lbl;
 
@@ -1909,8 +1928,13 @@ hideSplashNow();
     ludoUnsub=db.collection(LUDO_COL).doc(code).onSnapshot(snap=>{
       if(!snap.exists)return;
       const data=snap.data();
-      if(data.guestId&&data.guestId!==myId&&data.hostId===myId&&gameMode!=="online"){
-        startSyncedMatch(data, data.guestName||"Rival");
+      const rivalName=(data.hostId===myId)?(data.guestName||"Rival"):(data.hostName||"Rival");
+
+      // Inicio o cambio sincronizado de ronda/nivel entre ambos jugadores
+      if(data.guestId&&data.roundId&&data.roundId!==currentRoundId&&(data.estado==="jugando"||gameMode==="online"||data.hostId===myId)){
+        currentRoundId=data.roundId;
+        closeM("winMod");
+        startSyncedMatch(data, rivalName);
         return;
       }
 
@@ -1924,7 +1948,6 @@ hideSplashNow();
 
       if(gameMode!=="online")return;
 
-      const rivalName=(data.hostId===myId)?(data.guestName||"Rival"):(data.hostName||"Rival");
       const list=Array.isArray(data.encontradas)?data.encontradas:[];
       list.forEach(item=>{
         if(!item||!item.palabra||appliedWords.has(item.palabra))return;
@@ -1953,20 +1976,31 @@ hideSplashNow();
   function startSyncedMatch(roomData, rivalName){
     clearInterval(vi);clearInterval(ri);
     gameMode="online";
+    onlineRoundEnded=false;
+    currentRoundId=roomData.roundId||currentRoundId;
+    currentRivalName=rivalName||"Rival";
+    appliedWords=new Set();
+
     const matchLvl=typeof roomData.lvl==="number"?roomData.lvl:lvl;
     lvl=matchLvl;
-    vt=roomData.timeLeft||75;
+    const dur=roomData.timeLeft||75;
+    const startTs=roomData.startedAt||Date.now();
+    vt=Math.max(0,Math.ceil((dur*1000-(Date.now()-startTs))/1000));
+
     document.getElementById("modeBtn").textContent="⚔️ Online";
-    document.getElementById("vt").textContent="⏱️ "+vt+"s";
+    const vtEl=document.getElementById("vt");
+    vtEl.textContent=vt+"s";
+    vtEl.classList.toggle("low",vt<=10);
     document.getElementById("vsb").classList.add("on");
 
     found=[];cpuFound=[];hint=null;streak=0;
-    const bState=buildBoardForLevel(matchLvl,false);
+    const bState=buildBoardForLevel(matchLvl,false,roomData.seed);
     renderSharedBoard(bState,matchLvl);
-    refreshScoreAndAdvantage(rivalName);
+    refreshScoreAndAdvantage(currentRivalName);
     closeM("modeMod");
     closeM("inviteReqMod");
-    showPraise("⚔️ ¡Conectados en partida!",1300);
+    closeM("winMod");
+    showPraise("⚔️ Nivel "+(matchLvl+1)+" en vivo",1150);
 
     const existing=Array.isArray(roomData.encontradas)?roomData.encontradas:[];
     existing.forEach(item=>{
@@ -1978,20 +2012,20 @@ hideSplashNow();
         else cpuFound.push(m);
         const we=document.getElementById("w-"+m.w);
         if(we){
-          we.textContent=item.porId===myId?m.w:(m.w+" • "+initLetter(item.porNombre||rivalName));
+          we.textContent=item.porId===myId?m.w:(m.w+" • "+initLetter(item.porNombre||currentRivalName));
           we.classList.remove("hid");
           we.classList.add(item.porId===myId?"ok":"cpu-ok");
         }
       }
     });
-    hl();refreshScoreAndAdvantage(rivalName);
+    hl();refreshScoreAndAdvantage(currentRivalName);
 
     vi=setInterval(()=>{
-      if(document.querySelector(".mod.on"))return;
-      vt--;
-      document.getElementById("vt").textContent="⏱️ "+vt+"s";
-      if(vt<=0)endRound(found.length>cpuFound.length);
-    },1000);
+      vt=Math.max(0,Math.ceil((dur*1000-(Date.now()-startTs))/1000));
+      vtEl.textContent=vt+"s";
+      vtEl.classList.toggle("low",vt<=10);
+      if(vt<=0&&!onlineRoundEnded)endRound(found.length>cpuFound.length);
+    },500);
   }
 
   window.sendQuickChat=function(txt){
@@ -2031,30 +2065,32 @@ hideSplashNow();
 
   window.__nextLudoMatch=function(){
     if(!activeLudoCode||!CLOUD||!db)return;
-    const fresh={
-      code:activeLudoCode,
-      lvl:lvl,
-      timeLeft:75,
-      encontradas:[],
-      actualizado:Date.now()
-    };
-    const rivLabel=document.getElementById("rn").textContent||"Rival";
-    db.collection(LUDO_COL).doc(activeLudoCode).set(fresh,{merge:true}).then(()=>{
-      startSyncedMatch({
-        code:activeLudoCode,
-        lvl:lvl,
+    const ref=db.collection(LUDO_COL).doc(activeLudoCode);
+    db.runTransaction(async tx=>{
+      const doc=await tx.get(ref);
+      if(!doc.exists)return;
+      const cur=doc.data();
+      if(cur.roundId&&currentRoundId&&cur.roundId!==currentRoundId)return;
+      const nextLvl=(typeof cur.lvl==="number"?cur.lvl:lvl)+1;
+      const newSeed=Math.floor(Math.random()*2147483647);
+      const newRoundId=Date.now()+"_"+newSeed;
+      tx.update(ref,{
+        roundId:newRoundId,
+        lvl:nextLvl,
+        seed:newSeed,
         timeLeft:75,
-        hostId:myId,
-        hostName:myName(),
-        guestName:rivLabel,
-        encontradas:[]
-      },rivLabel);
+        startedAt:Date.now(),
+        encontradas:[],
+        estado:"jugando",
+        actualizado:Date.now()
+      });
     }).catch(()=>{});
   };
 
   window.__leaveLudoRoom=function(){
     if(ludoUnsub){ludoUnsub();ludoUnsub=null;}
     activeLudoCode="";
+    currentRoundId="";
     window.__ludoRoomCode="";
   };
 
@@ -2063,9 +2099,13 @@ hideSplashNow();
     if(!navigator.onLine){ludoErr("Sin conexión a internet.");return null;}
     if(!CLOUD||!db){ludoErr("Firebase no inicializó en esta página.");return null;}
     const code=(forcedCode||genShortCode()).toUpperCase();
+    const seed=Math.floor(Math.random()*2147483647);
+    const roundId=Date.now()+"_"+seed;
     try{
       const docData={
         code:code,
+        roundId:roundId,
+        seed:seed,
         hostId:myId,
         hostName:myName(),
         hostSite:detectSite(),
@@ -2073,10 +2113,12 @@ hideSplashNow();
         guestName:"",
         lvl:lvl,
         timeLeft:75,
+        startedAt:Date.now(),
         encontradas:[],
         estado:"esperando",
         creado:Date.now()
       };
+      currentRoundId="";
       await db.collection(LUDO_COL).doc(code).set(docData);
       subscribeLudoRoom(code);
       if(!silent){play("c");showPraise("⚔️ Sala lista",1000);}
@@ -2098,13 +2140,20 @@ hideSplashNow();
       const snap=await ref.get();
       if(!snap.exists){ludoErr("La invitación expiró o no existe.");return;}
       const data=snap.data();
+      const seed=typeof data.seed==="number"?data.seed:Math.floor(Math.random()*2147483647);
+      const roundId=data.roundId||(Date.now()+"_"+seed);
+      const startedAt=Date.now();
       await ref.update({
         guestId:myId,
         guestName:myName(),
+        roundId:roundId,
+        seed:seed,
+        startedAt:startedAt,
         estado:"jugando"
       });
+      currentRoundId="";
       subscribeLudoRoom(code);
-      startSyncedMatch({...data,guestId:myId,guestName:myName()},data.hostName||"Rival");
+      startSyncedMatch({...data,guestId:myId,guestName:myName(),roundId,seed,startedAt},data.hostName||"Rival");
     }catch(e){
       ludoErr(explainErr(e));
     }
