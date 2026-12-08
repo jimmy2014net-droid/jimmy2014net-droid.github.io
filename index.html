@@ -678,7 +678,21 @@ const LVLS=[
   {c:"IDIOMAS",w:["VERBO","LETRA","SILABA","ACENTO","IDIOMA","PALABRA","ORACION","VOCAL","TEXTO","FRASE","DIALOGO","LEXICO","FONEMA","GLOSARIO"]},
   {c:"ASTRONOMIA",w:["GALAXIA","NEBULOSA","ESTRELLAS","PLANETA","METEORO","ECLIPSE","COSMOS","ORBITA","TELESCOPIO","PULSAR","COMETA","SATELITE","SOLSTICIO","ZENIT"]},
   {c:"COMEDIA",w:["RISA","HUMOR","BURLA","CHISTE","IRONIA","SATIRA","BROMA","MUECA","PAYASO","PARODIA","SONRISA","ALEGRIA","INGENIO","GRACIA"]},
-  {c:"FRASES DE PERROS",w:["GUAU","PATA","PASEO","JUGAR","CARINO","PELOTA","HUESO","COLLAR","LADRA","CACHORRO","CORREA","NOBLE","FIEL","AMIGO"]}
+  {c:"FRASES DE PERROS",w:["GUAU","PATA","PASEO","JUGAR","CARINO","PELOTA","HUESO","COLLAR","LADRA","CACHORRO","CORREA","NOBLE","FIEL","AMIGO"]},
+  {c:"VERDURAS",w:["APIO","BROCOLI","CEBOLLA","CHOCLO","ESPINACA","LECHUGA","NABO","PAPA","PEPINO","PIMIENTO","RABANO","TOMATE","ZANAHORIA","ZAPALLO"]},
+  {c:"CAPITALES",w:["LIMA","BOGOTA","QUITO","MADRID","PARIS","ROMA","TOKIO","OTTAWA","BERLIN","LONDRES","CARACAS","SANTIAGO","MEXICO","BRASILIA"]},
+  {c:"HERRAMIENTAS",w:["ALICATE","BROCA","CEPILLO","CINCEL","DESTORNILLADOR","ESCUADRA","LIJA","LLAVE","MARTILLO","NIVEL","PALA","PINZA","SERROCHO","TALADRO"]},
+  {c:"ECOSISTEMAS",w:["ARRECIFE","BOSQUE","DESIERTO","ESTEPA","HUMEDAL","LAGO","MANGLAR","OCEANO","PARAMO","PRADERA","SABANA","SELVA","TAIGA","TUNDRA"]},
+  {c:"ENERGIA",w:["ATOMICA","BIOMASA","CARBON","EOLICA","ELECTRICA","GEOTERMICA","HIDRAULICA","MAREOMOTRIZ","NUCLEAR","PETROLEO","QUIMICA","SOLAR","TERMICA","VIENTO"]},
+  {c:"MUSICA LATINA",w:["BACHATA","BOLERO","CUMBIA","FESTEJO","HUAYNO","MAMBO","MARINERA","MERENGUE","REGGAETON","RUMBA","SALSA","SAMBA","TANGO","VALS"]},
+  {c:"QUIMICA",w:["ACIDO","BASE","CARBONO","CLORO","COBRE","ENLACE","HELIO","HIERRO","LITIO","NEON","ORO","OXIGENO","PLATA","SODIO"]},
+  {c:"MARAVILLAS",w:["ALHAMBRA","COLISEO","ESFINGE","MACHU","MURALLA","PARTENON","PETRA","PIRAMIDE","TAJMAHAL","CHICHEN","CRISTO","ANGKOR","STONEHENGE","ACROPOLIS"]},
+  {c:"POSTRES",w:["ALFAJOR","BROWNIE","CHURRO","CREPA","DONA","FLAN","GELATINA","HELADO","MAZAMORRA","MOUSSE","PASTEL","PAY","SUSPIRO","TARTA"]},
+  {c:"ROPA Y MODA",w:["ABRIGO","BLUSA","BOTAS","BUFANDA","CAMISA","CASACA","CHALECO","CORBATA","FALDA","GORRA","GUANTES","JEANS","POLO","VESTIDO"]},
+  {c:"UNIVERSO",w:["AGUJERO","ANDROMEDA","BIGBANG","CONSTELACION","CUASAR","ESTRELLA","GALAXIA","GRAVEDAD","LUZ","NEBULOSA","PLANETOIDE","QUASAR","SUPERNOVA","VIA"]},
+  {c:"ACUATICOS",w:["ATUN","BALLENA","CALAMAR","CANGREJO","DELFIN","ESTRELLAMAR","FOCA","LANGOSTINO","MANATI","MANTARRAYA","ORCA","PULPO","SALMON","TIBURON"]},
+  {c:"SENTIMIENTOS",w:["ALEGRIA","AMOR","ASOMBRO","CALMA","CARINO","EMOCION","ESPERANZA","FELICIDAD","GRATITUD","ILUSION","ORGULLO","PASION","TERNURA","VALOR"]},
+  {c:"OFICINA",w:["AGENDA","ARCHIVO","CARPETA","CLIP","CORREO","ESCRITORIO","FOLLETO","GRAPA","IMPRESORA","LAPICERO","MONITOR","NOTAS","SELLO","SILLA"]}
 ];
 
 const CPU_LEVELS={
@@ -1404,7 +1418,8 @@ function buildBoardForLevel(targetLvl, allowHide, seed){
   const L=LVLS[catIdx];
   const maxDim=Math.max(rows,cols);
   const rawWords=L.w.map(cleanTxt).filter(w=>w.length<=maxDim);
-  const shuffled=[...rawWords].sort(()=>rng()-0.5);
+  const shuffled=[...rawWords];
+  for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}
   const pool=shuffled.slice(0,maxW);
 
   const dirs=targetLvl===0
@@ -2705,6 +2720,7 @@ setTimeout(checkDailyGift,2100);
       const targetLvl=(typeof cur.lvl==="number"?cur.lvl:lvl)+(isNext&&!isRematch?1:0);
       const newSeed=Math.floor(Math.random()*2147483647);
       const newRoundId=Date.now()+"_"+newSeed;
+      const sharedBoard=buildBoardForLevel(targetLvl,false,newSeed);
       tx.update(ref,{
         estado:"jugando",
         isRematch:false,
@@ -2712,6 +2728,7 @@ setTimeout(checkDailyGift,2100);
         roundId:newRoundId,
         lvl:targetLvl,
         seed:newSeed,
+        boardData:JSON.stringify(sharedBoard),
         timeLeft:ONLINE_DURATION,
         startedAt:Date.now(),
         encontradas:[],
@@ -2839,7 +2856,9 @@ setTimeout(checkDailyGift,2100);
     document.getElementById("vsb").classList.add("on");
 
     found=[];cpuFound=[];hint=null;streak=0;
-    const bState=buildBoardForLevel(matchLvl,false,roomData.seed);
+    let bState=null;
+    if(roomData.boardData){try{bState=JSON.parse(roomData.boardData);}catch(e){}}
+    if(!bState)bState=buildBoardForLevel(matchLvl,false,roomData.seed);
     renderSharedBoard(bState,matchLvl);
     refreshScoreAndAdvantage(currentRivalName);
     renderChatHistory(roomData.chatHistory,roomData.lastChat);
