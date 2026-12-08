@@ -161,7 +161,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 .amsg{min-height:16px;font-size:12.5px;font-weight:800;margin-bottom:6px}
 .pbtn:disabled{opacity:.6}
 
-/* Jugadores en línea, subcarpeta mundial, editar perfil y mapa */
+/* Jugadores en línea, subcarpeta mundial, editar perfil, mapa y apuestas */
 .online-card{background:#f8fafc;border:1.5px solid #bbf7d0;border-radius:14px;padding:9px 10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;text-align:left;gap:8px}
 .online-card-left{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
 .online-card b{display:flex;align-items:center;gap:5px;font-size:13.5px;color:#0f172a}
@@ -180,6 +180,11 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 .prof-edit-box{background:#f8fafc;border:2px solid #e2e8f0;border-radius:16px;padding:12px;margin-bottom:10px;text-align:center}
 .map-frame{width:100%;height:210px;border:2px solid #cbd5e1;border-radius:16px;overflow:hidden;background:#e0f2fe;margin-bottom:10px}
 .map-frame iframe{width:100%;height:100%;border:0}
+.bet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.bet-opt{padding:9px 6px;border-radius:12px;border:2px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:12.5px;font-weight:900;cursor:pointer}
+.bet-opt.on{border-color:#f59e0b;background:#fef3c7;color:#92400e}
+.agree-timer{display:inline-block;background:#fee2e2;color:#b91c1c;border:2px solid #fca5a5;padding:4px 12px;border-radius:14px;font-size:15px;font-weight:900;margin-bottom:10px}
+.agree-status{background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px;padding:8px;margin-bottom:10px;font-size:12.5px;font-weight:800;display:flex;justify-content:space-around}
 
 /* Aviso rojo flotante sin Internet */
 #offline-banner{display:none;position:fixed;bottom:68px;left:50%;transform:translateX(-50%);background:#d93025;color:#fff;padding:9px 16px;border-radius:22px;font-family:system-ui,-apple-system,sans-serif;font-size:12.5px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.4);border:1.5px solid #fecaca;z-index:95;text-align:center;max-width:92%;pointer-events:none}
@@ -301,6 +306,33 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
   <button class="sbtn" onclick="closeM('modeMod')">Cerrar</button>
 </div></div>
 
+<!-- Modal Acuerdo de Partida / Apuesta y Aprobación Mutua -->
+<div class="mod" id="betMod"><div class="mbox" style="border-color:#f59e0b">
+  <h2 id="betTitle" style="color:#d97706">⚔️ Acuerdo de Partida</h2>
+  <p id="betSub">Elijan si juegan sin apuesta o apostando monedas (mínimo 5 🪙):</p>
+  <div class="agree-timer" id="agreeTimer">⏱️ 25s</div>
+
+  <div class="bet-grid">
+    <button type="button" class="bet-opt on" id="bet0" onclick="proposeBet(0)">🆓 Sin apuesta</button>
+    <button type="button" class="bet-opt" id="bet5" onclick="proposeBet(5)">🪙 5</button>
+    <button type="button" class="bet-opt" id="bet10" onclick="proposeBet(10)">🪙 10</button>
+    <button type="button" class="bet-opt" id="bet25" onclick="proposeBet(25)">🪙 25</button>
+    <button type="button" class="bet-opt" id="bet50" onclick="proposeBet(50)">🪙 50</button>
+    <button type="button" class="bet-opt" id="betCustomBtn" onclick="proposeCustomBet()">✏️ Otro</button>
+  </div>
+  <input class="inp" id="betCustomInp" type="number" min="5" placeholder="Otro monto (mínimo 5 monedas)" style="display:none;margin-bottom:6px">
+  <div id="betChosenTxt" style="font-size:13px;font-weight:900;color:#059669;margin-bottom:8px">Acuerdo actual: Sin apuesta (0 🪙)</div>
+
+  <div class="agree-status">
+    <span id="agreeMe">Tú: ⏳ Pendiente</span>
+    <span id="agreeRival">Rival: ⏳ Esperando</span>
+  </div>
+  <div class="amsg" id="betErrMsg" style="color:#dc2626"></div>
+
+  <button class="pbtn" id="approveBetBtn" onclick="approveBetAndContinue()">✅ Aprobar y Empezar</button>
+  <button class="gbtn" style="background:#fee2e2;border-color:#fca5a5;color:#991b1b" onclick="cancelOnlineAgreement()">🚪 Salir del duelo</button>
+</div></div>
+
 <!-- Modal Mapa del País -->
 <div class="mod" id="mapMod"><div class="mbox" style="border-color:#0284c7">
   <h2 id="mapTitle" style="color:#0284c7">🗺️ Ubicación</h2>
@@ -334,6 +366,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 <div class="mod" id="winMod"><div class="mbox" style="border-color:#fbbf24">
   <div class="praise-ribbon" style="margin:-10px -18px 10px;font-size:19px" id="winBanner">¡BRILLANTE!</div>
   <p id="winSub" style="margin-bottom:4px;font-weight:800;color:#059669">¡Nivel completado!</p>
+  <p id="winOnlineNote" style="display:none;font-size:12px;font-weight:800;color:#0284c7;margin-bottom:6px"></p>
 
   <div class="wisdom-wrap">
     <div class="wisdom-circle">
@@ -349,7 +382,8 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
   </div>
 
   <button class="pbtn" id="nextBtn" onclick="nextLvl()">Próximo Nivel</button>
-  <button class="gbtn" onclick="closeM('winMod');watchAd();nextLvl()">🎬 Ver Anuncio y Duplicar (+50 🪙)</button>
+  <button class="gbtn" id="winAdBtn" onclick="closeM('winMod');watchAd();nextLvl()">🎬 Ver Anuncio y Duplicar (+50 🪙)</button>
+  <button class="gbtn" id="winLeaveOnlineBtn" style="display:none;background:#fee2e2;border-color:#fca5a5;color:#991b1b" onclick="leaveOnlineFromWin()">🚪 Salir del duelo</button>
 </div></div>
 
 <!-- Perfil y Cuenta (Editar perfil, foto, país, Firebase) -->
@@ -357,7 +391,6 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
   <h2 id="authTitle">👤 Guarda tu Progreso</h2>
   <p id="authSub">Crea tu cuenta para no perder tus niveles, Sabiduría ni monedas, aunque cambies de celular.</p>
 
-  <!-- Editor de perfil (Foto, Apodo, País, Género) -->
   <div class="prof-edit-box" id="editProfBox">
     <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:8px">
       <img id="profPreviewImg" class="av-lg" style="display:none" alt="Avatar">
@@ -1401,7 +1434,12 @@ function endRound(won){
     if(chestProg===0)coins+=100;
     hud();
 
-    if(gameMode==="cpu"||gameMode==="online"){
+    document.getElementById("winOnlineNote").style.display="none";
+    document.getElementById("winLeaveOnlineBtn").style.display="none";
+    document.getElementById("winAdBtn").style.display="block";
+    document.getElementById("nextBtn").textContent="Próximo Nivel";
+
+    if(gameMode==="cpu"){
       document.getElementById("winBanner").textContent=won?"¡GANASTE LA PARTIDA!":"¡PERDISTE LA PARTIDA!";
       document.getElementById("winSub").textContent="Tú: "+found.length+" palabras  vs  Rival: "+cpuFound.length+" palabras";
     }else{
@@ -1610,7 +1648,7 @@ function openModes(){
   openM("modeMod");
 }
 function setSoloMode(){
-  if(typeof window.__leaveLudoRoom==="function")window.__leaveLudoRoom();
+  if(typeof window.__leaveLudoRoom==="function")window.__leaveLudoRoom(true);
   closeM("modeMod");clearInterval(vi);clearInterval(ri);
   gameMode="solo";
   document.getElementById("modeBtn").textContent="🎮 Solo";
@@ -1618,7 +1656,7 @@ function setSoloMode(){
   init(true);
 }
 function startBotMatch(diffLevel){
-  if(typeof window.__leaveLudoRoom==="function")window.__leaveLudoRoom();
+  if(typeof window.__leaveLudoRoom==="function")window.__leaveLudoRoom(true);
   closeM("modeMod");closeM("winMod");clearInterval(vi);clearInterval(ri);
   gameMode="cpu";
   cpuDiff=diffLevel||cpuDiff;
@@ -1664,9 +1702,12 @@ function sendWhatsAppDirectApk(){
 }
 
 function nextLvl(){
+  if(gameMode==="online"&&typeof window.__nextLudoMatch==="function"){
+    window.__nextLudoMatch();
+    return;
+  }
   closeM("winMod");
   if(gameMode==="cpu"){lvl++;startBotMatch(cpuDiff);}
-  else if(gameMode==="online"&&typeof window.__nextLudoMatch==="function"){window.__nextLudoMatch();}
   else{lvl++;hud();init(true);}
   setTimeout(()=>play("start"),250);
 }
@@ -1732,7 +1773,7 @@ hideSplashNow();
   window.confirmExitApp=function(){
     if(exitMod)exitMod.classList.remove("on");
     try{
-      if(typeof window.__leaveLudoRoom==="function")window.__leaveLudoRoom();
+      if(typeof window.__leaveLudoRoom==="function")window.__leaveLudoRoom(true);
       if(db&&window.__jlMyId){
         db.collection("sala_online").doc(window.__jlMyId).delete().catch(()=>{});
       }
@@ -1771,14 +1812,16 @@ hideSplashNow();
   const INV_COL="invitaciones_online";
   const LUDO_COL="partidas_ludo";
   const ONLINE_DURATION=120;
+  const AGREE_TIMEOUT_SEC=25;
   const devId=localStorage.getItem("jl_dev_id")||(function(){const id=Math.random().toString(36).slice(2,10);localStorage.setItem("jl_dev_id",id);return id;})();
   const myId="jl_"+(user&&user.id?user.id:("dev_"+devId));
   window.__jlMyId=myId;
 
   let myGender=localStorage.getItem("jl_gender")||"";
-  let roomUnsub=null,invUnsub=null,ludoUnsub=null,beatTimer=null;
+  let roomUnsub=null,invUnsub=null,ludoUnsub=null,beatTimer=null,agreeTimerInt=null,aliveInt=null;
   let onlinePlayers=[],pendingInvite=null,activeLudoCode="",appliedWords=new Set(),lastChatId="",worldOpen=false;
   let currentRoundId="",currentRivalName="Rival",currentRivalAvatar="",currentRivalSite="",onlineRoundEnded=false;
+  let currentRoomSnap=null,activeBetAmount=0,betPaidRoundId="",startingRoundLock=false;
 
   const COUNTRY_FLAGS={
     "peru":"🇵🇪","perú":"🇵🇪","mexico":"🇲🇽","méxico":"🇲🇽","colombia":"🇨🇴",
@@ -2011,17 +2054,18 @@ hideSplashNow();
     const diff=yScore-rScore;
     const stEl=document.getElementById("vsStatus");
     const advEl=document.getElementById("vsAdv");
+    const betTag=activeBetAmount>0?(" • 💰 Apuesta: "+activeBetAmount+" 🪙 c/u"):"";
     if(diff>0){
-      stEl.textContent="🟢 "+myIni+" gana "+yScore+" a "+rScore;
+      stEl.textContent="🟢 "+myIni+" gana "+yScore+" a "+rScore+betTag;
       stEl.style.color="#34d399";
       if(advEl)advEl.textContent="Ventaja de "+myIni+": +"+diff+" palabra"+(diff===1?"":"s");
     }else if(diff<0){
       const absD=Math.abs(diff);
-      stEl.textContent="🔴 "+rivIni+" gana "+rScore+" a "+yScore;
+      stEl.textContent="🔴 "+rivIni+" gana "+rScore+" a "+yScore+betTag;
       stEl.style.color="#fb7185";
       if(advEl)advEl.textContent="Ventaja de "+rivIni+": +"+absD+" palabra"+(absD===1?"":"s");
     }else{
-      stEl.textContent="⚖️ Empate "+yScore+" - "+rScore;
+      stEl.textContent="⚖️ Empate "+yScore+" - "+rScore+betTag;
       stEl.style.color="#fde047";
       if(advEl)advEl.textContent="Sin ventaja (empate)";
     }
@@ -2033,33 +2077,82 @@ hideSplashNow();
     if(gameMode==="online")refreshScoreAndAdvantage();
   };
 
+  function exitOnlineToSolo(reasonMsg){
+    clearInterval(vi);clearInterval(ri);clearInterval(agreeTimerInt);clearInterval(aliveInt);
+    if(ludoUnsub){ludoUnsub();ludoUnsub=null;}
+    activeLudoCode="";currentRoundId="";currentRoomSnap=null;activeBetAmount=0;
+    window.__ludoRoomCode="";
+    gameMode="solo";
+    closeM("betMod");closeM("winMod");
+    document.getElementById("modeBtn").textContent="🎮 Solo";
+    document.getElementById("vsb").classList.remove("on");
+    init(false);
+    if(reasonMsg)showPraise(reasonMsg,1900);
+  }
+
   const prevEndRound=window.endRound;
-  window.endRound=function(won){
+  window.endRound=function(won, extra){
     if(gameMode==="online"){
       if(onlineRoundEnded)return;
       onlineRoundEnded=true;
-      clearInterval(vi);clearInterval(ri);
-      const didWin=found.length>cpuFound.length;
-      const isTie=found.length===cpuFound.length;
+      clearInterval(vi);clearInterval(ri);clearInterval(aliveInt);
+      const abandonedByName=extra&&extra.abandonedByName;
+      const didWin=abandonedByName?true:(found.length>cpuFound.length);
+      const isTie=!abandonedByName&&(found.length===cpuFound.length);
+
       setTimeout(()=>{
         play("w");confetti(65);
-        const rewardCoins=didWin?50:(isTie?20:15);
-        coins+=rewardCoins;
+        const baseReward=didWin?50:(isTie?20:15);
+        const betReturn=activeBetAmount>0?(didWin?(activeBetAmount*2):(isTie?activeBetAmount:0)):0;
+        const totalGain=baseReward+betReturn;
+        coins+=totalGain;
         wisdom+=didWin?5:2;
         hud();
 
-        document.getElementById("winBanner").textContent=didWin?"¡GANASTE LA PARTIDA!":(isTie?"¡EMPATE!":"¡PARTIDA TERMINADA!");
-        document.getElementById("winSub").textContent="Tú: "+found.length+"  vs  "+currentRivalName+": "+cpuFound.length+" • +"+rewardCoins+" 🪙";
+        if(abandonedByName){
+          document.getElementById("winBanner").textContent="🚪 ¡RIVAL SALIÓ!";
+          document.getElementById("winSub").textContent=abandonedByName+" salió de la partida. ¡Ganas +"+totalGain+" 🪙!";
+        }else{
+          document.getElementById("winBanner").textContent=didWin?"¡GANASTE LA PARTIDA!":(isTie?"¡EMPATE!":"¡PARTIDA TERMINADA!");
+          document.getElementById("winSub").textContent="Tú: "+found.length+" vs "+currentRivalName+": "+cpuFound.length+" • +"+totalGain+" 🪙"+(activeBetAmount>0?" (incluye apuesta)":"");
+        }
+
         document.getElementById("wisScore").textContent=wisdom;
         document.getElementById("wisTree").textContent=wisdom<25?"🌱":(wisdom<45?"🌿":(wisdom<70?"🌳":"🌸"));
         const progDisp=chestProg===0?6:chestProg;
         document.getElementById("giftFill").style.width=(progDisp/6*100)+"%";
-        document.getElementById("giftTxt").textContent="Nivel "+(lvl+1)+" completado • +"+rewardCoins+" 🪙";
+        document.getElementById("giftTxt").textContent="Nivel "+(lvl+1)+" completado • +"+totalGain+" 🪙";
+
+        const noteEl=document.getElementById("winOnlineNote");
+        const nextBtn=document.getElementById("nextBtn");
+        const adBtn=document.getElementById("winAdBtn");
+        const leaveBtn=document.getElementById("winLeaveOnlineBtn");
+
+        if(abandonedByName){
+          noteEl.style.display="block";
+          noteEl.textContent="La sala en línea se cerró porque "+abandonedByName+" abandonó.";
+          nextBtn.textContent="Seguir en Solo";
+          nextBtn.onclick=()=>{closeM("winMod");exitOnlineToSolo("");};
+          adBtn.style.display="none";
+          leaveBtn.style.display="none";
+        }else{
+          noteEl.style.display="block";
+          noteEl.textContent="¿Quieren seguir jugando el siguiente nivel? Ambos deben aprobar.";
+          nextBtn.textContent="⚔️ Seguir jugando en línea";
+          nextBtn.onclick=()=>window.nextLvl();
+          adBtn.style.display="none";
+          leaveBtn.style.display="block";
+        }
         openM("winMod");
       },350);
       return;
     }
     if(typeof prevEndRound==="function")prevEndRound(won);
+  };
+
+  window.leaveOnlineFromWin=function(){
+    window.__leaveLudoRoom(true);
+    exitOnlineToSolo("🚪 Saliste del duelo");
   };
 
   window.toggleWorldFolder=function(){
@@ -2247,6 +2340,158 @@ hideSplashNow();
     }
   }
 
+  // --- MODAL DE ACUERDO / APUESTA Y TEMPORIZADOR DE ESPERA ---
+  function renderAgreementModal(data){
+    currentRoomSnap=data;
+    const isNext=data.estado==="siguiente_ronda";
+    const targetLvl=(typeof data.lvl==="number"?data.lvl:lvl)+(isNext?1:0);
+    document.getElementById("betTitle").textContent=isNext?("⚔️ ¿Seguir al Nivel "+(targetLvl+1)+"?"):"⚔️ Acuerdo de Partida";
+    document.getElementById("betSub").textContent="Elijan si juegan sin apuesta o apostando (mínimo 5 🪙). Ambos deben aprobar:";
+
+    const propBet=typeof data.proposedBet==="number"?data.proposedBet:0;
+    [0,5,10,25,50].forEach(v=>{
+      const b=document.getElementById("bet"+v);
+      if(b)b.classList.toggle("on",propBet===v);
+    });
+    const isCustom=propBet>=5&&![5,10,25,50].includes(propBet);
+    document.getElementById("betCustomBtn").classList.toggle("on",isCustom);
+    document.getElementById("betChosenTxt").textContent=propBet>0
+      ?("Acuerdo actual: Apuesta de "+propBet+" 🪙 por jugador")
+      :"Acuerdo actual: Sin apuesta (0 🪙)";
+
+    const appr=data.approvals||{};
+    const rivalId=(data.hostId===myId)?data.guestId:data.hostId;
+    const rivalName=(data.hostId===myId)?(data.guestName||"Rival"):(data.hostName||"Rival");
+    const iApproved=!!appr[myId];
+    const rApproved=!!(rivalId&&appr[rivalId]);
+
+    document.getElementById("agreeMe").textContent="Tú: "+(iApproved?"✅ Aprobado":"⏳ Pendiente");
+    document.getElementById("agreeRival").textContent=rivalName+": "+(rApproved?"✅ Aprobado":"⏳ Esperando...");
+    document.getElementById("approveBetBtn").textContent=iApproved?"⏳ Esperando al rival...":"✅ Aprobar y Jugar";
+    document.getElementById("approveBetBtn").disabled=iApproved;
+
+    if(!document.getElementById("betMod").classList.contains("on")){
+      document.getElementById("betErrMsg").textContent="";
+      openM("betMod");
+    }
+
+    startAgreementCountdown(data.agreeStartedAt||Date.now());
+
+    // Si ambos aprobaron, arrancar la partida/nivel juntos mediante transacción
+    if(iApproved&&rApproved&&!startingRoundLock){
+      launchAgreedRound(data);
+    }
+  }
+
+  function startAgreementCountdown(startedAt){
+    clearInterval(agreeTimerInt);
+    const tick=()=>{
+      if(!document.getElementById("betMod").classList.contains("on")){clearInterval(agreeTimerInt);return;}
+      const left=Math.max(0,AGREE_TIMEOUT_SEC-Math.floor((Date.now()-startedAt)/1000));
+      const el=document.getElementById("agreeTimer");
+      if(el)el.textContent="⏱️ "+left+"s";
+      if(left<=0){
+        clearInterval(agreeTimerInt);
+        window.__leaveLudoRoom(true);
+        exitOnlineToSolo("⏱️ Tiempo agotado: sala cerrada");
+      }
+    };
+    tick();
+    agreeTimerInt=setInterval(tick,500);
+  }
+
+  window.proposeBet=function(amount){
+    if(!activeLudoCode||!CLOUD||!db)return;
+    document.getElementById("betCustomInp").style.display="none";
+    document.getElementById("betErrMsg").textContent="";
+    if(amount>0&&coins<amount){
+      document.getElementById("betErrMsg").textContent="No tienes "+amount+" monedas disponibles.";
+      return;
+    }
+    db.collection(LUDO_COL).doc(activeLudoCode).update({
+      proposedBet:amount,
+      approvals:{},
+      agreeStartedAt:Date.now()
+    }).catch(()=>{});
+  };
+
+  window.proposeCustomBet=function(){
+    const inp=document.getElementById("betCustomInp");
+    if(inp.style.display==="none"){
+      inp.style.display="block";
+      inp.value="5";
+      inp.focus();
+      return;
+    }
+    const val=parseInt(inp.value,10);
+    if(isNaN(val)||val<5){
+      document.getElementById("betErrMsg").textContent="La apuesta mínima es de 5 monedas.";
+      return;
+    }
+    window.proposeBet(val);
+  };
+
+  window.approveBetAndContinue=function(){
+    if(!activeLudoCode||!CLOUD||!db||!currentRoomSnap)return;
+    const inp=document.getElementById("betCustomInp");
+    if(inp&&inp.style.display==="block"){
+      const val=parseInt(inp.value,10);
+      if(!isNaN(val)&&val>=5&&val!==(currentRoomSnap.proposedBet||0)){
+        if(coins<val){document.getElementById("betErrMsg").textContent="No tienes "+val+" monedas disponibles.";return;}
+        db.collection(LUDO_COL).doc(activeLudoCode).update({
+          proposedBet:val,
+          approvals:{[myId]:true},
+          agreeStartedAt:Date.now()
+        }).catch(()=>{});
+        return;
+      }
+    }
+    const prop=currentRoomSnap.proposedBet||0;
+    if(prop>0&&coins<prop){
+      document.getElementById("betErrMsg").textContent="No tienes "+prop+" monedas para esta apuesta.";
+      return;
+    }
+    document.getElementById("betErrMsg").textContent="";
+    db.collection(LUDO_COL).doc(activeLudoCode).update({
+      ["approvals."+myId]:true
+    }).catch(()=>{});
+  };
+
+  window.cancelOnlineAgreement=function(){
+    window.__leaveLudoRoom(true);
+    exitOnlineToSolo("🚪 Saliste de la sala");
+  };
+
+  function launchAgreedRound(data){
+    if(!activeLudoCode||!CLOUD||!db)return;
+    startingRoundLock=true;
+    const ref=db.collection(LUDO_COL).doc(activeLudoCode);
+    db.runTransaction(async tx=>{
+      const doc=await tx.get(ref);
+      if(!doc.exists)return;
+      const cur=doc.data();
+      if(cur.estado!=="acuerdo"&&cur.estado!=="siguiente_ronda")return;
+      const appr=cur.approvals||{};
+      if(!cur.hostId||!cur.guestId||!appr[cur.hostId]||!appr[cur.guestId])return;
+      const isNext=cur.estado==="siguiente_ronda";
+      const targetLvl=(typeof cur.lvl==="number"?cur.lvl:lvl)+(isNext?1:0);
+      const newSeed=Math.floor(Math.random()*2147483647);
+      const newRoundId=Date.now()+"_"+newSeed;
+      tx.update(ref,{
+        estado:"jugando",
+        betAmount:cur.proposedBet||0,
+        roundId:newRoundId,
+        lvl:targetLvl,
+        seed:newSeed,
+        timeLeft:ONLINE_DURATION,
+        startedAt:Date.now(),
+        encontradas:[],
+        approvals:{},
+        actualizado:Date.now()
+      });
+    }).finally(()=>{startingRoundLock=false;});
+  }
+
   function subscribeLudoRoom(code){
     if(ludoUnsub){ludoUnsub();ludoUnsub=null;}
     if(!CLOUD||!db||!code)return;
@@ -2258,14 +2503,38 @@ hideSplashNow();
     ludoUnsub=db.collection(LUDO_COL).doc(code).onSnapshot(snap=>{
       if(!snap.exists)return;
       const data=snap.data();
+      currentRoomSnap=data;
       const isHost=data.hostId===myId;
       const rivalName=isHost?(data.guestName||"Rival"):(data.hostName||"Rival");
+      const rivalId=isHost?data.guestId:data.hostId;
       currentRivalAvatar=isHost?(data.guestAvatar||""):(data.hostAvatar||"");
       currentRivalSite=isHost?(data.guestSite||""):(data.hostSite||"");
 
-      if(data.guestId&&data.roundId&&data.roundId!==currentRoundId&&(data.estado==="jugando"||gameMode==="online"||isHost)){
-        currentRoundId=data.roundId;
+      // 1) Si el rival abandonó la sala, avisar y dar la victoria al que se quedó
+      if(data.abandonedBy&&data.abandonedBy!==myId){
+        const leaver=data.abandonedName||rivalName;
+        if(gameMode==="online"&&!onlineRoundEnded){
+          window.endRound(true,{abandonedByName:leaver});
+        }else{
+          exitOnlineToSolo("🚪 "+leaver+" salió de la sala");
+        }
+        return;
+      }
+
+      // 2) Si la sala está en acuerdo inicial o pidiendo aprobación para siguiente nivel
+      if((data.estado==="acuerdo"||data.estado==="siguiente_ronda")&&data.guestId){
+        clearInterval(vi);clearInterval(ri);clearInterval(aliveInt);
+        closeM("modeMod");closeM("inviteReqMod");closeM("winMod");
+        renderAgreementModal(data);
+        return;
+      }
+
+      // 3) Inicio o cambio sincronizado de ronda/nivel entre ambos jugadores
+      if(data.estado==="jugando"&&data.guestId&&data.roundId&&data.roundId!==currentRoundId){
+        clearInterval(agreeTimerInt);
+        closeM("betMod");
         closeM("winMod");
+        currentRoundId=data.roundId;
         startSyncedMatch(data, rivalName);
         return;
       }
@@ -2277,6 +2546,12 @@ hideSplashNow();
       }
 
       if(gameMode!=="online")return;
+
+      // Verificar desconexión silenciosa por latido (>20s sin señal del rival)
+      if(rivalId&&data.alive&&data.alive[rivalId]&&(Date.now()-data.alive[rivalId]>20000)&&!onlineRoundEnded){
+        window.endRound(true,{abandonedByName:rivalName});
+        return;
+      }
 
       const list=Array.isArray(data.encontradas)?data.encontradas:[];
       list.forEach(item=>{
@@ -2304,7 +2579,7 @@ hideSplashNow();
   }
 
   function startSyncedMatch(roomData, rivalName){
-    clearInterval(vi);clearInterval(ri);
+    clearInterval(vi);clearInterval(ri);clearInterval(aliveInt);clearInterval(agreeTimerInt);
     gameMode="online";
     onlineRoundEnded=false;
     currentRoundId=roomData.roundId||currentRoundId;
@@ -2313,6 +2588,13 @@ hideSplashNow();
     currentRivalAvatar=isHost?(roomData.guestAvatar||currentRivalAvatar):(roomData.hostAvatar||currentRivalAvatar);
     currentRivalSite=isHost?(roomData.guestSite||currentRivalSite):(roomData.hostSite||currentRivalSite);
     appliedWords=new Set();
+
+    activeBetAmount=typeof roomData.betAmount==="number"?roomData.betAmount:0;
+    if(activeBetAmount>0&&betPaidRoundId!==currentRoundId){
+      betPaidRoundId=currentRoundId;
+      coins=Math.max(0,coins-activeBetAmount);
+      hud();
+    }
 
     const matchLvl=typeof roomData.lvl==="number"?roomData.lvl:lvl;
     lvl=matchLvl;
@@ -2333,7 +2615,8 @@ hideSplashNow();
     closeM("modeMod");
     closeM("inviteReqMod");
     closeM("winMod");
-    showPraise("⚔️ Nivel "+(matchLvl+1)+" en vivo",1150);
+    closeM("betMod");
+    showPraise(activeBetAmount>0?("💰 Nivel "+(matchLvl+1)+" • Apuesta "+activeBetAmount+"🪙"):("⚔️ Nivel "+(matchLvl+1)+" en vivo"),1250);
 
     const existing=Array.isArray(roomData.encontradas)?roomData.encontradas:[];
     existing.forEach(item=>{
@@ -2352,6 +2635,14 @@ hideSplashNow();
       }
     });
     hl();refreshScoreAndAdvantage(currentRivalName);
+
+    const pingAlive=()=>{
+      if(activeLudoCode&&CLOUD&&db&&gameMode==="online"){
+        db.collection(LUDO_COL).doc(activeLudoCode).update({["alive."+myId]:Date.now()}).catch(()=>{});
+      }
+    };
+    pingAlive();
+    aliveInt=setInterval(pingAlive,5000);
 
     vi=setInterval(()=>{
       vt=Math.max(0,Math.ceil((dur*1000-(Date.now()-startTs))/1000));
@@ -2417,35 +2708,48 @@ hideSplashNow();
     }).catch(()=>{});
   };
 
+  // Al terminar un nivel online, pasa a estado "siguiente_ronda" para que ambos aprueben apuesta y continuar
   window.__nextLudoMatch=function(){
     if(!activeLudoCode||!CLOUD||!db)return;
+    closeM("winMod");
     const ref=db.collection(LUDO_COL).doc(activeLudoCode);
     db.runTransaction(async tx=>{
       const doc=await tx.get(ref);
       if(!doc.exists)return;
       const cur=doc.data();
-      if(cur.roundId&&currentRoundId&&cur.roundId!==currentRoundId)return;
-      const nextLvl=(typeof cur.lvl==="number"?cur.lvl:lvl)+1;
-      const newSeed=Math.floor(Math.random()*2147483647);
-      const newRoundId=Date.now()+"_"+newSeed;
+      if(cur.abandonedBy)return;
+      if(cur.estado==="siguiente_ronda"){
+        const appr=cur.approvals||{};
+        appr[myId]=true;
+        tx.update(ref,{approvals:appr});
+        return;
+      }
       tx.update(ref,{
-        roundId:newRoundId,
-        lvl:nextLvl,
-        seed:newSeed,
-        timeLeft:ONLINE_DURATION,
-        startedAt:Date.now(),
-        encontradas:[],
-        estado:"jugando",
-        actualizado:Date.now()
+        estado:"siguiente_ronda",
+        proposedBet:cur.betAmount||0,
+        approvals:{[myId]:true},
+        agreeStartedAt:Date.now()
       });
     }).catch(()=>{});
   };
 
-  window.__leaveLudoRoom=function(){
+  window.__leaveLudoRoom=function(notifyAbandon){
+    const code=activeLudoCode;
+    clearInterval(agreeTimerInt);clearInterval(aliveInt);
     if(ludoUnsub){ludoUnsub();ludoUnsub=null;}
     activeLudoCode="";
     currentRoundId="";
+    currentRoomSnap=null;
+    activeBetAmount=0;
     window.__ludoRoomCode="";
+    if(notifyAbandon&&code&&CLOUD&&db){
+      db.collection(LUDO_COL).doc(code).update({
+        estado:"abandonada",
+        abandonedBy:myId,
+        abandonedName:myName(),
+        abandonedAt:Date.now()
+      }).catch(()=>{});
+    }
   };
 
   window.createLudoRoom=async function(forcedCode, silent){
@@ -2469,6 +2773,10 @@ hideSplashNow();
         guestAvatar:"",
         guestSite:"",
         lvl:lvl,
+        proposedBet:0,
+        betAmount:0,
+        approvals:{},
+        agreeStartedAt:Date.now(),
         timeLeft:ONLINE_DURATION,
         startedAt:Date.now(),
         encontradas:[],
@@ -2497,23 +2805,19 @@ hideSplashNow();
       const snap=await ref.get();
       if(!snap.exists){ludoErr("La invitación expiró o no existe.");return;}
       const data=snap.data();
-      const seed=typeof data.seed==="number"?data.seed:Math.floor(Math.random()*2147483647);
-      const roundId=data.roundId||(Date.now()+"_"+seed);
-      const startedAt=Date.now();
+      if(data.abandonedBy){ludoErr("El otro jugador salió de la sala.");return;}
       await ref.update({
         guestId:myId,
         guestName:myName(),
         guestAvatar:myAvatar(),
         guestSite:detectSite(),
-        roundId:roundId,
-        seed:seed,
-        timeLeft:ONLINE_DURATION,
-        startedAt:startedAt,
-        estado:"jugando"
+        proposedBet:0,
+        approvals:{},
+        agreeStartedAt:Date.now(),
+        estado:"acuerdo"
       });
       currentRoundId="";
       subscribeLudoRoom(code);
-      startSyncedMatch({...data,guestId:myId,guestName:myName(),guestAvatar:myAvatar(),guestSite:detectSite(),roundId,seed,timeLeft:ONLINE_DURATION,startedAt},data.hostName||"Rival");
     }catch(e){
       ludoErr(explainErr(e));
     }
@@ -2614,7 +2918,12 @@ hideSplashNow();
 
   window.addEventListener("online",()=>{startPresence();renderOnlineList();});
   window.addEventListener("offline",renderOnlineList);
+  window.addEventListener("pagehide",()=>{
+    if(activeLudoCode)window.__leaveLudoRoom(true);
+    if(db&&myId)db.collection(ROOM_COL).doc(myId).delete().catch(()=>{});
+  });
   window.addEventListener("beforeunload",()=>{
+    if(activeLudoCode)window.__leaveLudoRoom(true);
     if(db&&myId)db.collection(ROOM_COL).doc(myId).delete().catch(()=>{});
   });
   document.addEventListener("visibilitychange",()=>{
