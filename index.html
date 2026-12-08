@@ -36,32 +36,52 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 .cbtn{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:rgba(15,23,42,.45);color:#fff;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .cbtn.off{opacity:.5;background:rgba(15,23,42,.8)}
 .cbtn:active{transform:scale(.92)}
-.ubtn{background:rgba(15,23,42,.45);border:1.5px solid rgba(255,255,255,.6);color:#fff;padding:5px 9px;border-radius:15px;font-size:11px;font-weight:800;cursor:pointer;max-width:86px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ubtn{background:rgba(15,23,42,.45);border:1.5px solid rgba(255,255,255,.6);color:#fff;padding:3px 8px;border-radius:15px;font-size:11px;font-weight:800;cursor:pointer;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex;align-items:center;gap:5px}
+.ubtn-av{width:20px;height:20px;border-radius:50%;object-fit:cover;border:1.5px solid #fde047;flex:0 0 auto}
 .lvl{text-align:center}
 .lvl b{display:block;font-size:16px;font-weight:900;text-shadow:0 2px 4px rgba(0,0,0,.4)}
 .lvl small{display:block;font-size:10px;font-weight:700;color:#e2e8f0;opacity:.9}
 .modeb{background:linear-gradient(#10b981,#059669);border:2px solid #a7f3d0;color:#fff;padding:5px 9px;border-radius:15px;font-size:11px;font-weight:900;box-shadow:0 3px 0 #065f46;cursor:pointer}
 .shopb{background:rgba(15,23,42,.5);border:1.5px solid #fde047;color:#fff;padding:5px 9px;border-radius:16px;font-weight:900;font-size:12px;cursor:pointer}
 
+/* Avatar circular reutilizable */
+.av-img{width:26px;height:26px;border-radius:50%;object-fit:cover;border:2px solid #fde047;flex:0 0 auto;background:#334155}
+.av-ini{width:26px;height:26px;border-radius:50%;background:linear-gradient(#38bdf8,#0284c7);color:#fff;font-size:12px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.7);flex:0 0 auto}
+.av-lg{width:68px;height:68px;border-radius:50%;object-fit:cover;border:3px solid #10b981;box-shadow:0 4px 12px rgba(0,0,0,.2);background:#f1f5f9}
+
 /* Marcador en tiempo real contra CPU / En línea */
-.vsbar{position:relative;z-index:2;display:none;width:92%;max-width:420px;background:rgba(15,23,42,.88);border-radius:14px;padding:7px 12px;border:1.5px solid #38bdf8;font-size:12px;font-weight:800}
+.vsbar{position:relative;z-index:4;display:none;width:92%;max-width:420px;background:rgba(15,23,42,.9);border-radius:14px;padding:7px 10px;border:1.5px solid #38bdf8;font-size:12px;font-weight:800}
 .vsbar.on{display:block}
-.vshead{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
-.vsplayer{display:flex;align-items:center;gap:4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.vshead{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px}
+.vsplayer{display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
 .vsplayer.right{justify-content:flex-end;text-align:right}
-.vtimer{background:linear-gradient(#fde047,#f59e0b);color:#0f172a;border:2px solid #fff;border-radius:14px;padding:4px 14px;font-size:22px;font-weight:900;line-height:1.1;box-shadow:0 3px 0 #b45309;min-width:74px;text-align:center}
+.vsplayer-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vtimer{background:linear-gradient(#fde047,#f59e0b);color:#0f172a;border:2px solid #fff;border-radius:14px;padding:4px 13px;font-size:21px;font-weight:900;line-height:1.1;box-shadow:0 3px 0 #b45309;min-width:74px;text-align:center}
 .vtimer.low{background:linear-gradient(#fb7185,#e11d48);color:#fff;box-shadow:0 3px 0 #9f1239;animation:timerPls .7s infinite}
 @keyframes timerPls{50%{transform:scale(1.07)}}
 .vs-status{text-align:center;font-size:10.5px;margin-top:4px;font-weight:900}
 .vs-adv{text-align:center;font-size:10px;color:#bae6fd;margin-top:2px;font-weight:800}
 .vstrack{height:8px;background:rgba(255,255,255,.18);border-radius:6px;overflow:hidden;display:flex;justify-content:space-between;margin-top:5px;gap:2px}
-.chat-box{margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.16)}
-.chat-last{font-size:11px;color:#f8fafc;background:rgba(255,255,255,.08);padding:4px 8px;border-radius:8px;margin-bottom:5px;text-align:left;min-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chat-row{display:flex;gap:4px}
-.chat-inp{flex:1;padding:4px 8px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:rgba(15,23,42,.7);color:#fff;font-size:11px;outline:none;user-select:text;-webkit-user-select:text;touch-action:auto}
-.chat-snd{background:#10b981;color:#fff;border:none;border-radius:8px;padding:4px 8px;font-size:11px;font-weight:800;cursor:pointer}
+.chat-box{margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.16);position:relative}
+.chat-last{font-size:11.5px;color:#f8fafc;background:rgba(255,255,255,.1);padding:5px 8px;border-radius:10px;margin-bottom:5px;text-align:left;min-height:28px;display:flex;align-items:center;gap:6px;overflow:hidden}
+.chat-last-txt{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-stk{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#ec4899,#8b5cf6);color:#fff;padding:2px 9px;border-radius:12px;font-size:12.5px;font-weight:900;border:1.5px solid #fbcfe8;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.chat-row{display:flex;gap:4px;align-items:center}
+.chat-emo-btn{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:8px;width:30px;height:28px;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.chat-inp{flex:1;padding:5px 8px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:rgba(15,23,42,.75);color:#fff;font-size:11.5px;outline:none;user-select:text;-webkit-user-select:text;touch-action:auto}
+.chat-snd{background:#10b981;color:#fff;border:none;border-radius:8px;padding:5px 9px;font-size:11px;font-weight:800;cursor:pointer}
 .q-chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
 .q-chip{background:rgba(56,189,248,.22);color:#e0f2fe;border:1px solid rgba(125,211,252,.4);border-radius:8px;padding:2px 6px;font-size:10px;font-weight:800;cursor:pointer}
+.wa-drawer{display:none;margin-top:6px;background:#0f172a;border:1.5px solid #38bdf8;border-radius:12px;padding:7px}
+.wa-drawer.open{display:block}
+.wa-tabs{display:flex;gap:6px;margin-bottom:6px}
+.wa-tab{flex:1;background:rgba(255,255,255,.1);color:#cbd5e1;border:none;border-radius:8px;padding:4px;font-size:11px;font-weight:800;cursor:pointer}
+.wa-tab.on{background:#10b981;color:#fff}
+.wa-grid-emo{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+.wa-emo{background:rgba(255,255,255,.08);border:none;border-radius:8px;font-size:17px;padding:4px 0;cursor:pointer}
+.wa-grid-stk{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.wa-stk-btn{background:linear-gradient(135deg,#1e293b,#334155);border:1.5px solid #f472b6;border-radius:10px;padding:6px 4px;color:#fff;font-size:10px;font-weight:900;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.wa-stk-btn span{font-size:20px;line-height:1}
 
 /* Píldora flotante de letra actual al deslizar */
 .sel-pill{position:relative;z-index:2;min-height:22px;display:flex;align-items:center;justify-content:center}
@@ -77,7 +97,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 .wi.cpu-ok{color:#f43f5e;background:#ffe4e6;padding:1px 7px;border-radius:8px;text-decoration:line-through;font-size:12px}
 
 /* Tablero blanco limpio */
-.bw{position:relative;z-index:2;width:min(91vw,46dvh,390px);height:min(91vw,46dvh,390px);background:#fff;border-radius:22px;padding:8px;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.bw{position:relative;z-index:2;width:min(90vw,43dvh,380px);height:min(90vw,43dvh,380px);background:#fff;border-radius:22px;padding:8px;box-shadow:0 10px 28px rgba(0,0,0,.35)}
 .bw.shk{animation:shk .3s}
 @keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 #cv{position:absolute;top:8px;left:8px;width:calc(100% - 16px);height:calc(100% - 16px);pointer-events:none;z-index:2}
@@ -141,11 +161,14 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 .amsg{min-height:16px;font-size:12.5px;font-weight:800;margin-bottom:6px}
 .pbtn:disabled{opacity:.6}
 
-/* Jugadores en línea, subcarpeta mundial y género */
-.online-card{background:#f8fafc;border:1.5px solid #bbf7d0;border-radius:14px;padding:9px 11px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;text-align:left;gap:8px}
-.online-card b{display:flex;align-items:center;gap:6px;font-size:13.5px;color:#0f172a}
-.online-card small{display:block;font-size:11.5px;color:#475569;font-weight:600;margin-top:2px}
-.inv-mini{background:#0284c7;color:#fff;border:none;padding:8px 13px;border-radius:999px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;box-shadow:0 2px 6px rgba(2,132,199,.25)}
+/* Jugadores en línea, subcarpeta mundial, editar perfil y mapa */
+.online-card{background:#f8fafc;border:1.5px solid #bbf7d0;border-radius:14px;padding:9px 10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;text-align:left;gap:8px}
+.online-card-left{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.online-card b{display:flex;align-items:center;gap:5px;font-size:13.5px;color:#0f172a}
+.online-card small{display:block;font-size:11px;color:#475569;font-weight:600;margin-top:2px}
+.online-actions{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.inv-mini{background:#0284c7;color:#fff;border:none;padding:6px 11px;border-radius:999px;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;box-shadow:0 2px 6px rgba(2,132,199,.25)}
+.map-mini{background:#e2e8f0;color:#0f172a;border:none;padding:4px 9px;border-radius:999px;font-size:10.5px;font-weight:800;cursor:pointer;white-space:nowrap}
 .world-folder{margin-top:10px;background:#f1f5f9;border:1.5px solid #cbd5e1;border-radius:14px;padding:10px 12px;text-align:left}
 .world-head{width:100%;background:transparent;border:none;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;color:#0f172a;cursor:pointer;padding:0}
 .world-sub{font-size:11px;color:#64748b;font-weight:600;margin-top:2px}
@@ -154,6 +177,9 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 .gen-row{display:flex;gap:6px;margin-bottom:9px}
 .gen-btn{flex:1;padding:8px;border-radius:12px;border:2px solid #cbd5e1;background:#f8fafc;color:#1e293b;font-size:12px;font-weight:800;cursor:pointer}
 .gen-btn.on{border-color:#0284c7;background:#e0f2fe;color:#0369a1}
+.prof-edit-box{background:#f8fafc;border:2px solid #e2e8f0;border-radius:16px;padding:12px;margin-bottom:10px;text-align:center}
+.map-frame{width:100%;height:210px;border:2px solid #cbd5e1;border-radius:16px;overflow:hidden;background:#e0f2fe;margin-bottom:10px}
+.map-frame iframe{width:100%;height:100%;border:0}
 
 /* Aviso rojo flotante sin Internet */
 #offline-banner{display:none;position:fixed;bottom:68px;left:50%;transform:translateX(-50%);background:#d93025;color:#fff;padding:9px 16px;border-radius:22px;font-family:system-ui,-apple-system,sans-serif;font-size:12.5px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.4);border:1.5px solid #fecaca;z-index:95;text-align:center;max-width:92%;pointer-events:none}
@@ -188,9 +214,9 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 <!-- Marcador en tiempo real contra CPU / En línea -->
 <div class="vsbar" id="vsb">
   <div class="vshead">
-    <div class="vsplayer">🧑 <span id="yn">Tú</span>: <b id="ys" style="color:#34d399">0</b></div>
-    <div class="vtimer" id="vt">60s</div>
-    <div class="vsplayer right">⚔️ <b id="rn">Rival</b>: <b id="rs" style="color:#fb7185">0</b></div>
+    <div class="vsplayer"><span id="yAvWrap"></span><span class="vsplayer-name" id="yn">Tú</span>: <b id="ys" style="color:#34d399">0</b></div>
+    <div class="vtimer" id="vt">120s</div>
+    <div class="vsplayer right"><span id="rAvWrap"></span><span class="vsplayer-name" id="rn">Rival</span>: <b id="rs" style="color:#fb7185">0</b></div>
   </div>
   <div class="vstrack">
     <div id="yb" style="background:#34d399;width:0%;transition:width .3s"></div>
@@ -199,10 +225,21 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
   <div class="vs-status" id="vsStatus">¡Empate! Encuentra más palabras en el tablero</div>
   <div class="vs-adv" id="vsAdv">Ventaja: 0 palabras</div>
   <div class="chat-box">
-    <div class="chat-last" id="chatLast">💬 Chat listo para hablar en la partida</div>
+    <div class="chat-last" id="chatLast">
+      <span class="chat-last-txt">💬 Chat listo para hablar en la partida</span>
+    </div>
     <div class="chat-row">
+      <button type="button" class="chat-emo-btn" onclick="toggleWaDrawer()" title="Emoticonos y Stickers">😊</button>
       <input class="chat-inp" id="chatInp" type="text" placeholder="Escribe un mensaje..." maxlength="60">
       <button class="chat-snd" onclick="sendRoomChat()">Enviar</button>
+    </div>
+    <div class="wa-drawer" id="waDrawer">
+      <div class="wa-tabs">
+        <button type="button" class="wa-tab on" id="tabEmo" onclick="setWaTab('emo')">😀 Emoticonos</button>
+        <button type="button" class="wa-tab" id="tabStk" onclick="setWaTab('stk')">🎨 Stickers</button>
+      </div>
+      <div class="wa-grid-emo" id="waEmoGrid"></div>
+      <div class="wa-grid-stk" id="waStkGrid" style="display:none"></div>
     </div>
     <div class="q-chips">
       <button class="q-chip" onclick="sendQuickChat('¡Vamos!')">¡Vamos!</button>
@@ -264,6 +301,16 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
   <button class="sbtn" onclick="closeM('modeMod')">Cerrar</button>
 </div></div>
 
+<!-- Modal Mapa del País -->
+<div class="mod" id="mapMod"><div class="mbox" style="border-color:#0284c7">
+  <h2 id="mapTitle" style="color:#0284c7">🗺️ Ubicación</h2>
+  <p id="mapSub">País del jugador</p>
+  <div class="map-frame">
+    <iframe id="mapIframe" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+  <button class="sbtn" onclick="closeM('mapMod')">Cerrar</button>
+</div></div>
+
 <!-- Modal Invitación Directa Recibida -->
 <div class="mod" id="inviteReqMod"><div class="mbox" style="border-color:#0284c7">
   <h2 style="color:#0284c7">⚔️ ¡Invitación a Jugar!</h2>
@@ -305,10 +352,57 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
   <button class="gbtn" onclick="closeM('winMod');watchAd();nextLvl()">🎬 Ver Anuncio y Duplicar (+50 🪙)</button>
 </div></div>
 
-<!-- Perfil y Cuenta (Firebase: correo + clave, Google, Facebook) -->
+<!-- Perfil y Cuenta (Editar perfil, foto, país, Firebase) -->
 <div class="mod" id="authMod"><div class="mbox">
   <h2 id="authTitle">👤 Guarda tu Progreso</h2>
   <p id="authSub">Crea tu cuenta para no perder tus niveles, Sabiduría ni monedas, aunque cambies de celular.</p>
+
+  <!-- Editor de perfil (Foto, Apodo, País, Género) -->
+  <div class="prof-edit-box" id="editProfBox">
+    <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:8px">
+      <img id="profPreviewImg" class="av-lg" style="display:none" alt="Avatar">
+      <div id="profPreviewIni" class="av-ini" style="width:68px;height:68px;font-size:26px">J</div>
+      <div style="text-align:left">
+        <label class="btag" style="display:inline-block;cursor:pointer;margin-bottom:4px">
+          📷 Subir Foto
+          <input type="file" id="avatarFileInp" accept="image/*" style="display:none" onchange="handleAvatarUpload(this)">
+        </label>
+        <br>
+        <button type="button" class="map-mini" onclick="openMyMap()">🗺️ Ver mi mapa</button>
+        <button type="button" class="map-mini" id="rmAvBtn" style="display:none;background:#fee2e2;color:#991b1b" onclick="removeAvatar()">Quitar</button>
+      </div>
+    </div>
+    <input class="inp" id="editNameInp" type="text" placeholder="Tu apodo visible" maxlength="16" style="margin-bottom:6px">
+    <select class="inp" id="editCountrySel" style="margin-bottom:6px;touch-action:auto">
+      <option value="">🌐 País automático (según zona)</option>
+      <option value="Perú • Lima">🇵🇪 Perú</option>
+      <option value="México • CDMX">🇲🇽 México</option>
+      <option value="Colombia • Bogotá">🇨🇴 Colombia</option>
+      <option value="Argentina • Buenos Aires">🇦🇷 Argentina</option>
+      <option value="Chile • Santiago">🇨🇱 Chile</option>
+      <option value="Ecuador • Quito">🇪🇨 Ecuador</option>
+      <option value="España • Madrid">🇪🇸 España</option>
+      <option value="Estados Unidos • Miami">🇺🇸 Estados Unidos</option>
+      <option value="Venezuela • Caracas">🇻🇪 Venezuela</option>
+      <option value="Bolivia • La Paz">🇧🇴 Bolivia</option>
+      <option value="Uruguay • Montevideo">🇺🇾 Uruguay</option>
+      <option value="Paraguay • Asunción">🇵🇾 Paraguay</option>
+      <option value="Brasil • São Paulo">🇧🇷 Brasil</option>
+      <option value="Costa Rica • San José">🇨🇷 Costa Rica</option>
+      <option value="Panamá • Panamá">🇵🇦 Panamá</option>
+      <option value="Guatemala • Guatemala">🇬🇹 Guatemala</option>
+      <option value="República Dominicana • Santo Domingo">🇩🇴 Rep. Dominicana</option>
+      <option value="Puerto Rico • San Juan">🇵🇷 Puerto Rico</option>
+      <option value="Cuba • La Habana">🇨🇺 Cuba</option>
+      <option value="Canadá • Toronto">🇨🇦 Canadá</option>
+    </select>
+    <div class="gen-row" style="margin-bottom:8px">
+      <button type="button" class="gen-btn on" id="genNone" onclick="setGenderPref('')">Sin especificar</button>
+      <button type="button" class="gen-btn" id="genM" onclick="setGenderPref('Hombre')">♂️ Hombre</button>
+      <button type="button" class="gen-btn" id="genF" onclick="setGenderPref('Mujer')">♀️ Mujer</button>
+    </div>
+    <button type="button" class="pbtn" style="margin-bottom:0;padding:9px;font-size:13.5px" onclick="saveProfileEdits()">✅ Guardar Perfil</button>
+  </div>
 
   <div id="loggedPanel" style="display:none">
     <div class="statbox">
@@ -337,11 +431,6 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
       <button class="tab" id="tabLog" onclick="setAuthTab('log')">Ya tengo cuenta</button>
     </div>
     <input class="inp" id="inpName" type="text" placeholder="Tu apodo (ej. Criskat_PE)" maxlength="16">
-    <div class="gen-row" id="genderBox">
-      <button type="button" class="gen-btn on" id="genNone" onclick="setGenderPref('')">Sin especificar</button>
-      <button type="button" class="gen-btn" id="genM" onclick="setGenderPref('Hombre')">♂️ Hombre</button>
-      <button type="button" class="gen-btn" id="genF" onclick="setGenderPref('Mujer')">♀️ Mujer</button>
-    </div>
     <input class="inp" id="inpEmail" type="email" placeholder="Tu correo (ej. jugador@gmail.com)">
     <div class="pwrow" id="passBox">
       <input class="inp" id="inpPass" type="password" placeholder="Tu clave (mínimo 6 caracteres)" maxlength="40">
@@ -545,7 +634,7 @@ if(user&&!user.cloud&&typeof firebase!=="undefined"){
 let lvl=0,coins=225,hints=2,wands=1,wisdom=10,chestProg=0;
 let G=6,sfx=localStorage.getItem("jl_sfx")!=="0",mus=localStorage.getItem("jl_mus")!=="0";
 let ac=null,mt=null,step=0,songIdx=-1,grid=[],placed=[],found=[],cpuFound=[],hiddenWords=new Set(),drag=0,st=null,path=[],plen=0,hint=null,lastT=0,streak=0;
-let gameMode="solo",cpuDiff=1,vt=60,vi=null,ri=null,activeColor=PILL_COLS[0],pendingCoins=500,pendingPrice="S/ 1.95";
+let gameMode="solo",cpuDiff=1,vt=120,vi=null,ri=null,activeColor=PILL_COLS[0],pendingCoins=500,pendingPrice="S/ 1.95";
 const gr=document.getElementById("gr"),cv=document.getElementById("cv"),ctx=cv.getContext("2d");
 
 function mulberry32(a){
@@ -839,11 +928,28 @@ function saveProgress(){
     cloudTimer=setTimeout(()=>{db.collection("jugadores").doc(uid).set({...d,nombre:user?user.name:"",actualizado:Date.now()},{merge:true}).catch(()=>{});},1500);
   }
 }
+function getLocalProfileName(){
+  return localStorage.getItem("jl_prof_name")||(user&&user.name)||"";
+}
+function getLocalAvatar(){
+  return localStorage.getItem("jl_avatar")||"";
+}
 function updateUserBtn(){
   const b=document.getElementById("ub");
+  const av=getLocalAvatar();
+  const dispName=getLocalProfileName();
   const ico={Facebook:"📘 ",Google:"🟢 ",Correo:"👤 "};
-  if(user&&user.name){b.textContent=(ico[user.provider]||"👤 ")+user.name;document.getElementById("yn").textContent=user.name;}
-  else{b.textContent="👤 Entrar";document.getElementById("yn").textContent="Tú";}
+  b.innerHTML="";
+  if(av){
+    const img=document.createElement("img");img.className="ubtn-av";img.src=av;b.appendChild(img);
+    const sp=document.createElement("span");sp.textContent=dispName||"Perfil";b.appendChild(sp);
+  }else if(dispName){
+    b.textContent=(user&&user.provider?ico[user.provider]||"👤 ":"👤 ")+dispName;
+  }else{
+    b.textContent="👤 Entrar";
+  }
+  const yn=document.getElementById("yn");
+  if(yn)yn.textContent=dispName||"Tú";
 }
 if(CLOUD&&auth){
   auth.onAuthStateChanged(async u=>{
@@ -853,7 +959,8 @@ if(CLOUD&&auth){
       return;
     }
     const pid=(u.providerData[0]||{}).providerId||"password";
-    user={id:u.uid,name:u.displayName||pendingName||(u.email||"Jugador").split("@")[0],email:u.email||"",
+    const savedName=localStorage.getItem("jl_prof_name")||u.displayName||pendingName||(u.email||"Jugador").split("@")[0];
+    user={id:u.uid,name:savedName,email:u.email||"",
       provider:pid==="facebook.com"?"Facebook":(pid==="google.com"?"Google":"Correo"),cloud:1};
     localStorage.setItem("jl_user",JSON.stringify(user));
     const prevLvl=lvl;
@@ -879,10 +986,75 @@ function setAuthTab(t){
   document.getElementById("authGo").textContent=t==="reg"?"💾 Crear cuenta y guardar":"🔓 Entrar a mi cuenta";
   authMsg("");
 }
+function syncProfileEditorUI(){
+  const av=getLocalAvatar();
+  const img=document.getElementById("profPreviewImg"),ini=document.getElementById("profPreviewIni"),rm=document.getElementById("rmAvBtn");
+  const nm=getLocalProfileName()||"Jugador";
+  if(av){
+    img.src=av;img.style.display="block";ini.style.display="none";rm.style.display="inline-block";
+  }else{
+    img.style.display="none";ini.style.display="inline-flex";ini.textContent=(nm[0]||"J").toUpperCase();rm.style.display="none";
+  }
+  document.getElementById("editNameInp").value=getLocalProfileName();
+  document.getElementById("editCountrySel").value=localStorage.getItem("jl_country")||"";
+}
+function handleAvatarUpload(input){
+  const file=input.files&&input.files[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const img=new Image();
+    img.onload=()=>{
+      const c=document.createElement("canvas");
+      c.width=96;c.height=96;
+      const cx=c.getContext("2d");
+      const s=Math.min(img.width,img.height);
+      const sx=(img.width-s)/2,sy=(img.height-s)/2;
+      cx.drawImage(img,sx,sy,s,s,0,0,96,96);
+      const dataUrl=c.toDataURL("image/jpeg",0.72);
+      localStorage.setItem("jl_avatar",dataUrl);
+      syncProfileEditorUI();
+      updateUserBtn();
+      if(typeof window.__syncProfileToOnline==="function")window.__syncProfileToOnline();
+      showPraise("📷 ¡FOTO ACTUALIZADA!",1000);
+    };
+    img.src=e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+function removeAvatar(){
+  localStorage.removeItem("jl_avatar");
+  syncProfileEditorUI();
+  updateUserBtn();
+  if(typeof window.__syncProfileToOnline==="function")window.__syncProfileToOnline();
+}
+function saveProfileEdits(){
+  const newName=document.getElementById("editNameInp").value.trim();
+  const newCountry=document.getElementById("editCountrySel").value;
+  if(newName){
+    localStorage.setItem("jl_prof_name",newName);
+    if(user){user.name=newName;localStorage.setItem("jl_user",JSON.stringify(user));}
+    if(CLOUD&&auth&&auth.currentUser){
+      auth.currentUser.updateProfile({displayName:newName}).catch(()=>{});
+      saveProgress();
+    }
+  }
+  if(newCountry)localStorage.setItem("jl_country",newCountry);
+  else localStorage.removeItem("jl_country");
+  syncProfileEditorUI();
+  updateUserBtn();
+  if(typeof window.__syncProfileToOnline==="function")window.__syncProfileToOnline();
+  play("c");
+  showPraise("✅ PERFIL GUARDADO",1100);
+}
+function openMyMap(){
+  const c=localStorage.getItem("jl_country")||(typeof window.__detectMySite==="function"?window.__detectMySite():"Perú • Lima");
+  if(typeof window.openCountryMap==="function")window.openCountryMap(getLocalProfileName()||"Tu ubicación",c);
+}
 function openAuth(){
-  audio();authMsg("");
+  audio();authMsg("");syncProfileEditorUI();
   if(user&&user.name){
-    document.getElementById("authTitle").textContent=(user.provider==="Facebook"?"📘 ":user.provider==="Google"?"🟢 ":"👤 ")+user.name;
+    document.getElementById("authTitle").textContent="👤 Mi Perfil";
     document.getElementById("authSub").textContent=(navigator.onLine&&user.email)?user.email:(user.cloud?"Cuenta vinculada":"Progreso guardado en este equipo");
     document.getElementById("stLvl").textContent=lvl+1;
     document.getElementById("stWis").textContent=wisdom;
@@ -893,9 +1065,9 @@ function openAuth(){
     document.getElementById("adminBtn").style.display=isAdmin()?"block":"none";renderAdmin();
     document.getElementById("loggedPanel").style.display="block";document.getElementById("loginPanel").style.display="none";
   }else{
-    document.getElementById("authTitle").textContent="👤 Guarda tu Progreso";
+    document.getElementById("authTitle").textContent="👤 Perfil y Progreso";
     document.getElementById("authSub").textContent=CLOUD
-      ?"Crea tu cuenta para no perder tus niveles, Sabiduría ni monedas, aunque cambies de celular."
+      ?"Edita tu foto/país o crea tu cuenta para guardar tu progreso en la nube."
       :"Guarda tu progreso con tu apodo y correo en este celular.";
     document.getElementById("socialBox").style.display=CLOUD?"block":"none";
     document.getElementById("tabsBox").style.display=CLOUD?"flex":"none";
@@ -926,6 +1098,7 @@ async function emailAuth(){
     const cur={lvl,coins,hints,wands,wisdom,chestProg};
     user={id:"mail_"+email.toLowerCase(),name,email,provider:"Correo"};
     localStorage.setItem("jl_user",JSON.stringify(user));
+    localStorage.setItem("jl_prof_name",name);
     if(!localStorage.getItem(storageKey()))localStorage.setItem(storageKey(),JSON.stringify(cur));
     loadProgress();hud();play("c");closeM("authMod");showPraise("💾 ¡PROGRESO GUARDADO!",1200);return;
   }
@@ -936,6 +1109,7 @@ async function emailAuth(){
   try{
     if(authTab==="reg"){
       pendingName=name;
+      localStorage.setItem("jl_prof_name",name);
       const c=await auth.createUserWithEmailAndPassword(email,pass);
       await c.user.updateProfile({displayName:name});
       if(user){user.name=name;localStorage.setItem("jl_user",JSON.stringify(user));updateUserBtn();saveProgress();}
@@ -1452,6 +1626,9 @@ function startBotMatch(diffLevel){
   vt=cfg.time;
   document.getElementById("modeBtn").textContent="🤖 Nv."+cpuDiff;
   document.getElementById("rn").textContent=cfg.name;
+  const yAv=document.getElementById("yAvWrap"),rAv=document.getElementById("rAvWrap");
+  if(yAv)yAv.innerHTML="";
+  if(rAv)rAv.innerHTML="";
   const vtEl=document.getElementById("vt");
   vtEl.textContent=vt+"s";
   vtEl.classList.toggle("low",vt<=10);
@@ -1593,6 +1770,7 @@ hideSplashNow();
   const ROOM_COL="sala_online";
   const INV_COL="invitaciones_online";
   const LUDO_COL="partidas_ludo";
+  const ONLINE_DURATION=120;
   const devId=localStorage.getItem("jl_dev_id")||(function(){const id=Math.random().toString(36).slice(2,10);localStorage.setItem("jl_dev_id",id);return id;})();
   const myId="jl_"+(user&&user.id?user.id:("dev_"+devId));
   window.__jlMyId=myId;
@@ -1600,7 +1778,7 @@ hideSplashNow();
   let myGender=localStorage.getItem("jl_gender")||"";
   let roomUnsub=null,invUnsub=null,ludoUnsub=null,beatTimer=null;
   let onlinePlayers=[],pendingInvite=null,activeLudoCode="",appliedWords=new Set(),lastChatId="",worldOpen=false;
-  let currentRoundId="",currentRivalName="Rival",onlineRoundEnded=false;
+  let currentRoundId="",currentRivalName="Rival",currentRivalAvatar="",currentRivalSite="",onlineRoundEnded=false;
 
   const COUNTRY_FLAGS={
     "peru":"🇵🇪","perú":"🇵🇪","mexico":"🇲🇽","méxico":"🇲🇽","colombia":"🇨🇴",
@@ -1611,6 +1789,79 @@ hideSplashNow();
     "nicaragua":"🇳🇮","republica dominicana":"🇩🇴","república dominicana":"🇩🇴",
     "puerto rico":"🇵🇷","cuba":"🇨🇺","canada":"🇨🇦","canadá":"🇨🇦","francia":"🇫🇷",
     "italia":"🇮🇹","alemania":"🇩🇪","reino unido":"🇬🇧"
+  };
+
+  const COUNTRY_BBOX={
+    "peru":[-81.3,-18.3,-68.6,0.0],
+    "mexico":[-117.1,14.5,-86.7,32.7],
+    "colombia":[-79.0,-4.2,-66.8,12.5],
+    "argentina":[-73.5,-55.1,-53.6,-21.7],
+    "chile":[-75.6,-55.9,-66.9,-17.5],
+    "ecuador":[-81.1,-5.0,-75.2,1.5],
+    "espana":[-9.3,35.9,3.3,43.8],
+    "estados unidos":[-124.8,24.4,-66.9,49.4],
+    "venezuela":[-73.4,0.6,-59.8,12.2],
+    "bolivia":[-69.6,-22.9,-57.5,-9.7],
+    "uruguay":[-58.4,-35.0,-53.1,-30.1],
+    "paraguay":[-62.6,-27.6,-54.3,-19.3],
+    "brasil":[-73.9,-33.7,-34.8,5.3],
+    "costa rica":[-85.9,8.0,-82.5,11.2],
+    "panama":[-83.0,7.2,-77.2,9.6],
+    "guatemala":[-92.2,13.7,-88.2,17.8],
+    "republica dominicana":[-72.0,17.4,-68.3,19.9],
+    "puerto rico":[-67.3,17.9,-65.2,18.5],
+    "cuba":[-84.9,19.8,-74.1,23.3],
+    "canada":[-141.0,41.7,-52.6,70.0]
+  };
+
+  const WA_EMOS=["😀","😂","😍","🤩","😎","🥳","👏","🔥","❤️","🏆","⚡","🙌","😅","😭","🤯","👀"];
+  const WA_STICKERS=[
+    {id:"stk_win",ico:"🏆",txt:"¡CAMPEÓN!"},
+    {id:"stk_fire",ico:"🔥",txt:"¡IMPARABLE!"},
+    {id:"stk_lol",ico:"😂",txt:"¡JAJAJA!"},
+    {id:"stk_cool",ico:"😎",txt:"¡FÁCIL!"},
+    {id:"stk_bolt",ico:"⚡",txt:"¡RAYO!"},
+    {id:"stk_love",ico:"❤️",txt:"¡SALUDOS!"},
+    {id:"stk_party",ico:"🥳",txt:"¡FIESTA!"},
+    {id:"stk_clap",ico:"👏",txt:"¡BRAVO!"}
+  ];
+
+  function initWaDrawer(){
+    const eg=document.getElementById("waEmoGrid"),sg=document.getElementById("waStkGrid");
+    if(eg&&!eg.children.length){
+      WA_EMOS.forEach(em=>{
+        const b=document.createElement("button");b.type="button";b.className="wa-emo";b.textContent=em;
+        b.onclick=()=>{
+          const inp=document.getElementById("chatInp");
+          if(inp){inp.value+=em;inp.focus();}
+        };
+        eg.appendChild(b);
+      });
+    }
+    if(sg&&!sg.children.length){
+      WA_STICKERS.forEach(s=>{
+        const b=document.createElement("button");b.type="button";b.className="wa-stk-btn";
+        b.innerHTML='<span>'+s.ico+'</span><small>'+s.txt+'</small>';
+        b.onclick=()=>{
+          window.sendStickerChat(s);
+          const dr=document.getElementById("waDrawer");
+          if(dr)dr.classList.remove("open");
+        };
+        sg.appendChild(b);
+      });
+    }
+  }
+  initWaDrawer();
+
+  window.toggleWaDrawer=function(){
+    const dr=document.getElementById("waDrawer");
+    if(dr)dr.classList.toggle("open");
+  };
+  window.setWaTab=function(t){
+    document.getElementById("tabEmo").classList.toggle("on",t==="emo");
+    document.getElementById("tabStk").classList.toggle("on",t==="stk");
+    document.getElementById("waEmoGrid").style.display=t==="emo"?"grid":"none";
+    document.getElementById("waStkGrid").style.display=t==="stk"?"grid":"none";
   };
 
   function normTxt(s){
@@ -1632,6 +1883,34 @@ hideSplashNow();
       if(full.includes(k))return COUNTRY_FLAGS[k];
     }
     return "🌐";
+  }
+
+  window.openCountryMap=function(playerName, sitioTxt){
+    const flag=getCountryFlag(sitioTxt);
+    const fullNorm=normTxt(sitioTxt);
+    let bbox=[-81.3,-18.3,-68.6,0.0];
+    for(const k in COUNTRY_BBOX){
+      if(fullNorm.includes(k)){bbox=COUNTRY_BBOX[k];break;}
+    }
+    document.getElementById("mapTitle").textContent=flag+" "+(sitioTxt||"Ubicación");
+    document.getElementById("mapSub").textContent="Mapa del país de "+(playerName||"Jugador");
+    const url="https://www.openstreetmap.org/export/embed.html?bbox="+bbox.join(",")+"&layer=mapnik";
+    document.getElementById("mapIframe").src=url;
+    openM("mapMod");
+  };
+
+  function makeAvatarEl(avatarUrl, nameTxt){
+    if(avatarUrl){
+      const img=document.createElement("img");
+      img.className="av-img";
+      img.src=avatarUrl;
+      img.alt=nameTxt||"Avatar";
+      return img;
+    }
+    const sp=document.createElement("span");
+    sp.className="av-ini";
+    sp.textContent=initLetter(nameTxt);
+    return sp;
   }
 
   function proximityRank(player, mySite){
@@ -1662,6 +1941,8 @@ hideSplashNow();
   window.setGenderPref(myGender);
 
   function detectSite(){
+    const saved=localStorage.getItem("jl_country");
+    if(saved)return saved;
     try{
       const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";
       if(tz.includes("Lima"))return "Perú • Lima";
@@ -1670,12 +1951,16 @@ hideSplashNow();
       if(tz.includes("Buenos_Aires")||tz.includes("Argentina"))return "Argentina • Buenos Aires";
       if(tz.includes("Santiago"))return "Chile • Santiago";
       if(tz.includes("Madrid"))return "España • Madrid";
-      return tz.split("/").pop().replace(/_/g," ")||"En línea";
+      return tz.split("/").pop().replace(/_/g," ")||"Perú • Lima";
     }catch(e){return "Perú • Lima";}
   }
+  window.__detectMySite=detectSite;
 
   function myName(){
-    return (user&&user.name)?user.name:("Jugador_"+myId.slice(-4));
+    return localStorage.getItem("jl_prof_name")||(user&&user.name)||("Jugador_"+myId.slice(-4));
+  }
+  function myAvatar(){
+    return localStorage.getItem("jl_avatar")||"";
   }
 
   function initLetter(nameTxt){
@@ -1710,8 +1995,12 @@ hideSplashNow();
     const rScore=cpuFound.length;
     const myIni=initLetter(myName());
     const rivIni=initLetter(cleanRival);
-    document.getElementById("yn").textContent=myIni+" ("+myName()+")";
-    document.getElementById("rn").textContent=rivIni+" ("+cleanRival+")";
+    const yWrap=document.getElementById("yAvWrap"),rWrap=document.getElementById("rAvWrap");
+    if(yWrap){yWrap.innerHTML="";yWrap.appendChild(makeAvatarEl(myAvatar(),myName()));}
+    if(rWrap){rWrap.innerHTML="";rWrap.appendChild(makeAvatarEl(currentRivalAvatar,cleanRival));}
+
+    document.getElementById("yn").textContent=myName();
+    document.getElementById("rn").textContent=cleanRival;
     document.getElementById("ys").textContent=yScore;
     document.getElementById("rs").textContent=rScore;
 
@@ -1790,23 +2079,40 @@ hideSplashNow();
     const genLabel=p.genero?(p.genero==="Hombre"?"♂️ Hombre":(p.genero==="Mujer"?"♀️ Mujer":p.genero)):"Género no indicado";
     const proxTxt=showProx?proximityBadge(rank):"";
 
+    const left=document.createElement("div");
+    left.className="online-card-left";
+    left.appendChild(makeAvatarEl(p.avatar,p.nombre));
+
     const info=document.createElement("div");
+    info.style.minWidth="0";
     const b=document.createElement("b");
-    b.innerHTML='<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#22c55e;flex:0 0 auto"></span><span>'+(p.nombre||"Jugador")+'</span><span style="font-size:15px">'+flag+'</span>';
+    b.innerHTML='<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;flex:0 0 auto"></span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+(p.nombre||"Jugador")+'</span><span style="font-size:15px">'+flag+'</span>';
 
     const sm=document.createElement("small");
     sm.textContent=flag+" "+(p.sitio||"En línea")+" • "+genLabel+" • ⭐ Nv."+(p.nivel||1)+proxTxt;
 
     info.appendChild(b);
     info.appendChild(sm);
+    left.appendChild(info);
+
+    const actions=document.createElement("div");
+    actions.className="online-actions";
 
     const btn=document.createElement("button");
     btn.className="inv-mini";
     btn.textContent="⚔️ Invitar";
     btn.onclick=()=>sendDirectInvite(p);
 
-    card.appendChild(info);
-    card.appendChild(btn);
+    const mbtn=document.createElement("button");
+    mbtn.className="map-mini";
+    mbtn.textContent="🗺️ Mapa";
+    mbtn.onclick=()=>window.openCountryMap(p.nombre,p.sitio);
+
+    actions.appendChild(btn);
+    actions.appendChild(mbtn);
+
+    card.appendChild(left);
+    card.appendChild(actions);
     return card;
   }
 
@@ -1917,6 +2223,30 @@ hideSplashNow();
     drawGrid();setTimeout(rsz,50);
   }
 
+  function renderChatBubble(c){
+    const cEl=document.getElementById("chatLast");
+    if(!cEl||!c)return;
+    cEl.innerHTML="";
+    cEl.appendChild(makeAvatarEl(c.fromAvatar||"",c.fromName||"Jugador"));
+    const flag=getCountryFlag(c.fromSite||"");
+    const nameSpan=document.createElement("b");
+    nameSpan.style.whiteSpace="nowrap";
+    nameSpan.textContent=flag+" "+(c.fromName||"Jugador")+":";
+    cEl.appendChild(nameSpan);
+
+    if(c.type==="sticker"){
+      const stk=document.createElement("span");
+      stk.className="chat-stk";
+      stk.textContent=(c.ico||"🎨")+" "+(c.text||"");
+      cEl.appendChild(stk);
+    }else{
+      const txt=document.createElement("span");
+      txt.className="chat-last-txt";
+      txt.textContent=c.text||"";
+      cEl.appendChild(txt);
+    }
+  }
+
   function subscribeLudoRoom(code){
     if(ludoUnsub){ludoUnsub();ludoUnsub=null;}
     if(!CLOUD||!db||!code)return;
@@ -1928,10 +2258,12 @@ hideSplashNow();
     ludoUnsub=db.collection(LUDO_COL).doc(code).onSnapshot(snap=>{
       if(!snap.exists)return;
       const data=snap.data();
-      const rivalName=(data.hostId===myId)?(data.guestName||"Rival"):(data.hostName||"Rival");
+      const isHost=data.hostId===myId;
+      const rivalName=isHost?(data.guestName||"Rival"):(data.hostName||"Rival");
+      currentRivalAvatar=isHost?(data.guestAvatar||""):(data.hostAvatar||"");
+      currentRivalSite=isHost?(data.guestSite||""):(data.hostSite||"");
 
-      // Inicio o cambio sincronizado de ronda/nivel entre ambos jugadores
-      if(data.guestId&&data.roundId&&data.roundId!==currentRoundId&&(data.estado==="jugando"||gameMode==="online"||data.hostId===myId)){
+      if(data.guestId&&data.roundId&&data.roundId!==currentRoundId&&(data.estado==="jugando"||gameMode==="online"||isHost)){
         currentRoundId=data.roundId;
         closeM("winMod");
         startSyncedMatch(data, rivalName);
@@ -1940,9 +2272,7 @@ hideSplashNow();
 
       if(data.lastChat&&data.lastChat.id&&data.lastChat.id!==lastChatId){
         lastChatId=data.lastChat.id;
-        const cEl=document.getElementById("chatLast");
-        const senderIni=initLetter(data.lastChat.fromName||"Rival");
-        if(cEl)cEl.textContent="💬 "+senderIni+" ("+(data.lastChat.fromName||"Jugador")+"): "+data.lastChat.text;
+        renderChatBubble(data.lastChat);
         if(data.lastChat.fromId!==myId)play("c");
       }
 
@@ -1979,11 +2309,14 @@ hideSplashNow();
     onlineRoundEnded=false;
     currentRoundId=roomData.roundId||currentRoundId;
     currentRivalName=rivalName||"Rival";
+    const isHost=roomData.hostId===myId;
+    currentRivalAvatar=isHost?(roomData.guestAvatar||currentRivalAvatar):(roomData.hostAvatar||currentRivalAvatar);
+    currentRivalSite=isHost?(roomData.guestSite||currentRivalSite):(roomData.hostSite||currentRivalSite);
     appliedWords=new Set();
 
     const matchLvl=typeof roomData.lvl==="number"?roomData.lvl:lvl;
     lvl=matchLvl;
-    const dur=roomData.timeLeft||75;
+    const dur=roomData.timeLeft||ONLINE_DURATION;
     const startTs=roomData.startedAt||Date.now();
     vt=Math.max(0,Math.ceil((dur*1000-(Date.now()-startTs))/1000));
 
@@ -2032,9 +2365,28 @@ hideSplashNow();
     if(!activeLudoCode||!CLOUD||!db||!txt)return;
     const msgObj={
       id:myId+"_"+Date.now()+"_"+Math.random().toString(36).slice(2,6),
+      type:"text",
       fromId:myId,
       fromName:myName(),
+      fromAvatar:myAvatar(),
+      fromSite:detectSite(),
       text:txt,
+      t:Date.now()
+    };
+    db.collection(LUDO_COL).doc(activeLudoCode).set({lastChat:msgObj},{merge:true}).catch(()=>{});
+  };
+
+  window.sendStickerChat=function(stk){
+    if(!activeLudoCode||!CLOUD||!db||!stk)return;
+    const msgObj={
+      id:myId+"_"+Date.now()+"_"+Math.random().toString(36).slice(2,6),
+      type:"sticker",
+      fromId:myId,
+      fromName:myName(),
+      fromAvatar:myAvatar(),
+      fromSite:detectSite(),
+      ico:stk.ico,
+      text:stk.txt,
       t:Date.now()
     };
     db.collection(LUDO_COL).doc(activeLudoCode).set({lastChat:msgObj},{merge:true}).catch(()=>{});
@@ -2046,6 +2398,8 @@ hideSplashNow();
     const val=inp.value.trim();
     if(!val)return;
     inp.value="";
+    const dr=document.getElementById("waDrawer");
+    if(dr)dr.classList.remove("open");
     window.sendQuickChat(val);
   };
 
@@ -2078,7 +2432,7 @@ hideSplashNow();
         roundId:newRoundId,
         lvl:nextLvl,
         seed:newSeed,
-        timeLeft:75,
+        timeLeft:ONLINE_DURATION,
         startedAt:Date.now(),
         encontradas:[],
         estado:"jugando",
@@ -2108,11 +2462,14 @@ hideSplashNow();
         seed:seed,
         hostId:myId,
         hostName:myName(),
+        hostAvatar:myAvatar(),
         hostSite:detectSite(),
         guestId:"",
         guestName:"",
+        guestAvatar:"",
+        guestSite:"",
         lvl:lvl,
-        timeLeft:75,
+        timeLeft:ONLINE_DURATION,
         startedAt:Date.now(),
         encontradas:[],
         estado:"esperando",
@@ -2146,14 +2503,17 @@ hideSplashNow();
       await ref.update({
         guestId:myId,
         guestName:myName(),
+        guestAvatar:myAvatar(),
+        guestSite:detectSite(),
         roundId:roundId,
         seed:seed,
+        timeLeft:ONLINE_DURATION,
         startedAt:startedAt,
         estado:"jugando"
       });
       currentRoundId="";
       subscribeLudoRoom(code);
-      startSyncedMatch({...data,guestId:myId,guestName:myName(),roundId,seed,startedAt},data.hostName||"Rival");
+      startSyncedMatch({...data,guestId:myId,guestName:myName(),guestAvatar:myAvatar(),guestSite:detectSite(),roundId,seed,timeLeft:ONLINE_DURATION,startedAt},data.hostName||"Rival");
     }catch(e){
       ludoErr(explainErr(e));
     }
@@ -2208,6 +2568,7 @@ hideSplashNow();
       await db.collection(ROOM_COL).doc(myId).set({
         id:myId,
         nombre:myName(),
+        avatar:myAvatar(),
         sitio:detectSite(),
         genero:myGender,
         nivel:lvl+1,
@@ -2215,6 +2576,7 @@ hideSplashNow();
       },{merge:true});
     }catch(e){}
   }
+  window.__syncProfileToOnline=heartbeat;
 
   function startPresence(){
     if(!CLOUD||!db){renderOnlineList();return;}
